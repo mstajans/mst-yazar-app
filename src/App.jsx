@@ -38,16 +38,16 @@ const KADIFE = "repeating-linear-gradient(96deg, rgba(255,255,255,.014) 0px, rgb
 const THEME = {
   // AYDINLIK TEMA (10 Ara 2026): fildişi zemin, beyaz kart, lacivert yazı, altın vurgu.
   // Üst başlık ve alt menü lacivert kalır (prestij bölgeleri).
-  bg: "#FBF8F1",
+  bg: "#EFE9D7",
   panelBg: "#FFFFFF",
-  panelBgAlt: "#F3EEE0",
-  headerBg: "#F3EEE0",
+  panelBgAlt: "#E8E0CA",
+  headerBg: "#EAE2CC",
   headerGradA: "#FFFFFF",
-  headerGradB: "#F3EEE0",
-  border: "#E4DCC8",
-  divider: "#EFE7D2",
+  headerGradB: "#EAE2CC",
+  border: "#C2B280",
+  divider: "#D9CDA8",
   cyan: "#8C6A22",
-  cyanDim: "#F3EEE0",
+  cyanDim: "#EAE2CC",
   textLight: "#14264A",
   textMuted: "rgba(20,38,74,0.78)",
   textFaint: "rgba(20,38,74,0.62)",
@@ -71,7 +71,7 @@ const THEME = {
   standartBg: "rgba(20,38,74,0.05)",
   disabledBg: "rgba(20,38,74,0.05)",
   disabledFg: "rgba(20,38,74,0.38)",
-  yuzey: "linear-gradient(160deg,#FFFFFF,#FCF8EC)",
+  yuzey: "linear-gradient(160deg,#FFFFFF,#FFFDF6)",
   yuzeyDik: "#FFFFFF",
   yuzeyVurgu: "linear-gradient(160deg,#FFFAEB,#FFFFFF)",
   altinMetin: "linear-gradient(180deg,#B58A2E 0%,#9A7424 55%,#8C6A22 100%)",
@@ -255,7 +255,7 @@ function OkunmamisDuyurular({ duyurular, yazarId, token }) {
     }}>
       <div style={{
         width: "100%", maxWidth: 460,
-        background: "linear-gradient(160deg,#FFFFFF,#FBF3DE)",
+        background: "linear-gradient(160deg,#FFFFFF,#FFFBF0)",
         border: "1px solid rgba(201,162,75,.38)", padding: "30px 28px 26px",
         backdropFilter: "blur(2px)",
       }}>
@@ -2019,7 +2019,7 @@ function OnboardingScreen({ account, token, onLogout }) {
     <div style={{
       position: "fixed", inset: 0, overflowY: "auto", overflowX: "hidden",
       // Sitedeki .hero katmanlaması: üstten altın spot, alttan lacivert derinlik
-      background: `radial-gradient(760px 420px at 50% 0%, rgba(201,162,75,.10), transparent 66%), #FBF8F1`,
+      background: `radial-gradient(760px 420px at 50% 0%, rgba(201,162,75,.10), transparent 66%), #EFE9D7`,
       backgroundAttachment: "fixed",
       fontFamily: "'Jost', sans-serif", fontWeight: 400, lineHeight: 1.7, color: THEME.textLight,
     }}>
@@ -4277,7 +4277,7 @@ function KendiKampanyam({ books, token }) {
           </div>
 
           {/* Bütçe tahmini — MST'nin gerçek geçmiş performansından hesaplanır */}
-          <div style={{ background: "linear-gradient(160deg,#FFFFFF,#FBF3DE)",
+          <div style={{ background: "linear-gradient(160deg,#FFFFFF,#FFFBF0)",
             border: "1px solid rgba(201,162,75,.30)", padding: "18px 20px" }}>
             <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "#8C6A22", marginBottom: 14 }}>
               BU BÜTÇEYLE BEKLENEN
@@ -4852,10 +4852,10 @@ function NewBookForm({ onSubmit, submissions }) {
 
 // ---- "Veridian" ilhamlı açık tema (yalnızca bu ekrana özel — uygulamanın geri kalanı koyu temada kalır) ----
 const VTHEME = {
-  bg: "#FFFFFF", card: "#FFFFFF", cardAlt: "#F3EEE0",
+  bg: "#FFFFFF", card: "#FFFFFF", cardAlt: "#E8E0CA",
   emerald: "#9A7424", emeraldMid: "#B58A2E", emeraldSoft: "rgba(201,162,75,0.14)",
   gold: "#9A7424", goldSoft: "rgba(201,162,75,0.16)",
-  textDark: "#14264A", textMuted: "rgba(20,38,74,0.78)", divider: "#E4DCC8",
+  textDark: "#14264A", textMuted: "rgba(20,38,74,0.78)", divider: "#D2C393",
   danger: "#B3392B",
 };
 
@@ -5697,7 +5697,7 @@ function AISubscribeScreen({ account, accountName, wallet, onSubscribe, token })
       {/* ── FİYAT ── */}
       <div style={{
         position: "relative",
-        background: "linear-gradient(160deg,#FFFFFF,#FBF3DE)",
+        background: "linear-gradient(160deg,#FFFFFF,#FFFBF0)",
         border: "1px solid rgba(201,162,75,.42)", padding: "34px 26px", textAlign: "center", marginBottom: 20,
       }}>
         {[{ top: -5, left: -5 }, { top: -5, right: -5 }, { bottom: -5, left: -5 }, { bottom: -5, right: -5 }].map((k, i) => (
@@ -10050,6 +10050,7 @@ function YazarUygulamasi({ onAdayGirisTamam } = {}) {
         @import url('https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@200;300;400;500;600&display=swap');
         html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; overscroll-behavior: none; margin: 0; background: ${THEME.bg}; }
         * { -webkit-tap-highlight-color: transparent; }
+        [style*="160deg, rgb(255, 255, 255)"], [style*="background: rgb(255, 255, 255)"] { box-shadow: 0 2px 10px rgba(20,38,74,.10), 0 0 0 1px rgba(154,116,36,.10); }
         input, textarea, select, button { touch-action: manipulation; }
         ::selection { background: rgba(45,106,79,0.3); }
         @keyframes mstScan { 0% { transform: translateY(-100%); opacity:0; } 8% { opacity:.5; } 92% { opacity:.5; } 100% { transform: translateY(720px); opacity:0; } }
@@ -10230,7 +10231,7 @@ function YazarUygulamasi({ onAdayGirisTamam } = {}) {
     <div style={{
       position: "fixed", inset: 0, overflowY: "auto", overflowX: "hidden",
       // Sitedeki .hero katmanlaması: üstten altın spot, alttan lacivert derinlik
-      background: `radial-gradient(760px 420px at 50% 0%, rgba(201,162,75,.10), transparent 66%), #FBF8F1`,
+      background: `radial-gradient(760px 420px at 50% 0%, rgba(201,162,75,.10), transparent 66%), #EFE9D7`,
       backgroundAttachment: "fixed",
       fontFamily: "'Jost', sans-serif", fontWeight: 400, lineHeight: 1.7, color: THEME.textLight,
     }}>

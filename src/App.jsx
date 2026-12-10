@@ -1699,7 +1699,9 @@ function Dugme({ children, onClick, disabled, tur = "asil", tamGenislik = true, 
 
   return (
     <div style={{ width: tamGenislik ? "100%" : "auto", display: tamGenislik ? "block" : "inline-block" }}>
-      <div style={{ border: cerceve, background: zemin, transition: "background .2s" }}>
+      <div style={koyu ? { border: cerceve, background: zemin, transition: "background .2s" } : (tur === "asil" && !disabled
+        ? { borderRadius: 12, overflow: "hidden", border: "1px solid #8C6A22", background: uzerinde ? "linear-gradient(180deg,#F8E3A0 0%,#E2BC62 48%,#C69A3E 100%)" : "linear-gradient(180deg,#F5DC93 0%,#DDB45A 48%,#BC8E35 100%)", boxShadow: uzerinde ? "0 8px 18px rgba(140,106,34,.38), inset 0 1px 0 rgba(255,255,255,.65)" : "0 4px 12px rgba(140,106,34,.30), inset 0 1px 0 rgba(255,255,255,.55)", transform: uzerinde ? "translateY(-1px)" : "none", transition: "all .2s" }
+        : { borderRadius: 12, overflow: "hidden", border: disabled ? "1px solid rgba(20,38,74,.12)" : tur === "orta" ? "1px solid rgba(20,38,74,.30)" : "none", background: disabled ? "rgba(20,38,74,.05)" : tur === "orta" ? (uzerinde ? "#FFFFFF" : "rgba(255,255,255,.7)") : "transparent", transition: "all .2s" })}>
         <button
           type={type || "button"}
           onClick={disabled ? undefined : onClick}
@@ -1720,7 +1722,7 @@ function Dugme({ children, onClick, disabled, tur = "asil", tamGenislik = true, 
           {children}
           {tur !== "sessiz" && <span style={{ fontSize: kucuk ? 14 : 17, transform: uzerinde ? "translateX(3px)" : "none", transition: "transform .2s" }}>→</span>}
         </button>
-        <div style={{ height: 1, background: cizgi }} />
+        {koyu && <div style={{ height: 1, background: cizgi }} />}
       </div>
     </div>
   );
@@ -10050,6 +10052,13 @@ function YazarUygulamasi({ onAdayGirisTamam } = {}) {
         @import url('https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@200;300;400;500;600&display=swap');
         html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; overscroll-behavior: none; margin: 0; background: ${THEME.bg}; }
         * { -webkit-tap-highlight-color: transparent; }
+        [style*="border-radius: 0px"] { border-radius: 12px !important; }
+        button { transition: transform .15s ease, box-shadow .2s ease, filter .2s ease; }
+        button:active:not(:disabled) { transform: scale(.98); }
+        button[style*="background: rgb(154, 116, 36)"], button[style*="background: rgb(140, 106, 34)"] { background: linear-gradient(180deg,#B98F35 0%,#9A7424 55%,#80601C 100%) !important; border: 1px solid #6F5217 !important; color: #fff !important; box-shadow: 0 3px 10px rgba(140,106,34,.32), inset 0 1px 0 rgba(255,255,255,.28); border-radius: 10px !important; }
+        button[style*="background: rgb(154, 116, 36)"]:hover, button[style*="background: rgb(140, 106, 34)"]:hover { filter: brightness(1.08); }
+        input, select, textarea { border-radius: 10px !important; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #9A7424 !important; box-shadow: 0 0 0 3px rgba(201,162,75,.25); }
         [style*="160deg, rgb(255, 255, 255)"], [style*="background: rgb(255, 255, 255)"] { box-shadow: 0 2px 10px rgba(20,38,74,.10), 0 0 0 1px rgba(154,116,36,.10); }
         input, textarea, select, button { touch-action: manipulation; }
         ::selection { background: rgba(45,106,79,0.3); }

@@ -36,41 +36,47 @@ const ALTIN_BUTON= "linear-gradient(180deg,#F7E4B4,#F0D68A 45%,#C9A24B 76%,#8C6A
 const KADIFE = "repeating-linear-gradient(96deg, rgba(255,255,255,.014) 0px, rgba(255,255,255,.014) 2px, transparent 2px, transparent 7px)";
 
 const THEME = {
-  bg: ROYAL,
-  panelBg: ROYAL2,
-  panelBgAlt: ROYAL3,
-  headerBg: ROYAL,
-  headerGradA: ROYAL2,
-  headerGradB: ROYAL3,
-  border: "rgba(201,162,75,0.24)",
-  divider: "rgba(201,162,75,0.16)",
-  cyan: GOLD,
-  cyanDim: ROYAL2,
-  textLight: IVORY,
-  textMuted: "rgba(245,240,228,0.80)",
-  textFaint: "rgba(245,240,228,0.58)",
-  success: "#9FC7A8",
-  successBg: "rgba(159,199,168,0.10)",
-  warn: GOLD_BR,
-  warnBg: "rgba(240,214,138,0.10)",
-  danger: "#E09080",
-  dangerBg: "rgba(224,144,128,0.10)",
-  secondary: GOLD,
-  secondaryBg: "rgba(201,162,75,0.14)",
-  gold: GOLD,
-  goldBr: GOLD_BR,
+  // AYDINLIK TEMA (10 Ara 2026): fildişi zemin, beyaz kart, lacivert yazı, altın vurgu.
+  // Üst başlık ve alt menü lacivert kalır (prestij bölgeleri).
+  bg: "#FBF8F1",
+  panelBg: "#FFFFFF",
+  panelBgAlt: "#F3EEE0",
+  headerBg: "#F3EEE0",
+  headerGradA: "#FFFFFF",
+  headerGradB: "#F3EEE0",
+  border: "#E4DCC8",
+  divider: "#EFE7D2",
+  cyan: "#8C6A22",
+  cyanDim: "#F3EEE0",
+  textLight: "#14264A",
+  textMuted: "rgba(20,38,74,0.78)",
+  textFaint: "rgba(20,38,74,0.62)",
+  success: "#2E7D4F",
+  successBg: "rgba(46,125,79,0.10)",
+  warn: "#9A6B00",
+  warnBg: "rgba(201,162,75,0.16)",
+  danger: "#B3392B",
+  dangerBg: "rgba(179,57,43,0.08)",
+  secondary: "#8C6A22",
+  secondaryBg: "rgba(201,162,75,0.16)",
+  gold: "#9A7424",
+  goldBr: "#B58A2E",
   goldDp: GOLD_DP,
-  goldBg: "rgba(201,162,75,0.14)",
-  goldGlow: "rgba(201,162,75,0.35)",
-  vip: GOLD_BR,
-  vipBg: "rgba(201,162,75,0.10)",
+  goldBg: "rgba(201,162,75,0.16)",
+  goldGlow: "rgba(201,162,75,0.30)",
+  vip: "#8C6A22",
+  vipBg: "rgba(201,162,75,0.12)",
   vipBorder: GOLD,
-  standartFg: "rgba(245,240,228,0.62)",
-  standartBg: "rgba(245,240,228,0.05)",
-  disabledBg: "rgba(245,240,228,0.04)",
-  disabledFg: "rgba(245,240,228,0.30)",
-  yuzey: YUZEY, yuzeyDik: YUZEY_DIK, yuzeyVurgu: YUZEY_VURGU,
-  altinMetin: ALTIN_METIN, altinButon: ALTIN_BUTON, kadife: KADIFE,
+  standartFg: "rgba(20,38,74,0.62)",
+  standartBg: "rgba(20,38,74,0.05)",
+  disabledBg: "rgba(20,38,74,0.05)",
+  disabledFg: "rgba(20,38,74,0.38)",
+  yuzey: "linear-gradient(160deg,#FFFFFF,#FCF8EC)",
+  yuzeyDik: "#FFFFFF",
+  yuzeyVurgu: "linear-gradient(160deg,#FFFAEB,#FFFFFF)",
+  altinMetin: "linear-gradient(180deg,#B58A2E 0%,#9A7424 55%,#8C6A22 100%)",
+  altinButon: ALTIN_BUTON,
+  kadife: "none",
 };
 
 
@@ -249,11 +255,11 @@ function OkunmamisDuyurular({ duyurular, yazarId, token }) {
     }}>
       <div style={{
         width: "100%", maxWidth: 460,
-        background: "linear-gradient(160deg, rgba(201,162,75,.07), rgba(10,20,40,.72))",
+        background: "linear-gradient(160deg,#FFFFFF,#FBF3DE)",
         border: "1px solid rgba(201,162,75,.38)", padding: "30px 28px 26px",
         backdropFilter: "blur(2px)",
       }}>
-        <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "rgba(201,162,75,.82)", fontWeight: 600, marginBottom: 14 }}>
+        <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "#8C6A22", fontWeight: 600, marginBottom: 14 }}>
           MST YAYINCILIK{bekleyen.length > 1 ? ` · ${sira + 1}/${bekleyen.length}` : ""}
         </div>
 
@@ -261,12 +267,12 @@ function OkunmamisDuyurular({ duyurular, yazarId, token }) {
           {d.title}
         </div>
 
-        <div style={{ fontSize: 14.5, color: "rgba(245,240,228,.82)", lineHeight: 1.8, fontWeight: 300, whiteSpace: "pre-wrap", maxHeight: "46vh", overflowY: "auto" }}>
+        <div style={{ fontSize: 14.5, color: "rgba(20,38,74,.82)", lineHeight: 1.8, fontWeight: 300, whiteSpace: "pre-wrap", maxHeight: "46vh", overflowY: "auto" }}>
           {d.body}
         </div>
 
         {d.date && (
-          <div style={{ fontSize: 11.5, color: "rgba(245,240,228,.45)", marginTop: 16 }}>{d.date}</div>
+          <div style={{ fontSize: 11.5, color: "rgba(20,38,74,.45)", marginTop: 16 }}>{d.date}</div>
         )}
 
         <div style={{ marginTop: 22, display: "flex", alignItems: "center", justifyContent: "center", gap: 14 }}>
@@ -275,7 +281,7 @@ function OkunmamisDuyurular({ duyurular, yazarId, token }) {
           <span style={{ height: 1, flex: 1, background: "linear-gradient(90deg,rgba(201,162,75,.6),transparent)" }} />
         </div>
 
-        <Dugme tur="asil" onClick={okundu}>{sonuncu ? "ANLADIM" : "SONRAKİ"}</Dugme>
+        <Dugme koyu tur="asil" onClick={okundu}>{sonuncu ? "ANLADIM" : "SONRAKİ"}</Dugme>
       </div>
     </div>
   );
@@ -319,7 +325,7 @@ function AICocKarti({ token, onAc }) {
         </div>
         <div style={{ flex: 1 }}>
           <div style={{ fontSize: 14.5, fontWeight: 700, color: THEME.textLight, fontFamily: "'Cormorant Garamond',serif" }}>Menajerim</div>
-          <div style={{ fontSize: 12.5, color: "rgba(245,240,228,.62)", fontWeight: 300 }}>Yazarlık danışmanınız · abonelik</div>
+          <div style={{ fontSize: 12.5, color: "rgba(20,38,74,.62)", fontWeight: 300 }}>Yazarlık danışmanınız · abonelik</div>
         </div>
         <span className="mgr-card-arrow" style={{ fontSize: 18, color: THEME.cyan }}>→</span>
       </div>
@@ -335,8 +341,8 @@ function AICocKarti({ token, onAc }) {
       {/* Sıradaki adım — karşılamadan farklıysa ve kısa bir satır olarak */}
       {karsilama && hedef && (
         <div style={{ marginTop: 10, paddingTop: 12, borderTop: "1px solid rgba(201,162,75,.16)" }}>
-          <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "rgba(201,162,75,.82)", marginBottom: 7 }}>SIRADAKİ ADIM</div>
-          <div style={{ fontSize: 14, color: "rgba(245,240,228,.80)", lineHeight: 1.7, fontWeight: 300 }}>{hedef}</div>
+          <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "#8C6A22", marginBottom: 7 }}>SIRADAKİ ADIM</div>
+          <div style={{ fontSize: 14, color: "rgba(20,38,74,.80)", lineHeight: 1.7, fontWeight: 300 }}>{hedef}</div>
         </div>
       )}
 
@@ -473,7 +479,7 @@ function GorevListesi({ oyun, token, onRefresh }) {
         <div key={p} style={{ marginBottom: 48 }}>
           {/* Sitedeki .grouptitle: serif başlık + sağa doğru sönen altın çizgi */}
           <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16 }}>
-            <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#F0D68A", fontWeight: 600 }}>
+            <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>
               {periyotEtiket[p] || p}
             </span>
             <span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} />
@@ -487,7 +493,7 @@ function GorevListesi({ oyun, token, onRefresh }) {
       {hizmetGorevler.length > 0 && (
         <div style={{ marginBottom: 18 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 10 }}>
-            <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#F0D68A", fontWeight: 600 }}>Kariyer &amp; Gelişim Desteği</span>
+            <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Kariyer &amp; Gelişim Desteği</span>
             <span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} />
           </div>
           <div style={{ fontSize: 14, color: THEME.textMuted, marginBottom: 10, lineHeight: 1.5 }}>MST''nin sunduğu gelişim fırsatları. Bu hizmetlerden yararlandığında ödülün otomatik tanımlanır.</div>
@@ -526,7 +532,7 @@ function GorevKart({ g, token, onRefresh }) {
 
   return (
     <div style={{
-      background: tamam ? "rgba(159,199,168,.05)" : "rgba(12,23,48,.55)",
+      background: tamam ? "rgba(159,199,168,.05)" : "#FFFFFF",
       borderRadius: 0, padding: "clamp(16px, 4vw, 26px) clamp(14px, 3.5vw, 30px)", opacity: tamam ? 0.72 : 1,
     }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
@@ -1610,7 +1616,7 @@ function DemoDeneyimi({ kod }) {
               onChange={(e) => setForm({ ...form, mesaj: e.target.value })} />
           </div>
           <div style={{ marginTop: 18 }}>
-            <Dugme tur="asil" disabled={gonderiliyor || !form.adSoyad || !form.telefon} onClick={gonder}>
+            <Dugme koyu tur="asil" disabled={gonderiliyor || !form.adSoyad || !form.telefon} onClick={gonder}>
               {gonderiliyor ? "GÖNDERİLİYOR" : "BİLGİLERİMİ GÖNDER"}
             </Dugme>
           </div>
@@ -1645,12 +1651,12 @@ function DemoDeneyimi({ kod }) {
           <div style={{ marginTop: 32, display: "flex", gap: 14, alignItems: "center" }}>
             {adim > 0 && (
               <div style={{ flex: "0 0 auto" }}>
-                <Dugme tur="sessiz" tamGenislik={false} kucuk onClick={() => setAdim(adim - 1)}>GERİ</Dugme>
+                <Dugme koyu tur="sessiz" tamGenislik={false} kucuk onClick={() => setAdim(adim - 1)}>GERİ</Dugme>
               </div>
             )}
             {!son && (
               <div style={{ flex: 1 }}>
-                <Dugme tur="asil" disabled={!ilerleyebilir} onClick={() => setAdim(adim + 1)}>
+                <Dugme koyu tur="asil" disabled={!ilerleyebilir} onClick={() => setAdim(adim + 1)}>
                   {adim === 0 ? "BAŞLAYALIM" : "DEVAM"}
                 </Dugme>
               </div>
@@ -1668,27 +1674,27 @@ function DemoDeneyimi({ kod }) {
   );
 }
 
-function Dugme({ children, onClick, disabled, tur = "asil", tamGenislik = true, kucuk = false, type }) {
+function Dugme({ children, onClick, disabled, tur = "asil", tamGenislik = true, kucuk = false, type, koyu = false }) {
   const [uzerinde, setUzerinde] = useState(false);
-  const renk = disabled
-    ? "rgba(245,240,228,.32)"
-    : tur === "asil" ? "#F0D68A" : tur === "orta" ? "#F5F0E4" : "rgba(245,240,228,.62)";
+  const renk = koyu
+    ? (disabled ? "rgba(245,240,228,.32)" : tur === "asil" ? "#F0D68A" : tur === "orta" ? "#F5F0E4" : "rgba(245,240,228,.62)")
+    : (disabled ? "rgba(20,38,74,.38)" : tur === "asil" ? "#14264A" : tur === "orta" ? "#14264A" : "rgba(20,38,74,.70)");
   const cizgi = disabled
-    ? "rgba(245,240,228,.14)"
+    ? "rgba(20,38,74,.14)"
     : tur === "sessiz"
       ? "rgba(201,162,75,.28)"
       : `linear-gradient(90deg,transparent,rgba(201,162,75,${uzerinde ? ".95" : tur === "asil" ? ".8" : ".5"}),transparent)`;
 
   // Zemin + çerçeve: butonun buton olduğu ilk bakışta anlaşılsın (sessiz varyant çıplak kalır)
   const zemin = disabled
-    ? "rgba(245,240,228,.03)"
+    ? "rgba(20,38,74,.04)"
     : tur === "asil"
-      ? `linear-gradient(180deg, rgba(201,162,75,${uzerinde ? ".22" : ".15"}), rgba(201,162,75,${uzerinde ? ".10" : ".05"}))`
-      : tur === "orta" ? `rgba(245,240,228,${uzerinde ? ".08" : ".05"})` : "transparent";
+      ? (koyu ? `linear-gradient(180deg, rgba(201,162,75,${uzerinde ? ".22" : ".15"}), rgba(201,162,75,${uzerinde ? ".10" : ".05"}))` : `linear-gradient(180deg,${uzerinde ? "#F7E4B4,#E6C676" : "#F7E4B4,#EBCB80"})`)
+      : tur === "orta" ? `rgba(20,38,74,${uzerinde ? ".08" : ".05"})` : "transparent";
   const cerceve = disabled
-    ? "1px solid rgba(245,240,228,.12)"
-    : tur === "asil" ? "1px solid rgba(201,162,75,.55)"
-    : tur === "orta" ? "1px solid rgba(245,240,228,.22)"
+    ? "1px solid rgba(20,38,74,.12)"
+    : tur === "asil" ? "1px solid rgba(154,116,36,.75)"
+    : tur === "orta" ? "1px solid rgba(20,38,74,.25)"
     : "none";
 
   return (
@@ -2013,9 +2019,7 @@ function OnboardingScreen({ account, token, onLogout }) {
     <div style={{
       position: "fixed", inset: 0, overflowY: "auto", overflowX: "hidden",
       // Sitedeki .hero katmanlaması: üstten altın spot, alttan lacivert derinlik
-      background: `radial-gradient(760px 460px at 50% 0%, rgba(201,162,75,.13), transparent 66%),
-                   radial-gradient(1200px 700px at 50% 100%, rgba(26,47,88,.55), transparent 70%),
-                   linear-gradient(180deg,#060B17 0%, #0B1528 52%, #070D1B 100%)`,
+      background: `radial-gradient(760px 420px at 50% 0%, rgba(201,162,75,.10), transparent 66%), #FBF8F1`,
       backgroundAttachment: "fixed",
       fontFamily: "'Jost', sans-serif", fontWeight: 400, lineHeight: 1.7, color: THEME.textLight,
     }}>
@@ -2027,11 +2031,11 @@ function OnboardingScreen({ account, token, onLogout }) {
       {/* Header */}
       <div style={{ background: THEME.cyanDim, padding: "26px 20px 22px", textAlign: "center" }}>
         <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 8 }}>
-          <button onClick={onLogout} style={{ background: "none", border: "1px solid rgba(247,244,236,0.25)", color: "#070D1B", fontSize: 14, borderRadius: 0, padding: "5px 12px", cursor: "pointer" }}>ÇIKIŞ</button>
+          <button onClick={onLogout} style={{ background: "none", border: "1px solid rgba(20,38,74,0.25)", color: "#070D1B", fontSize: 14, borderRadius: 0, padding: "5px 12px", cursor: "pointer" }}>ÇIKIŞ</button>
         </div>
         <div style={{ color: THEME.gold, fontSize: 15, letterSpacing: "0.16em", marginBottom: 8 }}>MST YAYINCILIK</div>
         <div style={{ color: "#070D1B", fontSize: 22, fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, marginBottom: 6 }}>Merhaba {ad}</div>
-        <div style={{ color: "#9FC4B0", fontSize: 14.5, lineHeight: 1.6, maxWidth: 360, margin: "0 auto" }}>
+        <div style={{ color: THEME.textMuted, fontSize: 14.5, lineHeight: 1.6, maxWidth: 360, margin: "0 auto" }}>
           Kitabınız yayına hazırlanıyor. Tüm aşamalar tamamlandığında uygulamanızın tüm özellikleri otomatik olarak açılacak.
         </div>
       </div>
@@ -2043,14 +2047,14 @@ function OnboardingScreen({ account, token, onLogout }) {
           {kitapYok ? (
             <div style={{ textAlign: "center", padding: "8px 4px" }}>
               <div style={{ fontSize: 30, marginBottom: 8 }}>📖</div>
-              <div style={{ fontSize: 14, fontWeight: 700, color: THEME.cyanDim, fontFamily: "'Cormorant Garamond', serif", marginBottom: 6 }}>Henüz kitabınız yayın sürecinde değil</div>
+              <div style={{ fontSize: 14, fontWeight: 700, color: THEME.textLight, fontFamily: "'Cormorant Garamond', serif", marginBottom: 6 }}>Henüz kitabınız yayın sürecinde değil</div>
               <div style={{ fontSize: 15, color: THEME.textMuted, lineHeight: 1.6 }}>
                 İlk kitabınız yayınevimize teslim edilip süreç başladığında, tüm aşamaları buradan canlı olarak takip edebileceksiniz.
               </div>
             </div>
           ) : (<>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 14 }}>
-            <span style={{ fontSize: 14, fontWeight: 700, color: THEME.cyanDim, fontFamily: "'Cormorant Garamond', serif" }}>{takipKitap?.title || "Kitabınız"}</span>
+            <span style={{ fontSize: 14, fontWeight: 700, color: THEME.textLight, fontFamily: "'Cormorant Garamond', serif" }}>{takipKitap?.title || "Kitabınız"}</span>
             <span style={{ fontSize: 14.5, color: THEME.gold, fontWeight: 600 }}>{tamamlanan} / {toplamAsama} aşama</span>
           </div>
 
@@ -2106,7 +2110,7 @@ function OnboardingScreen({ account, token, onLogout }) {
               {sorular.map((q, i) => (
                 <div key={i}>
                   <div style={{ fontSize: 15, color: "#DCEDE4", fontWeight: 600, marginBottom: 3, textAlign: "right" }}>{q.soru}</div>
-                  <div style={{ fontSize: 15, color: "#C9D6CE", background: "rgba(247,244,236,0.06)", borderRadius: 0, padding: "8px 10px", lineHeight: 1.55 }}>
+                  <div style={{ fontSize: 15, color: "#C9D6CE", background: "rgba(20,38,74,0.06)", borderRadius: 0, padding: "8px 10px", lineHeight: 1.55 }}>
                     {q.yukleniyor ? "…" : q.cevap}
                   </div>
                 </div>
@@ -2130,16 +2134,16 @@ function OnboardingScreen({ account, token, onLogout }) {
               onKeyDown={(e) => { if (e.key === "Enter") soruSor(girdi); }}
               placeholder="Bir soru yazın…"
               style={{
-                flex: 1, background: "rgba(247,244,236,0.08)", border: "1px solid rgba(247,244,236,0.15)",
+                flex: 1, background: "rgba(20,38,74,0.08)", border: "1px solid rgba(20,38,74,0.15)",
                 borderRadius: 0, padding: "9px 12px", color: "#070D1B", fontSize: 14, outline: "none",
               }}
             />
             <button onClick={() => soruSor(girdi)} style={{
-              background: THEME.gold, color: THEME.cyanDim, border: "none", borderRadius: 0,
+              background: THEME.gold, color: "#fff", border: "none", borderRadius: 0,
               padding: "0 16px", fontSize: 14.5, fontWeight: 700, cursor: "pointer",
             }}>Sor</button>
           </div>
-          <div style={{ fontSize: 14.5, color: "#7BA594", marginTop: 8, textAlign: "right" }}>
+          <div style={{ fontSize: 14.5, color: THEME.textFaint, marginTop: 8, textAlign: "right" }}>
             Süreç soruları serbest · serbest soru hakkı: {kalanAi}/{AI_LIMIT}
           </div>
         </div>
@@ -2148,12 +2152,12 @@ function OnboardingScreen({ account, token, onLogout }) {
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 14 }}>
           <div style={{ ...kart, marginBottom: 0 }}>
             <div style={{ fontSize: 18, color: THEME.gold, marginBottom: 6 }}>🎁</div>
-            <div style={{ fontSize: 14, color: THEME.cyanDim, fontWeight: 700, marginBottom: 3 }}>Yakında Neler Var</div>
+            <div style={{ fontSize: 14, color: THEME.textLight, fontWeight: 700, marginBottom: 3 }}>Yakında Neler Var</div>
             <div style={{ fontSize: 14, color: THEME.textMuted, lineHeight: 1.5 }}>Kazanç takibi, ödüller, reklam desteği ve çok daha fazlası sizi bekliyor.</div>
           </div>
           <div style={{ ...kart, marginBottom: 0 }}>
             <div style={{ fontSize: 18, color: THEME.gold, marginBottom: 6 }}>💡</div>
-            <div style={{ fontSize: 14, color: THEME.cyanDim, fontWeight: 700, marginBottom: 3 }}>Siz Hazırlanın</div>
+            <div style={{ fontSize: 14, color: THEME.textLight, fontWeight: 700, marginBottom: 3 }}>Siz Hazırlanın</div>
             <div style={{ fontSize: 14, color: THEME.textMuted, lineHeight: 1.5 }}>Sosyal medya hesaplarınızı ve tanıtım metninizi şimdiden hazırlayın.</div>
           </div>
         </div>
@@ -2478,7 +2482,7 @@ function LoginScreen({ onLogin, onAdayGirisTamam }) {
     gold: "#C9A24B", goldSoft: "#E0BD6B",
     cream: "#F5EFDD", textLight: "#EDE4C8",
     border: "rgba(201,162,75,0.45)", panel: "rgba(6,18,35,0.72)",
-    danger: "#E27878",
+    danger: "#B3392B",
   };
 
   // Partiküller — giriş videosu bitince devreye girer
@@ -2639,7 +2643,7 @@ function LoginScreen({ onLogin, onAdayGirisTamam }) {
   };
 
   return (
-    <div style={{ position: "fixed", inset: 0, overflow: "hidden", background: `radial-gradient(ellipse 80% 60% at 50% 30%, ${LT.bg} 0%, ${LT.bgDeep} 75%)`, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", padding: "16px", fontFamily: "'Jost', sans-serif", touchAction: "manipulation" }}>
+    <div style={{ position: "fixed", inset: 0, overflow: "hidden", background: "radial-gradient(ellipse 90% 60% at 50% 22%, #FFFFFF 0%, #F6F1E4 78%)", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", padding: "16px", fontFamily: "'Jost', sans-serif", touchAction: "manipulation" }}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@200;300;400;500;600&display=swap');
         @keyframes mstFadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
@@ -2655,11 +2659,11 @@ function LoginScreen({ onLogin, onAdayGirisTamam }) {
           width: 100%; box-sizing: border-box;
           padding: 15px 14px; font-size: 16px;
           font-family: 'Jost', sans-serif; font-weight: 400;
-          background: rgba(7,13,27,.65); color: #F5F0E4;
-          border: 1px solid rgba(201,162,75,.4); border-radius: 0;
+          background: #FFFFFF; color: #14264A;
+          border: 1px solid #D9CFB4; border-radius: 0;
           outline: none; -webkit-appearance: none; appearance: none;
         }
-        .mst-input::placeholder { color: ${LT.goldSoft}; }
+        .mst-input::placeholder { color: rgba(20,38,74,.45); }
         .mst-input:focus { border-color: ${LT.gold} !important; box-shadow: 0 0 0 3px rgba(201,162,75,0.16); }
       `}</style>
       <GridBackdrop />
@@ -2668,7 +2672,7 @@ function LoginScreen({ onLogin, onAdayGirisTamam }) {
       {/* Giris paneli surekli video arka plani - SADECE MOBİLDE. Masaüstü videoları
           henüz tasarlanmadı; masaüstünde video hiç render edilmez, doğrudan
           partikül sistemi (aşağıdaki canvas) devrede. */}
-      {!masaustuMu() && (
+      {false && !masaustuMu() && (
         <video
           autoPlay muted playsInline preload="auto"
           onEnded={(e) => { e.currentTarget.pause(); setGirisPartAktif(true); }}
@@ -2761,7 +2765,7 @@ function LoginScreen({ onLogin, onAdayGirisTamam }) {
           <span key={i} style={{ position: "absolute", ...k, width: 9, height: 9, background: LT.gold, transform: "rotate(45deg)", zIndex: 3 }} />
         ))}
 
-        <div style={{ border: `1px solid rgba(201,162,75,.45)`, background: "rgba(7,13,27,.55)" }}>
+        <div style={{ border: `1px solid rgba(201,162,75,.45)`, background: "#FFFFFF", boxShadow: "0 18px 50px rgba(20,38,74,.14)" }}>
           {/* Üst bölüm — marka */}
           <div style={{
             background: "radial-gradient(320px 160px at 50% 0%, rgba(201,162,75,.16), transparent 70%), linear-gradient(172deg, #132445, #070D1B)",
@@ -2794,7 +2798,7 @@ function LoginScreen({ onLogin, onAdayGirisTamam }) {
                     background: sekme === k ? "rgba(201,162,75,.12)" : "transparent",
                     border: "none",
                     borderBottom: sekme === k ? `2px solid ${LT.gold}` : "2px solid transparent",
-                    color: sekme === k ? LT.gold : "rgba(245,240,228,.4)",
+                    color: sekme === k ? "#8C6A22" : "rgba(20,38,74,.55)",
                     fontFamily: "'Jost',sans-serif", fontSize: 10, fontWeight: 600,
                     letterSpacing: ".2em", cursor: "pointer", transition: "all .2s",
                   }}>{ad}</button>
@@ -2807,7 +2811,7 @@ function LoginScreen({ onLogin, onAdayGirisTamam }) {
             {sekme === "aday" && (
               <div style={{ animation: "mstFadeUp .35s both" }}>
                 {!adayKodAsama ? (<>
-                  <p style={{ fontSize: 13, color: "rgba(245,240,228,.55)", marginBottom: 16, lineHeight: 1.75 }}>
+                  <p style={{ fontSize: 13, color: "rgba(20,38,74,.7)", marginBottom: 16, lineHeight: 1.75 }}>
                     {adayDogrulamaKanali === "eposta"
                       ? "Ad soyad, telefon ve e-posta adresinizi girin. Kayıtlıysanız direkt giriş yapılır, ilk kez geliyorsanız e-postanıza doğrulama kodu gönderilir."
                       : "Ad soyad ve telefon numaranızı girin. Kayıtlıysanız direkt giriş yapılır, ilk kez geliyorsanız telefonunuza doğrulama kodu gönderilir."}
@@ -2829,7 +2833,7 @@ function LoginScreen({ onLogin, onAdayGirisTamam }) {
                       : smsDogrulamaAcik === false ? "ÖZEL ALANIMI BAŞLAT →" : "DEVAM →"}
                   </Dugme>
                 </>) : (<>
-                  <div style={{ fontSize: 13, color: "rgba(245,240,228,.55)", marginBottom: 12 }}>
+                  <div style={{ fontSize: 13, color: "rgba(20,38,74,.7)", marginBottom: 12 }}>
                     {adayDogrulamaKanali === "eposta"
                       ? `${adayForm.eposta} adresine 6 haneli kod gönderdik.`
                       : `${adayTelefon} numarasına 6 haneli kod gönderdik.`}
@@ -2846,7 +2850,7 @@ function LoginScreen({ onLogin, onAdayGirisTamam }) {
                     disabled={adayYukleniyor || adayKod.length !== 6}>
                     {adayYukleniyor ? "DOĞRULANIYOR..." : "GİRİŞ YAP →"}
                   </Dugme>
-                  <div style={{ marginTop: 10, fontSize: 11, color: "rgba(245,240,228,.3)", textAlign: "center", cursor: "pointer" }}
+                  <div style={{ marginTop: 10, fontSize: 11, color: "rgba(20,38,74,.55)", textAlign: "center", cursor: "pointer" }}
                     onClick={() => setAdayKodAsama(false)}>← Bilgileri düzelt</div>
                 </>)}
               </div>
@@ -2857,12 +2861,12 @@ function LoginScreen({ onLogin, onAdayGirisTamam }) {
               <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 12, animation: "mstFadeUp .35s both" }}>
                 <input className="mst-input" value={user} onChange={(e) => setUser(e.target.value)} placeholder="Kullanıcı Adı" autoComplete="username" />
                 <input className="mst-input" type="password" value={pass} onChange={(e) => setPass(e.target.value)} placeholder="Şifre" autoComplete="current-password" />
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 14, color: LT.goldSoft }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 14, color: "rgba(20,38,74,.75)" }}>
                   <label style={{ display: "flex", alignItems: "center", gap: 6, cursor: "pointer" }}>
                     <input type="checkbox" checked={remember} onChange={() => setRemember(!remember)} style={{ accentColor: LT.gold }} />
                     Beni hatırla
                   </label>
-                  <span onClick={() => setError("Bu işlem için yayınevi ile iletişime geçin.")} style={{ color: LT.gold, cursor: "pointer" }}>Şifremi unuttum</span>
+                  <span onClick={() => setError("Bu işlem için yayınevi ile iletişime geçin.")} style={{ color: "#8C6A22", cursor: "pointer" }}>Şifremi unuttum</span>
                 </div>
                 <Dugme type="submit" tur="asil" disabled={loading}>{loading ? "Giriş yapılıyor..." : "Giriş Yap"}</Dugme>
               </form>
@@ -3111,13 +3115,13 @@ function Announcements({ items }) {
 function DestekAyrimi() {
   return (
     <div style={{ background: "rgba(201,162,75,.04)", border: "1px solid rgba(201,162,75,.28)", padding: "18px 20px", marginBottom: 22 }}>
-      <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "rgba(201,162,75,.82)", marginBottom: 12 }}>
+      <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "#8C6A22", marginBottom: 12 }}>
         İKİSİ FARKLI ŞEY
       </div>
       <div style={{ display: "grid", gap: 14 }}>
         <div>
-          <div style={{ fontSize: 15, color: "#F0D68A", fontWeight: 500 }}>Destek &amp; Şikayet — ücretsiz</div>
-          <div style={{ fontSize: 14, color: "rgba(245,240,228,.78)", marginTop: 4, lineHeight: 1.7, fontWeight: 300 }}>
+          <div style={{ fontSize: 15, color: "#8C6A22", fontWeight: 500 }}>Destek &amp; Şikayet — ücretsiz</div>
+          <div style={{ fontSize: 14, color: "rgba(20,38,74,.78)", marginTop: 4, lineHeight: 1.7, fontWeight: 300 }}>
             Kitabınız, telifiniz, siparişiniz, sözleşmeniz — yayınevine sormak istediğiniz her şey.
             Ücret alınmaz, hiçbir zaman alınmadı. Aşağıdan talebinizi yazın, yayınevi yanıtlar.
           </div>
@@ -3125,7 +3129,7 @@ function DestekAyrimi() {
         <div style={{ height: 1, background: "rgba(201,162,75,.20)" }} />
         <div>
           <div style={{ fontSize: 15, color: THEME.textLight, fontWeight: 500 }}>Menajerim — abonelikli</div>
-          <div style={{ fontSize: 14, color: "rgba(245,240,228,.72)", marginTop: 4, lineHeight: 1.7, fontWeight: 300 }}>
+          <div style={{ fontSize: 14, color: "rgba(20,38,74,.72)", marginTop: 4, lineHeight: 1.7, fontWeight: 300 }}>
             Yazarlık danışmanınız. Yazma tekniği, kurgu, tanıtım stratejisi ve satış analizi için
             7/24 sohbet edebileceğiniz yapay zekâ. Yayınevine soru sormak için buna gerek yok.
           </div>
@@ -3140,14 +3144,14 @@ function SupportSection({ requests, onSubmit }) {
   const submit = (e) => { e.preventDefault(); if (!subject.trim() || !message.trim()) return; onSubmit({ subject: subject.trim(), message: message.trim() }); setSubject(""); setMessage(""); };
   return (
     <div style={{ marginTop: 8 }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#F0D68A", fontWeight: 600 }}>Destek talebi oluştur</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
+      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Destek talebi oluştur</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
       <form onSubmit={submit} style={{ background: THEME.yuzey, border: `1px solid ${THEME.border}`, borderRadius: 0, padding: 14, display: "flex", flexDirection: "column", gap: 10, marginBottom: 18 }}>
         <input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Konu" style={{ padding: "9px 11px", border: `1px solid ${THEME.border}`, borderRadius: 0, fontSize: 16, boxSizing: "border-box", background: THEME.yuzeyDik, color: THEME.textLight }} />
         <textarea value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Mesajınız" rows={3} style={{ padding: "9px 11px", border: `1px solid ${THEME.border}`, borderRadius: 0, fontSize: 16, boxSizing: "border-box", resize: "vertical", fontFamily: "inherit", background: THEME.yuzeyDik, color: THEME.textLight }} />
         <Dugme type="submit" tur="asil">Gönder</Dugme>
       </form>
       {requests.length > 0 && (<>
-        <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#F0D68A", fontWeight: 600 }}>Taleplerim</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
+        <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Taleplerim</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
         {requests.map((r) => (
           <div key={r.id} style={{ background: THEME.yuzey, border: `1px solid ${THEME.border}`, borderRadius: 0, padding: "12px 14px", marginBottom: 8 }}>
             <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}><span style={{ fontSize: 15, color: THEME.textLight }}>{r.subject}</span><span style={{ fontSize: 14, color: r.status === "açık" ? THEME.danger : THEME.success }}>{r.status === "açık" ? "Bekliyor" : "Yanıtlandı"}</span></div>
@@ -3193,7 +3197,7 @@ function PaymentNotice({ wallet, notices, onSubmit, label, token }) {
   const sekmeStil = (aktif) => ({
     flex: 1, padding: "11px 0", fontSize: 13.5, fontWeight: aktif ? 600 : 400, cursor: "pointer",
     background: aktif ? "rgba(201,162,75,.08)" : "transparent",
-    color: aktif ? "#F0D68A" : THEME.textMuted,
+    color: aktif ? "#8C6A22" : THEME.textMuted,
     border: `1px solid ${aktif ? "rgba(201,162,75,.5)" : THEME.border}`,
     borderBottom: aktif ? "2px solid #C9A24B" : `1px solid ${THEME.border}`,
     borderRadius: 0, textAlign: "center", letterSpacing: "0.05em",
@@ -3249,7 +3253,7 @@ function PaymentNotice({ wallet, notices, onSubmit, label, token }) {
 
       {notices.length > 0 && (
         <div style={{ marginTop: 14 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#F0D68A", fontWeight: 600 }}>Ödeme bildirimlerim</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
+          <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Ödeme bildirimlerim</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
           {notices.map((n) => (
             <div key={n.id} style={{ display: "flex", justifyContent: "space-between", fontSize: 14.5, padding: "8px 0", borderBottom: `1px solid ${THEME.divider}` }}>
               <span>{tl(n.amount)} <span style={{ color: THEME.textMuted }}>· {n.date}</span></span>
@@ -3306,11 +3310,11 @@ function BolumBasligi({ etiket, baslik, aciklama, ortala = false }) {
           {etiket}
         </div>
       )}
-      <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 34, color: "#fff", fontWeight: 500, lineHeight: 1.1 }}>
+      <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 34, color: "#14264A", fontWeight: 500, lineHeight: 1.1 }}>
         {baslik}
       </div>
       {aciklama && (
-        <div style={{ fontSize: 15, color: "rgba(245,240,228,.80)", fontWeight: 300, marginTop: 12, lineHeight: 1.7, maxWidth: 660 }}>
+        <div style={{ fontSize: 15, color: "rgba(20,38,74,.80)", fontWeight: 300, marginTop: 12, lineHeight: 1.7, maxWidth: 660 }}>
           {aciklama}
         </div>
       )}
@@ -3377,7 +3381,7 @@ function UygulamaIndirSeridi() {
         <div style={{ fontSize: 13.5, color: "#F5F0E4", fontWeight: 500 }}>MST Yazar uygulaması</div>
         <div style={{ fontSize: 11.5, color: "rgba(245,240,228,.62)" }}>Ana ekranından tek dokunuşla aç</div>
       </div>
-      <Dugme tur="asil" onClick={kur}>KUR</Dugme>
+      <Dugme koyu tur="asil" onClick={kur}>KUR</Dugme>
       <button onClick={kapat} aria-label="Kapat" style={{
         background: "none", border: "none", color: "rgba(245,240,228,.5)", fontSize: 20, cursor: "pointer", padding: "0 4px",
       }}>×</button>
@@ -3482,7 +3486,7 @@ function ReklamSimulasyonu({ books }) {
             "{kitapAdi}" için 1.500 ₺ bütçeyle 14 günlük bir kampanya açtığınızı varsayalım.
             Ekranınız gün gün nasıl dolar, kampanya bitince danışmanınız ne söyler — izleyin.
           </div>
-          <Dugme tur="asil" onClick={() => setOynuyor(true)}>▶ SİMÜLASYONU OYNAT</Dugme>
+          <Dugme koyu tur="asil" onClick={() => setOynuyor(true)}>▶ SİMÜLASYONU OYNAT</Dugme>
         </>
       ) : (
         <>
@@ -3556,7 +3560,7 @@ function ReklamSimulasyonu({ books }) {
 // kurulur. Kampanya bitince harcanmayan tutar iade edilir.
 // ═══════════════════════════════════════════════════════════════════
 const KAMPANYA_DURUM = {
-  onay_bekliyor: { ad: "Onay bekliyor", renk: "#F0D68A", not: "Bütçeniz ayrıldı, henüz harcanmadı." },
+  onay_bekliyor: { ad: "Onay bekliyor", renk: "#9A6B00", not: "Bütçeniz ayrıldı, henüz harcanmadı." },
   onaylandi:     { ad: "Onaylandı",     renk: "#9FC7A8", not: "Yayına alınıyor." },
   yayinda:       { ad: "Yayında",       renk: "#9FC7A8", not: "Reklamınız gösteriliyor." },
   bitti:         { ad: "Tamamlandı",    renk: "rgba(245,240,228,.62)", not: "" },
@@ -3607,23 +3611,23 @@ function KampanyaOnerileri({ kampanyaId, token, onUygulandi }) {
 
   return (
     <div style={{ marginTop: 16, borderTop: "1px solid rgba(201,162,75,.20)", paddingTop: 14 }}>
-      <div style={{ fontSize: 10.5, letterSpacing: "0.24em", color: "rgba(201,162,75,.82)", marginBottom: 10 }}>
+      <div style={{ fontSize: 10.5, letterSpacing: "0.24em", color: "#8C6A22", marginBottom: 10 }}>
         SİSTEM SİZİN İÇİN NE ÖĞRENDİ
       </div>
       <div style={{ display: "grid", gap: 8 }}>
         {oneriler.map((o) => (
           <div key={o.tur} style={{ background: "rgba(201,162,75,.05)", border: "1px solid rgba(201,162,75,.22)", borderLeft: "3px solid #C9A24B", padding: "10px 14px" }}>
             <div style={{ fontSize: 13, color: THEME.textLight, fontWeight: 500 }}>{o.baslik}</div>
-            <div style={{ fontSize: 12, color: "rgba(245,240,228,.62)", marginTop: 4, lineHeight: 1.6, fontWeight: 300 }}>{o.aciklama}</div>
+            <div style={{ fontSize: 12, color: "rgba(20,38,74,.62)", marginTop: 4, lineHeight: 1.6, fontWeight: 300 }}>{o.aciklama}</div>
             <button onClick={() => uygula(o)} disabled={uygulaniyor === o.tur} style={{
-              marginTop: 8, background: "none", color: "#F0D68A",
+              marginTop: 8, background: "none", color: "#8C6A22",
               border: "1px solid rgba(201,162,75,.4)", padding: "7px 14px", fontSize: 12,
               cursor: "pointer", fontFamily: "'Jost', sans-serif",
             }}>{uygulaniyor === o.tur ? "Uygulanıyor…" : "Uygula"}</button>
           </div>
         ))}
       </div>
-      {mesaj && <div style={{ fontSize: 12.5, color: "#F0D68A", marginTop: 8 }}>{mesaj}</div>}
+      {mesaj && <div style={{ fontSize: 12.5, color: "#8C6A22", marginTop: 8 }}>{mesaj}</div>}
     </div>
   );
 }
@@ -3649,14 +3653,14 @@ function KampanyaKokpit({ kampanyaId, token, yenilemeTetigi }) {
   if (hata || !rapor) return null;
   const t = rapor.toplam || {};
   const gunluk = rapor.gunluk || [];
-  const gold = "#F0D68A";
-  const dim = "rgba(245,240,228,.58)";
+  const gold = "#8C6A22";
+  const dim = "rgba(20,38,74,.58)";
   const border = "rgba(201,162,75,.20)";
 
   const stat = (l, v) => (
     <div>
       <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 18, fontWeight: 600, color: gold }}>{v}</div>
-      <div style={{ fontSize: 9, letterSpacing: "0.14em", color: "rgba(201,162,75,.75)", marginTop: 2 }}>{l}</div>
+      <div style={{ fontSize: 9, letterSpacing: "0.14em", color: "#8C6A22", marginTop: 2 }}>{l}</div>
     </div>
   );
   const sayi = (n) => (n == null ? "—" : Number(n).toLocaleString("tr-TR"));
@@ -3665,7 +3669,7 @@ function KampanyaKokpit({ kampanyaId, token, yenilemeTetigi }) {
   const rankRenk = (v) => {
     if (!v) return dim;
     if (String(v).toLowerCase().includes("üstü") || String(v).toLowerCase().includes("above")) return "#9FC7A8";
-    if (String(v).toLowerCase().includes("altı") || String(v).toLowerCase().includes("below")) return "#E09080";
+    if (String(v).toLowerCase().includes("altı") || String(v).toLowerCase().includes("below")) return "#B3392B";
     return gold;
   };
 
@@ -3676,7 +3680,7 @@ function KampanyaKokpit({ kampanyaId, token, yenilemeTetigi }) {
   // bir SVG halka — bütçenin ne kadarının kullanıldığını tek bakışta gösterir.
   const oran = Math.min(100, rapor.harcananOran ?? 0);
   const r = 42, cevre = 2 * Math.PI * r;
-  const halkaRenk = rapor.butceUyariSeviyesi === "kritik" ? "#E09080" : rapor.butceUyariSeviyesi === "uyari" ? "#E0B060" : gold;
+  const halkaRenk = rapor.butceUyariSeviyesi === "kritik" ? "#B3392B" : rapor.butceUyariSeviyesi === "uyari" ? "#E0B060" : gold;
 
   return (
     <div style={{ marginTop: 16, borderTop: `1px solid ${border}`, paddingTop: 14 }}>
@@ -3693,7 +3697,7 @@ function KampanyaKokpit({ kampanyaId, token, yenilemeTetigi }) {
           <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 18, color: THEME.textLight, fontWeight: 500 }}>{rapor.kitap}</div>
           <div style={{ fontSize: 12, color: dim, marginTop: 3 }}>{para(t.harcama)} / {para(rapor.butce)} harcandı</div>
           {rapor.dogrulama?.sonGuncelleme && (
-            <div style={{ fontSize: 10.5, color: "rgba(245,240,228,.42)", marginTop: 3 }}>
+            <div style={{ fontSize: 10.5, color: "rgba(20,38,74,.42)", marginTop: 3 }}>
               Son güncelleme: {new Date(rapor.dogrulama.sonGuncelleme).toLocaleString("tr-TR")}
             </div>
           )}
@@ -3707,7 +3711,7 @@ function KampanyaKokpit({ kampanyaId, token, yenilemeTetigi }) {
           marginBottom: 12, fontSize: 12, lineHeight: 1.6, padding: "8px 12px",
           background: rapor.butceUyariSeviyesi === "kritik" ? "rgba(224,144,128,.10)" : "rgba(224,176,96,.10)",
           border: `1px solid ${rapor.butceUyariSeviyesi === "kritik" ? "rgba(224,144,128,.4)" : "rgba(224,176,96,.4)"}`,
-          color: rapor.butceUyariSeviyesi === "kritik" ? "#E09080" : "#E0B060",
+          color: rapor.butceUyariSeviyesi === "kritik" ? "#B3392B" : "#E0B060",
         }}>
           Bütçenizin %{rapor.harcananOran}'i kullanıldı{rapor.butceUyariSeviyesi === "kritik" ? " — kampanya yakında otomatik duracak." : "."}
         </div>
@@ -3723,7 +3727,7 @@ function KampanyaKokpit({ kampanyaId, token, yenilemeTetigi }) {
 
       {(t.begeni || t.yorum || t.paylasim) ? (
         <div style={{ marginBottom: 14 }}>
-          <div style={{ fontSize: 9.5, letterSpacing: "0.18em", color: "rgba(201,162,75,.75)", marginBottom: 8 }}>GÖNDERİ ETKİLEŞİMİ</div>
+          <div style={{ fontSize: 9.5, letterSpacing: "0.18em", color: "#8C6A22", marginBottom: 8 }}>GÖNDERİ ETKİLEŞİMİ</div>
           <div style={{ display: "flex", gap: 20, fontSize: 12.5, color: dim, fontWeight: 300 }}>
             <span>{sayi(t.begeni)} beğeni</span><span>{sayi(t.yorum)} yorum</span><span>{sayi(t.paylasim)} paylaşım</span>
           </div>
@@ -3732,7 +3736,7 @@ function KampanyaKokpit({ kampanyaId, token, yenilemeTetigi }) {
 
       {t.video100 != null && (t.videoIzlenme > 0) ? (
         <div style={{ marginBottom: 14 }}>
-          <div style={{ fontSize: 9.5, letterSpacing: "0.18em", color: "rgba(201,162,75,.75)", marginBottom: 8 }}>VİDEO İZLENME (TAMAMLAMA)</div>
+          <div style={{ fontSize: 9.5, letterSpacing: "0.18em", color: "#8C6A22", marginBottom: 8 }}>VİDEO İZLENME (TAMAMLAMA)</div>
           <div style={{ display: "flex", gap: 2, height: 26 }}>
             {[["25%", t.video25], ["50%", t.video50], ["75%", t.video75], ["100%", t.video100]].map(([l, v]) => (
               <div key={l} style={{ flex: 1, textAlign: "center" }}>
@@ -3766,7 +3770,7 @@ function KampanyaKokpit({ kampanyaId, token, yenilemeTetigi }) {
 
       {(t.kaliteSirasi || t.etkilesimSirasi || t.donusumSirasi) && (
         <div style={{ marginBottom: 4 }}>
-          <div style={{ fontSize: 9.5, letterSpacing: "0.18em", color: "rgba(201,162,75,.75)", marginBottom: 8 }}>META KALİTE SIRALAMASI</div>
+          <div style={{ fontSize: 9.5, letterSpacing: "0.18em", color: "#8C6A22", marginBottom: 8 }}>META KALİTE SIRALAMASI</div>
           <div style={{ display: "flex", gap: 18, fontSize: 12, fontWeight: 500, flexWrap: "wrap" }}>
             {t.kaliteSirasi && <span style={{ color: rankRenk(t.kaliteSirasi) }}>Kreatif: {t.kaliteSirasi}</span>}
             {t.etkilesimSirasi && <span style={{ color: rankRenk(t.etkilesimSirasi) }}>Etkileşim: {t.etkilesimSirasi}</span>}
@@ -3777,7 +3781,7 @@ function KampanyaKokpit({ kampanyaId, token, yenilemeTetigi }) {
 
       {gunluk.length > 1 && (
         <div style={{ marginTop: 14 }}>
-          <div style={{ fontSize: 9.5, letterSpacing: "0.18em", color: "rgba(201,162,75,.75)", marginBottom: 8 }}>GÜNLÜK HARCAMA TRENDİ</div>
+          <div style={{ fontSize: 9.5, letterSpacing: "0.18em", color: "#8C6A22", marginBottom: 8 }}>GÜNLÜK HARCAMA TRENDİ</div>
           <div style={{ display: "flex", alignItems: "flex-end", gap: 3, height: 32 }}>
             {gunluk.slice(-14).map((g, i, arr) => {
               const maxH = Math.max(...arr.map((x) => Number(x.harcama) || 0), 1);
@@ -3788,7 +3792,7 @@ function KampanyaKokpit({ kampanyaId, token, yenilemeTetigi }) {
         </div>
       )}
 
-      <div style={{ fontSize: 9.5, color: "rgba(245,240,228,.38)", marginTop: 12, lineHeight: 1.6 }}>
+      <div style={{ fontSize: 9.5, color: "rgba(20,38,74,.38)", marginTop: 12, lineHeight: 1.6 }}>
         Bu rakamlar doğrudan Meta'dan alınır, olduğu gibi gösterilir.
       </div>
     </div>
@@ -3849,30 +3853,30 @@ function ReklamEgitimi() {
   return (
     <div style={{ marginTop: 30, marginBottom: 20 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16 }}>
-        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#F0D68A", fontWeight: 600 }}>Reklam Eğitimi</span>
+        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Reklam Eğitimi</span>
         <span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} />
       </div>
-      <div style={{ fontSize: 12.5, color: "rgba(245,240,228,.58)", marginBottom: 16, lineHeight: 1.6, fontWeight: 300 }}>
+      <div style={{ fontSize: 12.5, color: "rgba(20,38,74,.58)", marginBottom: 16, lineHeight: 1.6, fontWeight: 300 }}>
         Kendi reklamınızı en iyi şekilde yönetmek için 8 kısa bölüm.
       </div>
       <div style={{ display: "grid", gap: 2, background: "rgba(201,162,75,.16)", border: "1px solid rgba(201,162,75,.24)" }}>
         {REKLAM_EGITIM_MODULLERI.map((m) => {
           const acik = acikModul === m.no;
           return (
-            <div key={m.no} style={{ background: "rgba(12,23,48,.55)" }}>
+            <div key={m.no} style={{ background: "#FFFFFF" }}>
               <button onClick={() => setAcikModul(acik ? null : m.no)} style={{
                 width: "100%", textAlign: "left", background: "none", border: "none", cursor: "pointer",
                 padding: "16px 20px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12,
               }}>
                 <div>
-                  <div style={{ fontSize: 10, letterSpacing: "0.2em", color: "rgba(201,162,75,.75)", marginBottom: 4 }}>{String(m.no).padStart(2, "0")}</div>
+                  <div style={{ fontSize: 10, letterSpacing: "0.2em", color: "#8C6A22", marginBottom: 4 }}>{String(m.no).padStart(2, "0")}</div>
                   <div style={{ fontSize: 14.5, color: THEME.textLight, fontWeight: 500 }}>{m.bas}</div>
-                  <div style={{ fontSize: 12, color: "rgba(245,240,228,.58)", marginTop: 4, fontWeight: 300, lineHeight: 1.5 }}>{m.ozet}</div>
+                  <div style={{ fontSize: 12, color: "rgba(20,38,74,.58)", marginTop: 4, fontWeight: 300, lineHeight: 1.5 }}>{m.ozet}</div>
                 </div>
-                <span style={{ color: "#F0D68A", fontSize: 16, flexShrink: 0 }}>{acik ? "−" : "+"}</span>
+                <span style={{ color: "#8C6A22", fontSize: 16, flexShrink: 0 }}>{acik ? "−" : "+"}</span>
               </button>
               {acik && (
-                <div style={{ padding: "0 20px 18px", fontSize: 13, color: "rgba(245,240,228,.78)", lineHeight: 1.7, fontWeight: 300 }}>
+                <div style={{ padding: "0 20px 18px", fontSize: 13, color: "rgba(20,38,74,.78)", lineHeight: 1.7, fontWeight: 300 }}>
                   {m.icerik}
                 </div>
               )}
@@ -4095,14 +4099,14 @@ function KendiKampanyam({ books, token }) {
     boxSizing: "border-box", background: "rgba(255,255,255,.015)", color: THEME.textLight,
     fontFamily: "'Jost', sans-serif", width: "100%",
   };
-  const etiket = { fontSize: 10.5, letterSpacing: "0.28em", color: "rgba(201,162,75,.82)", marginBottom: 7 };
+  const etiket = { fontSize: 10.5, letterSpacing: "0.28em", color: "#8C6A22", marginBottom: 7 };
 
   const gunluk = Number(butce) && Number(gun) ? Math.round(Number(butce) / Number(gun)) : 0;
 
   return (
     <div style={{ marginBottom: 34 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16 }}>
-        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#F0D68A", fontWeight: 600 }}>Kendi Kampanyam</span>
+        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Kendi Kampanyam</span>
         <span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} />
       </div>
 
@@ -4134,7 +4138,7 @@ function KendiKampanyam({ books, token }) {
               tek görsel otomatik kırpılırsa logo/başlık kesilebilir. */}
           <div>
             <div style={etiket}>REKLAM GÖRSELİ</div>
-            <div style={{ fontSize: 12.5, color: "rgba(245,240,228,.58)", marginBottom: 10, lineHeight: 1.6, fontWeight: 300 }}>
+            <div style={{ fontSize: 12.5, color: "rgba(20,38,74,.58)", marginBottom: 10, lineHeight: 1.6, fontWeight: 300 }}>
               İsterseniz kendi görselinizi yükleyin — yüklemezseniz kitabınızın kapağı kullanılır.
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
@@ -4143,16 +4147,16 @@ function KendiKampanyam({ books, token }) {
                 { format: "story", baslikMetin: "Story / Reels (dikey)", gorsel: gorselStory, yuklendi: gorselStoryYuklendi, uyari: gorselStoryUyari, yukleniyor: gorselStoryYukleniyor, secFn: gorselSecStory, yukleFn: gorseliYukleStory },
               ].map((g) => (
                 <div key={g.format} style={{ border: "1px solid rgba(201,162,75,.28)", padding: "10px 12px", background: g.yuklendi ? "rgba(159,199,168,.06)" : "rgba(255,255,255,.015)" }}>
-                  <div style={{ fontSize: 11, color: "rgba(245,240,228,.72)", marginBottom: 6 }}>{g.baslikMetin} {g.yuklendi && <span style={{ color: "#9FC7A8" }}>✓</span>}</div>
+                  <div style={{ fontSize: 11, color: "rgba(20,38,74,.72)", marginBottom: 6 }}>{g.baslikMetin} {g.yuklendi && <span style={{ color: "#9FC7A8" }}>✓</span>}</div>
                   <input type="file" accept="image/png,image/jpeg,image/gif,image/webp" onChange={g.secFn}
-                    style={{ display: "block", width: "100%", fontSize: 11, color: "rgba(245,240,228,.72)", marginBottom: g.gorsel ? 8 : 0 }} />
+                    style={{ display: "block", width: "100%", fontSize: 11, color: "rgba(20,38,74,.72)", marginBottom: g.gorsel ? 8 : 0 }} />
                   {g.gorsel && (
                     <div>
                       <img src={g.gorsel.dataUrl} alt="" style={{ width: g.format === "story" ? 40 : 56, height: 56, objectFit: "cover", border: "1px solid rgba(201,162,75,.28)" }} />
                       {g.uyari && <div style={{ fontSize: 10, color: "#E0B060", marginTop: 5, lineHeight: 1.5 }}>{g.uyari}</div>}
                       {!g.yuklendi && (
                         <button onClick={g.yukleFn} disabled={g.yukleniyor} style={{
-                          display: "block", marginTop: 6, background: "none", color: "#F0D68A",
+                          display: "block", marginTop: 6, background: "none", color: "#8C6A22",
                           border: "1px solid rgba(201,162,75,.4)", padding: "6px 10px", fontSize: 10.5,
                           cursor: "pointer", fontFamily: "'Jost', sans-serif",
                         }}>{g.yukleniyor ? "Yükleniyor…" : "Kaydet"}</button>
@@ -4177,7 +4181,7 @@ function KendiKampanyam({ books, token }) {
               gelişmiş ayarlar — doldurmazsanız makul varsayılanlar kullanılır. */}
           <div>
             <button onClick={() => setGelismisAcik(!gelismisAcik)} style={{
-              background: "none", border: "none", color: "rgba(201,162,75,.82)", fontSize: 11,
+              background: "none", border: "none", color: "#8C6A22", fontSize: 11,
               letterSpacing: "0.2em", cursor: "pointer", padding: 0, fontFamily: "'Jost', sans-serif",
             }}>{gelismisAcik ? "− GELİŞMİŞ AYARLARI GİZLE" : "+ GELİŞMİŞ AYARLAR (metin, hedefleme, yönlendirme)"}</button>
           </div>
@@ -4273,9 +4277,9 @@ function KendiKampanyam({ books, token }) {
           </div>
 
           {/* Bütçe tahmini — MST'nin gerçek geçmiş performansından hesaplanır */}
-          <div style={{ background: "linear-gradient(160deg, rgba(201,162,75,.07), rgba(10,20,40,.45))",
+          <div style={{ background: "linear-gradient(160deg,#FFFFFF,#FBF3DE)",
             border: "1px solid rgba(201,162,75,.30)", padding: "18px 20px" }}>
-            <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "rgba(201,162,75,.82)", marginBottom: 14 }}>
+            <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "#8C6A22", marginBottom: 14 }}>
               BU BÜTÇEYLE BEKLENEN
             </div>
 
@@ -4292,21 +4296,21 @@ function KendiKampanyam({ books, token }) {
                         background: THEME.altinMetin, WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent" }}>
                         {x.a.toLocaleString("tr-TR")}–{x.u.toLocaleString("tr-TR")}
                       </div>
-                      <div style={{ fontSize: 9.5, letterSpacing: "0.2em", color: "rgba(201,162,75,.75)", marginTop: 4 }}>{x.e}</div>
+                      <div style={{ fontSize: 9.5, letterSpacing: "0.2em", color: "#8C6A22", marginTop: 4 }}>{x.e}</div>
                     </div>
                   ))}
                 </div>
-                <div style={{ fontSize: 13, color: "rgba(245,240,228,.72)", marginTop: 14, lineHeight: 1.7, fontWeight: 300 }}>
-                  Günlük yaklaşık <b style={{ color: "#F0D68A", fontWeight: 500 }}>{tahmin.gunluk} ₺</b> harcanır.
+                <div style={{ fontSize: 13, color: "rgba(20,38,74,.72)", marginTop: 14, lineHeight: 1.7, fontWeight: 300 }}>
+                  Günlük yaklaşık <b style={{ color: "#8C6A22", fontWeight: 500 }}>{tahmin.gunluk} ₺</b> harcanır.
                   {tahmin.tiklamaMaliyeti ? ` Tıklama başına ortalama ${tahmin.tiklamaMaliyeti} ₺.` : ""}
                 </div>
-                <div style={{ fontSize: 12, color: "rgba(245,240,228,.52)", marginTop: 10, lineHeight: 1.65, fontWeight: 300 }}>
+                <div style={{ fontSize: 12, color: "rgba(20,38,74,.52)", marginTop: 10, lineHeight: 1.65, fontWeight: 300 }}>
                   {tahmin.uyari}
                 </div>
               </>
             ) : (
-              <div style={{ fontSize: 13.5, color: "rgba(245,240,228,.72)", lineHeight: 1.7, fontWeight: 300 }}>
-                Günlük yaklaşık <b style={{ color: "#F0D68A", fontWeight: 500 }}>{gunluk} ₺</b> harcanır.
+              <div style={{ fontSize: 13.5, color: "rgba(20,38,74,.72)", lineHeight: 1.7, fontWeight: 300 }}>
+                Günlük yaklaşık <b style={{ color: "#8C6A22", fontWeight: 500 }}>{gunluk} ₺</b> harcanır.
                 {tahmin?.mesaj ? " " + tahmin.mesaj : ""} En az {kurallar?.butceMin || 1000} ₺ öneriyoruz —
                 daha düşük bütçeler yeterli veriye ulaşamadan tükeniyor. Reklam satış garantisi değildir.
               </div>
@@ -4319,21 +4323,21 @@ function KendiKampanyam({ books, token }) {
           {gorselDurumu?.feedVar && (
             <div>
               <button onClick={onizlemeGetir} disabled={onizlemeYukleniyor} style={{
-                background: "none", color: "rgba(245,240,228,.72)", border: "1px solid rgba(201,162,75,.28)",
+                background: "none", color: "rgba(20,38,74,.72)", border: "1px solid rgba(201,162,75,.28)",
                 padding: "10px 16px", fontSize: 12.5, cursor: "pointer", fontFamily: "'Jost', sans-serif",
               }}>{onizlemeYukleniyor ? "Meta'dan önizleme isteniyor…" : "Yayınlamadan önce gerçek önizlemeyi gör"}</button>
               {onizlemeler && (
                 <div style={{ display: "grid", gridTemplateColumns: onizlemeler.story ? "1fr 1fr" : "1fr", gap: 10, marginTop: 10 }}>
                   {onizlemeler.feed && (
                     <div>
-                      <div style={{ fontSize: 10, color: "rgba(245,240,228,.52)", marginBottom: 4 }}>AKIŞTA BÖYLE GÖRÜNECEK</div>
+                      <div style={{ fontSize: 10, color: "rgba(20,38,74,.52)", marginBottom: 4 }}>AKIŞTA BÖYLE GÖRÜNECEK</div>
                       <div style={{ border: "1px solid rgba(201,162,75,.28)", maxHeight: 380, overflowY: "auto" }}
                         dangerouslySetInnerHTML={{ __html: onizlemeler.feed }} />
                     </div>
                   )}
                   {onizlemeler.story && (
                     <div>
-                      <div style={{ fontSize: 10, color: "rgba(245,240,228,.52)", marginBottom: 4 }}>HİKAYEDE BÖYLE GÖRÜNECEK</div>
+                      <div style={{ fontSize: 10, color: "rgba(20,38,74,.52)", marginBottom: 4 }}>HİKAYEDE BÖYLE GÖRÜNECEK</div>
                       <div style={{ border: "1px solid rgba(201,162,75,.28)", maxHeight: 380, overflowY: "auto" }}
                         dangerouslySetInnerHTML={{ __html: onizlemeler.story }} />
                     </div>
@@ -4346,29 +4350,29 @@ function KendiKampanyam({ books, token }) {
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             <Dugme tur="asil" onClick={gonder} disabled={calisiyor || !bookId}>{calisiyor ? "GÖNDERİLİYOR..." : "KAMPANYAYI BAŞLAT"}</Dugme>
             <button onClick={mstYapsinGonder} disabled={calisiyor || !bookId} style={{
-              background: "none", color: "rgba(245,240,228,.62)", border: "1px solid rgba(201,162,75,.28)",
+              background: "none", color: "rgba(20,38,74,.62)", border: "1px solid rgba(201,162,75,.28)",
               padding: "13px 18px", fontSize: 13, cursor: "pointer", fontFamily: "'Jost', sans-serif",
             }}>Kurmak istemiyorum, MST yapsın</button>
             <button onClick={() => setAcik(false)} style={{
-              background: "none", color: "rgba(245,240,228,.62)", border: "1px solid rgba(201,162,75,.28)",
+              background: "none", color: "rgba(20,38,74,.62)", border: "1px solid rgba(201,162,75,.28)",
               padding: "13px 20px", fontSize: 14, cursor: "pointer", fontFamily: "'Jost', sans-serif",
             }}>Vazgeç</button>
           </div>
         </div>
       )}
 
-      {mesaj && <div style={{ fontSize: 14, color: "#F0D68A", marginBottom: 18, lineHeight: 1.7 }}>{mesaj}</div>}
+      {mesaj && <div style={{ fontSize: 14, color: "#8C6A22", marginBottom: 18, lineHeight: 1.7 }}>{mesaj}</div>}
 
       {liste && liste.length > 0 && (
         <div style={{ display: "grid", gap: 2, background: "rgba(201,162,75,.16)", border: "1px solid rgba(201,162,75,.24)" }}>
           {liste.map((k) => {
             const d = KAMPANYA_DURUM[k.durum] || KAMPANYA_DURUM.onay_bekliyor;
             return (
-              <div key={k.id} style={{ background: "rgba(12,23,48,.55)", padding: "22px 24px" }}>
+              <div key={k.id} style={{ background: "#FFFFFF", padding: "22px 24px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
                   <div>
                     <div style={{ fontSize: 15, color: THEME.textLight, fontWeight: 500 }}>{k.kitap}</div>
-                    <div style={{ fontSize: 13, color: "rgba(245,240,228,.62)", marginTop: 4, fontWeight: 300 }}>
+                    <div style={{ fontSize: 13, color: "rgba(20,38,74,.62)", marginTop: 4, fontWeight: 300 }}>
                       {k.hedefKitle} · {k.gun} gün · {k.butce} ₺
                     </div>
                   </div>
@@ -4382,10 +4386,10 @@ function KendiKampanyam({ books, token }) {
                     gerçek hata saklı ama önceden sadece "reddedildi" durumunda
                     gösteriliyordu, yazar hiç öğrenemiyordu). Artık ikisi ayrılıyor. */}
                 {d.not && !(k.durum === "onaylandi" && k.redSebebi) && (
-                  <div style={{ fontSize: 13, color: "rgba(245,240,228,.58)", marginTop: 8, fontWeight: 300 }}>{d.not}</div>
+                  <div style={{ fontSize: 13, color: "rgba(20,38,74,.58)", marginTop: 8, fontWeight: 300 }}>{d.not}</div>
                 )}
                 {k.redSebebi && k.durum === "reddedildi" && (
-                  <div style={{ fontSize: 13, color: "#E09080", marginTop: 8, fontWeight: 300 }}>Sebep: {k.redSebebi}</div>
+                  <div style={{ fontSize: 13, color: "#B3392B", marginTop: 8, fontWeight: 300 }}>Sebep: {k.redSebebi}</div>
                 )}
                 {k.redSebebi && k.durum === "onaylandi" && (
                   <div style={{ fontSize: 13, color: "#E0B060", marginTop: 8, fontWeight: 300, lineHeight: 1.6 }}>
@@ -4407,17 +4411,17 @@ function KendiKampanyam({ books, token }) {
                         <div key={x.e}>
                           <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 22, fontWeight: 600,
                             background: THEME.altinMetin, WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent" }}>{x.v}</div>
-                          <div style={{ fontSize: 9.5, letterSpacing: "0.2em", color: "rgba(201,162,75,.75)", marginTop: 3 }}>{x.e}</div>
+                          <div style={{ fontSize: 9.5, letterSpacing: "0.2em", color: "#8C6A22", marginTop: 3 }}>{x.e}</div>
                         </div>
                       ))}
                     </div>
                     {k.tiklamaMaliyeti != null && (
-                      <div style={{ fontSize: 13, color: "rgba(245,240,228,.62)", marginTop: 12, fontWeight: 300 }}>
+                      <div style={{ fontSize: 13, color: "rgba(20,38,74,.62)", marginTop: 12, fontWeight: 300 }}>
                         Tıklama başına {k.tiklamaMaliyeti} ₺
                       </div>
                     )}
                     {k.satisFarki != null && (
-                      <div style={{ fontSize: 14, color: k.satisFarki > 0 ? "#9FC7A8" : "rgba(245,240,228,.62)", marginTop: 8, fontWeight: 300 }}>
+                      <div style={{ fontSize: 14, color: k.satisFarki > 0 ? "#9FC7A8" : "rgba(20,38,74,.62)", marginTop: 8, fontWeight: 300 }}>
                         Kampanya başladığından beri satış: {k.satisOncesi} → {k.satisSonrasi}
                         {k.satisFarki > 0 ? ` (+${k.satisFarki})` : ""}
                       </div>
@@ -4429,7 +4433,7 @@ function KendiKampanyam({ books, token }) {
 
                 {["onay_bekliyor", "onaylandi"].includes(k.durum) && (
                   <button onClick={() => iptal(k.id)} style={{
-                    marginTop: 14, background: "none", color: "rgba(245,240,228,.62)",
+                    marginTop: 14, background: "none", color: "rgba(20,38,74,.62)",
                     border: "1px solid rgba(201,162,75,.28)", padding: "9px 16px", fontSize: 13,
                     cursor: "pointer", fontFamily: "'Jost', sans-serif",
                   }}>İptal et ve bütçemi geri al</button>
@@ -4445,12 +4449,12 @@ function KendiKampanyam({ books, token }) {
 
 const TEKLIF_GORUNUM = {
   basvuru:      { ad: "Başvurunuz alındı",   renk: "#C9A24B", aciklama: "Ekibimiz teklifinizi hazırlıyor." },
-  teklif_hazir: { ad: "Teklifiniz hazır",     renk: "#F0D68A", aciklama: "İnceleyip onaylayabilirsiniz." },
+  teklif_hazir: { ad: "Teklifiniz hazır",     renk: "#8C6A22", aciklama: "İnceleyip onaylayabilirsiniz." },
   onaylandi:    { ad: "Onayladınız",          renk: "#9FC7A8", aciklama: "Başlangıç için sizinle iletişime geçilecek." },
   yurutuluyor:  { ad: "Yürütülüyor",          renk: "#9FC7A8", aciklama: "Çalışma devam ediyor." },
-  tamamlandi:   { ad: "Tamamlandı",           renk: "rgba(245,240,228,.62)", aciklama: "" },
-  reddedildi:   { ad: "Reddettiniz",          renk: "rgba(245,240,228,.48)", aciklama: "" },
-  iptal:        { ad: "İptal edildi",         renk: "rgba(245,240,228,.48)", aciklama: "" },
+  tamamlandi:   { ad: "Tamamlandı",           renk: "rgba(20,38,74,.62)", aciklama: "" },
+  reddedildi:   { ad: "Reddettiniz",          renk: "rgba(20,38,74,.48)", aciklama: "" },
+  iptal:        { ad: "İptal edildi",         renk: "rgba(20,38,74,.48)", aciklama: "" },
 };
 
 function AdSection({ books, token, onRefresh }) {
@@ -4480,7 +4484,7 @@ function AdSection({ books, token, onRefresh }) {
   return (
     <div>
       <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16 }}>
-        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#F0D68A", fontWeight: 600 }}>Reklam &amp; Tanıtım</span>
+        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Reklam &amp; Tanıtım</span>
         <span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} />
       </div>
 
@@ -4488,13 +4492,13 @@ function AdSection({ books, token, onRefresh }) {
 
       <ReklamEgitimi />
 
-      {mesaj && <div style={{ fontSize: 14, color: "#F0D68A", marginBottom: 20, lineHeight: 1.7 }}>{mesaj}</div>}
+      {mesaj && <div style={{ fontSize: 14, color: "#8C6A22", marginBottom: 20, lineHeight: 1.7 }}>{mesaj}</div>}
 
       {/* Başvuru ve teklif geçmişi */}
       {teklifler && teklifler.length > 0 && (
         <>
           <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}>
-            <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#F0D68A", fontWeight: 600 }}>Başvurularınız</span>
+            <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Başvurularınız</span>
             <span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} />
           </div>
           <div style={{ display: "grid", gap: 2, background: "rgba(201,162,75,.16)", border: "1px solid rgba(201,162,75,.24)" }}>
@@ -4502,28 +4506,28 @@ function AdSection({ books, token, onRefresh }) {
               const g = TEKLIF_GORUNUM[t.durum] || TEKLIF_GORUNUM.basvuru;
               const kalemler = Array.isArray(t.kalemler) ? t.kalemler : [];
               return (
-                <div key={t.id} style={{ background: "rgba(12,23,48,.55)", padding: "22px 24px" }}>
+                <div key={t.id} style={{ background: "#FFFFFF", padding: "22px 24px" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
                     <div style={{ minWidth: 0, flex: 1 }}>
                       {t.kitap && <div style={{ fontSize: 15, color: THEME.textLight, fontWeight: 500 }}>{t.kitap}</div>}
-                      <div style={{ fontSize: 14, color: "rgba(245,240,228,.72)", marginTop: 5, lineHeight: 1.7, fontWeight: 300 }}>{t.hedef}</div>
+                      <div style={{ fontSize: 14, color: "rgba(20,38,74,.72)", marginTop: 5, lineHeight: 1.7, fontWeight: 300 }}>{t.hedef}</div>
                     </div>
                     <div style={{ fontSize: 10.5, letterSpacing: "0.16em", color: g.renk, border: `1px solid ${g.renk}`, padding: "4px 10px", height: "fit-content", whiteSpace: "nowrap" }}>
                       {g.ad.toLocaleUpperCase("tr-TR")}
                     </div>
                   </div>
-                  {g.aciklama && <div style={{ fontSize: 13, color: "rgba(245,240,228,.58)", marginTop: 8, fontWeight: 300 }}>{g.aciklama}</div>}
+                  {g.aciklama && <div style={{ fontSize: 13, color: "rgba(20,38,74,.58)", marginTop: 8, fontWeight: 300 }}>{g.aciklama}</div>}
 
                   {kalemler.length > 0 && (
                     <div style={{ marginTop: 16, borderTop: "1px solid rgba(201,162,75,.20)", paddingTop: 14 }}>
-                      <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "rgba(201,162,75,.82)", marginBottom: 10 }}>TEKLİF</div>
+                      <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "#8C6A22", marginBottom: 10 }}>TEKLİF</div>
                       {kalemler.map((k, i) => (
                         <div key={i} style={{ display: "flex", justifyContent: "space-between", gap: 12, fontSize: 14, marginBottom: 8 }}>
                           <div style={{ minWidth: 0 }}>
                             <div style={{ color: THEME.textLight }}>{k.ad}</div>
-                            {k.aciklama && <div style={{ fontSize: 12.5, color: "rgba(245,240,228,.52)", fontWeight: 300 }}>{k.aciklama}</div>}
+                            {k.aciklama && <div style={{ fontSize: 12.5, color: "rgba(20,38,74,.52)", fontWeight: 300 }}>{k.aciklama}</div>}
                           </div>
-                          <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 18, color: "#F0D68A", whiteSpace: "nowrap" }}>
+                          <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 18, color: "#8C6A22", whiteSpace: "nowrap" }}>
                             {Number(k.tutar).toLocaleString("tr-TR")} ₺
                           </div>
                         </div>
@@ -4535,14 +4539,14 @@ function AdSection({ books, token, onRefresh }) {
                           {Number(t.toplam).toLocaleString("tr-TR")} ₺
                         </span>
                       </div>
-                      {t.teklif_notu && <div style={{ fontSize: 13.5, color: "rgba(245,240,228,.62)", marginTop: 12, lineHeight: 1.7, fontWeight: 300 }}>{t.teklif_notu}</div>}
-                      {t.gecerlilik && <div style={{ fontSize: 12, color: "rgba(245,240,228,.48)", marginTop: 8 }}>Geçerlilik: {new Date(t.gecerlilik).toLocaleDateString("tr-TR")}</div>}
+                      {t.teklif_notu && <div style={{ fontSize: 13.5, color: "rgba(20,38,74,.62)", marginTop: 12, lineHeight: 1.7, fontWeight: 300 }}>{t.teklif_notu}</div>}
+                      {t.gecerlilik && <div style={{ fontSize: 12, color: "rgba(20,38,74,.48)", marginTop: 8 }}>Geçerlilik: {new Date(t.gecerlilik).toLocaleDateString("tr-TR")}</div>}
 
                       {t.durum === "teklif_hazir" && (
                         <div style={{ display: "flex", gap: 10, marginTop: 14 }}>
                           <Dugme tur="asil" onClick={() => karar(t.id, "onayla")}>ONAYLIYORUM</Dugme>
                           <button onClick={() => karar(t.id, "reddet")} style={{
-                            background: "none", color: "rgba(245,240,228,.62)", border: "1px solid rgba(201,162,75,.28)",
+                            background: "none", color: "rgba(20,38,74,.62)", border: "1px solid rgba(201,162,75,.28)",
                             padding: "11px 18px", fontSize: 13.5, cursor: "pointer", fontFamily: "'Jost', sans-serif",
                           }}>Şimdilik hayır</button>
                         </div>
@@ -4552,7 +4556,7 @@ function AdSection({ books, token, onRefresh }) {
 
                   {t.rapor_metni && (
                     <div style={{ marginTop: 16, background: "rgba(201,162,75,.04)", border: "1px solid rgba(201,162,75,.24)", padding: "14px 16px" }}>
-                      <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "rgba(201,162,75,.82)", marginBottom: 8 }}>SONUÇ RAPORU</div>
+                      <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "#8C6A22", marginBottom: 8 }}>SONUÇ RAPORU</div>
                       <div style={{ fontSize: 14, color: THEME.textLight, lineHeight: 1.75, fontWeight: 300, whiteSpace: "pre-wrap" }}>{t.rapor_metni}</div>
                     </div>
                   )}
@@ -4579,16 +4583,16 @@ function ExtrasSection({ books, requests, onSubmit }) {
         <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 15, color: THEME.vip }}>✦ VIP Ek Hizmetler</div>
         <div style={{ fontSize: 14, color: THEME.textMuted, marginTop: 4, lineHeight: 1.6 }}>Kitaplarınız otomatik olarak Amazon üzerinden dünyaya açılır. Her kitap için 1 dile çeviri hakkınız bulunur.</div>
       </div>
-      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#F0D68A", fontWeight: 600 }}>Kitap çeviri hakları</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
+      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Kitap çeviri hakları</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
       <div style={{ marginBottom: 18 }}>{books.map((b) => (<div key={b.id} style={{ display: "flex", justifyContent: "space-between", fontSize: 14.5, padding: "6px 0", borderBottom: `1px solid ${THEME.divider}`, color: THEME.textLight }}><span>{b.title}</span><span style={{ color: b.translationsUsed >= b.translationQuota ? THEME.danger : THEME.success }}>{b.translationsUsed}/{b.translationQuota} kullanıldı</span></div>))}</div>
-      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#F0D68A", fontWeight: 600 }}>Çeviri talebi oluştur</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
+      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Çeviri talebi oluştur</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
       <form onSubmit={submit} style={{ background: THEME.yuzey, border: `1px solid ${THEME.vipBorder}`, borderRadius: 0, padding: 14, display: "flex", flexDirection: "column", gap: 10, marginBottom: 18 }}>
         <select value={bookId} onChange={(e) => setBookId(e.target.value)} style={inputStyle}>{books.map((b) => <option key={b.id} value={b.id}>{b.title}</option>)}</select>
         <select value={language} onChange={(e) => setLanguage(e.target.value)} style={inputStyle}>{LANGUAGES.map((l) => <option key={l} value={l}>{l}</option>)}</select>
         {quotaUsed && <div style={{ fontSize: 14, color: THEME.danger }}>Bu kitap için çeviri hakkınızı kullandınız. Ek hak için yayınevi ile iletişime geçin.</div>}
         <button type="submit" disabled={quotaUsed} style={{ background: quotaUsed ? THEME.disabledBg : THEME.vip, color: quotaUsed ? THEME.disabledFg : "#140A22", border: "none", borderRadius: 0, padding: "10px 0", fontSize: 14.5, cursor: quotaUsed ? "not-allowed" : "pointer", fontWeight: 600 }}>Çeviri Talebini Gönder</button>
       </form>
-      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#F0D68A", fontWeight: 600 }}>Taleplerim</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
+      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Taleplerim</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
       {requests.length === 0 && <div style={{ fontSize: 14.5, color: THEME.textMuted }}>Henüz çeviri talebi oluşturmadınız.</div>}
       {requests.map((r) => (<div key={r.id} style={{ background: THEME.yuzey, border: `1px solid ${THEME.border}`, borderRadius: 0, padding: "12px 14px", marginBottom: 8 }}><div style={{ display: "flex", justifyContent: "space-between" }}><span style={{ fontSize: 15, color: THEME.textLight }}>{r.bookTitle} → {r.language}</span><span style={{ fontSize: 14, color: r.status === "devam" ? THEME.warn : THEME.success }}>{r.status === "devam" ? "Devam ediyor" : "Tamamlandı"}</span></div></div>))}
     </div>
@@ -4682,7 +4686,7 @@ function StoreSection({ plan, books, wallet, notices, orders, onOrder, onSubmitN
   const available = SERVICES.filter((s) => s.plans.includes(plan));
   return (
     <div>
-      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#F0D68A", fontWeight: 600 }}>Yazar mağazası · kariyerinizi büyütecek hizmetler</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
+      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Yazar mağazası · kariyerinizi büyütecek hizmetler</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
       <PaymentNotice wallet={wallet} notices={notices} onSubmit={onSubmitNotice} label="HİZMET BAKİYESİ" token={token} />
       {available.map((s) => (
         <ServiceCard key={s.key} service={s} books={books} wallet={wallet} onOrder={onOrder} expanded={openKey === s.key} onToggle={() => setOpenKey(openKey === s.key ? null : s.key)} ordersForService={orders.filter((o) => o.serviceKey === s.key)} />
@@ -4722,19 +4726,19 @@ function EarningsSection({ account }) {
           { deger: tl(totalKilitli), etiket: "KİLİTLİ TELİF", alt: "Stok tükenince açılır" },
           { deger: formatDate(account.nextPayoutDate), etiket: "SONRAKİ ÖDEME", alt: "Planlanan tarih", kucuk: true },
         ].map((k) => (
-          <div key={k.etiket} style={{ background: "rgba(12,23,48,.62)", padding: "clamp(22px, 5vw, 34px) clamp(14px, 3vw, 26px)", textAlign: "center" }}>
+          <div key={k.etiket} style={{ background: "#FFFFFF", padding: "clamp(22px, 5vw, 34px) clamp(14px, 3vw, 26px)", textAlign: "center" }}>
             <div style={{
               fontFamily: "'Cormorant Garamond', serif", fontSize: k.kucuk ? "clamp(19px, 4vw, 26px)" : "clamp(30px, 6vw, 44px)", fontWeight: 600, lineHeight: 1,
               background: THEME.altinMetin, WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent",
             }}>{k.deger}</div>
-            <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "rgba(201,162,75,.82)", fontWeight: 600, margin: "11px 0 9px" }}>{k.etiket}</div>
-            <div style={{ fontSize: 13.5, color: "rgba(245,240,228,.70)", fontWeight: 300, lineHeight: 1.6 }}>{k.alt}</div>
+            <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "#8C6A22", fontWeight: 600, margin: "11px 0 9px" }}>{k.etiket}</div>
+            <div style={{ fontSize: 13.5, color: "rgba(20,38,74,.70)", fontWeight: 300, lineHeight: 1.6 }}>{k.alt}</div>
           </div>
         ))}
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16 }}>
-        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#F0D68A", fontWeight: 600 }}>Kitap Başına Telif (yaşam boyu)</span>
+        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Kitap Başına Telif (yaşam boyu)</span>
         <span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} />
       </div>
       <div style={{ background: THEME.yuzey, border: `1px solid ${THEME.border}`, borderRadius: 0, padding: "4px 14px", marginBottom: 18 }}>
@@ -4776,7 +4780,7 @@ function EarningsSection({ account }) {
       {/* MST vs DİĞERLERİ TELİF KARŞILAŞTIRMASI */}
       <div style={{ marginTop: 20 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16 }}>
-        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#F0D68A", fontWeight: 600 }}>Telif Oranı Karşılaştırması</span>
+        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Telif Oranı Karşılaştırması</span>
         <span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} />
       </div>
         <div style={{ background: THEME.yuzey, border: `1px solid ${THEME.border}`, borderRadius: 0, overflow: "hidden" }}>
@@ -4848,11 +4852,11 @@ function NewBookForm({ onSubmit, submissions }) {
 
 // ---- "Veridian" ilhamlı açık tema (yalnızca bu ekrana özel — uygulamanın geri kalanı koyu temada kalır) ----
 const VTHEME = {
-  bg: ROYAL, card: ROYAL2, cardAlt: ROYAL3,
-  emerald: GOLD, emeraldMid: GOLD_BR, emeraldSoft: "rgba(201,162,75,0.10)",
-  gold: GOLD, goldSoft: "rgba(201,162,75,0.14)",
-  textDark: IVORY, textMuted: "rgba(245,240,228,0.80)", divider: "rgba(201,162,75,0.20)",
-  danger: "#E09080",
+  bg: "#FFFFFF", card: "#FFFFFF", cardAlt: "#F3EEE0",
+  emerald: "#9A7424", emeraldMid: "#B58A2E", emeraldSoft: "rgba(201,162,75,0.14)",
+  gold: "#9A7424", goldSoft: "rgba(201,162,75,0.16)",
+  textDark: "#14264A", textMuted: "rgba(20,38,74,0.78)", divider: "#E4DCC8",
+  danger: "#B3392B",
 };
 
 // Ekranı saran dönen neon çerçeve — AI/menajer ile konuşurken "özel alan" hissi
@@ -4976,7 +4980,7 @@ function StockOrbitTab({ books, account, token, onQuickAction, onAkademiAc }) {
           </div>
           <div style={{ textAlign: "right" }}>
             <div style={{ fontSize: 14.5, color: VTHEME.textMuted }}>{todayStr}</div>
-            <div style={{ fontSize: 10.5, letterSpacing: "0.28em", textTransform: "uppercase", color: "rgba(201,162,75,.82)", fontWeight: 600 }}>{weekdayStr}</div>
+            <div style={{ fontSize: 10.5, letterSpacing: "0.28em", textTransform: "uppercase", color: "#8C6A22", fontWeight: 600 }}>{weekdayStr}</div>
           </div>
         </div>
 
@@ -4993,7 +4997,7 @@ function StockOrbitTab({ books, account, token, onQuickAction, onAkademiAc }) {
             { deger: totalBooksSold, etiket: "TOPLAM SATIŞ", alt: "Tüm zamanlar" },
             { deger: `%${avgFill}`, etiket: "ORT. DOLULUK", alt: "Stok kapasitesi" },
           ].map((c) => (
-            <div key={c.etiket} style={{ background: "rgba(12,23,48,.62)", padding: "clamp(22px, 5vw, 38px) clamp(14px, 3vw, 34px)", textAlign: "center" }}>
+            <div key={c.etiket} style={{ background: "#FFFFFF", padding: "clamp(22px, 5vw, 38px) clamp(14px, 3vw, 34px)", textAlign: "center" }}>
               {/* .rcell .rnum — dev serif rakam, altın gradyan metin */}
               <div style={{
                 fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(34px, 7vw, 52px)", fontWeight: 600, lineHeight: 1,
@@ -5001,10 +5005,10 @@ function StockOrbitTab({ books, account, token, onQuickAction, onAkademiAc }) {
                 WebkitTextFillColor: "transparent",
               }}>{c.deger}</div>
               {/* .rcell .rlbl — minik, versal, 0.28em harf aralığı */}
-              <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "rgba(201,162,75,.82)", fontWeight: 600, margin: "11px 0 9px" }}>
+              <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "#8C6A22", fontWeight: 600, margin: "11px 0 9px" }}>
                 {c.etiket}
               </div>
-              <div style={{ fontSize: 14, color: "rgba(245,240,228,.70)", fontWeight: 300, lineHeight: 1.65 }}>{c.alt}</div>
+              <div style={{ fontSize: 14, color: "rgba(20,38,74,.70)", fontWeight: 300, lineHeight: 1.65 }}>{c.alt}</div>
             </div>
           ))}
         </div>
@@ -5013,7 +5017,7 @@ function StockOrbitTab({ books, account, token, onQuickAction, onAkademiAc }) {
         {onAkademiAc && (
           <div onClick={onAkademiAc} style={{
             cursor: 'pointer', marginBottom: 16,
-            background: 'linear-gradient(135deg,rgba(201,162,75,.12) 0%,rgba(5,13,26,.8) 100%)',
+            background: 'linear-gradient(135deg,#1A2F58 0%,#14264A 100%)',
             border: '1px solid rgba(201,162,75,.4)',
             padding: '18px 20px',
             position: 'relative', overflow: 'hidden',
@@ -5034,16 +5038,16 @@ function StockOrbitTab({ books, account, token, onQuickAction, onAkademiAc }) {
             </div>
             <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12}}>
               <div style={{flex:1}}>
-                <div style={{fontSize:9,letterSpacing:'.3em',color:'rgba(201,162,75,.65)',marginBottom:6}}>MST YAZARLIK AKADEMİSİ · ÜCRETSİZ</div>
+                <div style={{fontSize:9,letterSpacing:'.3em',color:'rgba(240,214,138,.85)',marginBottom:6}}>MST YAZARLIK AKADEMİSİ · ÜCRETSİZ</div>
                 <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:20,color:'#F0D68A',marginBottom:4}}>122 modül · 11 günde profesyonel yazar</div>
-                <div style={{fontSize:12,color:'rgba(245,240,228,.5)'}}>Sosyal medya · Lansman · Topluluk · PR · Veri analizi</div>
+                <div style={{fontSize:12,color:'rgba(245,240,228,.72)'}}>Sosyal medya · Lansman · Topluluk · PR · Veri analizi</div>
               </div>
               {/* Animasyonlu ok */}
               <div style={{width:42,height:42,border:'1px solid rgba(201,162,75,.5)',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,fontSize:18,color:'#C9A24B',animation:'akWidgetParla 2s ease infinite'}}>→</div>
             </div>
             <div style={{display:'flex',gap:6,marginTop:12,flexWrap:'wrap'}}>
               {['Modül 1 Açık','Her Gün 1 Modül','AI Geri Bildirim'].map(t => (
-                <div key={t} style={{border:'1px solid rgba(201,162,75,.2)',padding:'3px 10px',fontSize:9,letterSpacing:'.14em',color:'rgba(201,162,75,.6)'}}>{t}</div>
+                <div key={t} style={{border:'1px solid rgba(201,162,75,.2)',padding:'3px 10px',fontSize:9,letterSpacing:'.14em',color:'rgba(240,214,138,.85)'}}>{t}</div>
               ))}
             </div>
           </div>
@@ -5062,10 +5066,10 @@ function StockOrbitTab({ books, account, token, onQuickAction, onAkademiAc }) {
             <div>
               <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 600, fontSize: "clamp(38px, 9vw, 58px)", lineHeight: 1,
                 background: THEME.altinMetin, WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent" }}>{totalStock}</div>
-              <div style={{ fontSize: 10.5, letterSpacing: "0.28em", textTransform: "uppercase", color: "rgba(201,162,75,.82)", fontWeight: 600, marginTop: 11 }}>TOPLAM SATIŞ</div>
-              <div style={{ fontSize: 14, color: "rgba(245,240,228,.70)", fontWeight: 300, marginTop: 5 }}>{book.title}</div>
+              <div style={{ fontSize: 10.5, letterSpacing: "0.28em", textTransform: "uppercase", color: "#8C6A22", fontWeight: 600, marginTop: 11 }}>TOPLAM SATIŞ</div>
+              <div style={{ fontSize: 14, color: "rgba(20,38,74,.70)", fontWeight: 300, marginTop: 5 }}>{book.title}</div>
             </div>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 9.5, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 500, color: "#F0D68A", border: "1px solid rgba(201,162,75,.45)", background: "none", padding: "5px 10px" }}>{PLATFORMS.length} KANAL</div>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 9.5, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 500, color: "#8C6A22", border: "1px solid rgba(201,162,75,.45)", background: "none", padding: "5px 10px" }}>{PLATFORMS.length} KANAL</div>
           </div>
 
           {/* kanal satırları — en çok satandan aza sıralı */}
@@ -5101,11 +5105,11 @@ function StockOrbitTab({ books, account, token, onQuickAction, onAkademiAc }) {
             display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, color: "#C9A24B" }}>◔</span>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 15, color: THEME.textLight, fontWeight: 500 }}>Yayınevinden destek talep et</div>
-            <div style={{ fontSize: 13, color: "rgba(245,240,228,.66)", marginTop: 3, fontWeight: 300 }}>
-              Kitabınız, telifiniz, siparişiniz — her konuda. <b style={{ fontWeight: 400, color: "#F0D68A" }}>Ücretsiz.</b>
+            <div style={{ fontSize: 13, color: "rgba(20,38,74,.66)", marginTop: 3, fontWeight: 300 }}>
+              Kitabınız, telifiniz, siparişiniz — her konuda. <b style={{ fontWeight: 400, color: "#8C6A22" }}>Ücretsiz.</b>
             </div>
           </div>
-          <span style={{ color: "rgba(201,162,75,.7)", fontSize: 18 }}>→</span>
+          <span style={{ color: "#8C6A22", fontSize: 18 }}>→</span>
         </div>
 
         {/* A.I. — satış tablosunun altında, tıklayınca sohbete gider */}
@@ -5116,7 +5120,7 @@ function StockOrbitTab({ books, account, token, onQuickAction, onAkademiAc }) {
           {[["◇", "İndirimli\nTalep", "indirim"], ["◫", "Mağaza", "magaza"], ["◈", "Reklam", "reklam"], ["◔", "Destek\nÜcretsiz", "destek"]].map(([icon, label, target]) => (
             <button key={label} onClick={() => target === "indirim" ? setDiscountOpen(true) : (onQuickAction && onQuickAction(target))} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 6, padding: "0 2px", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit" }}>
               <div style={{ width: 38, height: 38, border: "1px solid rgba(201,162,75,.32)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, color: "#C9A24B" }}>{icon}</div>
-              <span style={{ fontSize: 10.5, letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(245,240,228,.80)", fontWeight: 500, textAlign: "center", lineHeight: 1.5, whiteSpace: "pre-line" }}>{label}</span>
+              <span style={{ fontSize: 10.5, letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(20,38,74,.80)", fontWeight: 500, textAlign: "center", lineHeight: 1.5, whiteSpace: "pre-line" }}>{label}</span>
             </button>
           ))}
         </div>
@@ -5188,7 +5192,7 @@ function AccountSection({ account, token, referrals, onRefer, otherItems, onNavi
     <div>
       {otherItems && otherItems.length > 0 && (
         <div style={{ marginBottom: 24 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#F0D68A", fontWeight: 600 }}>Diğer işlemler</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
+          <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Diğer işlemler</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
           <div style={{ background: THEME.yuzey, border: `1px solid ${THEME.border}`, borderRadius: 0, overflow: "hidden" }}>
             {otherItems.map(([key, label, icon], i) => (
               <button key={key} onClick={() => onNavigate && onNavigate(key)} style={{
@@ -5204,14 +5208,14 @@ function AccountSection({ account, token, referrals, onRefer, otherItems, onNavi
           </div>
         </div>
       )}
-      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#F0D68A", fontWeight: 600 }}>Sözleşme özeti</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
+      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Sözleşme özeti</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
       <div style={{ background: THEME.yuzey, border: `1px solid ${THEME.border}`, borderRadius: 0, padding: "14px 16px", marginBottom: 48 }}>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 15, padding: "6px 0", borderBottom: `1px solid ${THEME.divider}`, color: THEME.textLight }}><span style={{ color: THEME.textMuted }}>Süre</span><span>{account.contract.term}</span></div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 15, padding: "6px 0", borderBottom: `1px solid ${THEME.divider}`, color: THEME.textLight }}><span style={{ color: THEME.textMuted }}>Münhasırlık</span><span>{account.contract.exclusivity}</span></div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 15, padding: "6px 0", color: THEME.textLight }}><span style={{ color: THEME.textMuted }}>İmza tarihi</span><span>{formatDate(account.contract.signedDate)}</span></div>
       </div>
 
-      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#F0D68A", fontWeight: 600 }}>Yazar getir, kazan</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
+      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Yazar getir, kazan</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
       <div style={{ background: `linear-gradient(135deg, ${THEME.headerGradA} 0%, ${THEME.headerGradB} 100%)`, borderRadius: 0, padding: "16px 18px", marginBottom: 12, color: THEME.textLight, border: `1px solid ${THEME.border}` }}>
         <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 15 }}>Referans Kodunuz: <span style={{ color: THEME.cyan, fontFamily: "'Cormorant Garamond', serif" }}>{referralCode}</span></div>
         <div style={{ fontSize: 14, color: THEME.textMuted, marginTop: 6, lineHeight: 1.6 }}>Getirdiğiniz her yazar MST'ye katıldığında hizmet bakiyenize {tl(REFERRAL_REWARD)} yansır.</div>
@@ -5235,7 +5239,7 @@ function AccountSection({ account, token, referrals, onRefer, otherItems, onNavi
         </div>
       )}
 
-      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#F0D68A", fontWeight: 600 }}>Şifre değiştir</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
+      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Şifre değiştir</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
       <form onSubmit={submit} style={{ background: THEME.yuzey, border: `1px solid ${THEME.border}`, borderRadius: 0, padding: 14, display: "flex", flexDirection: "column", gap: 10, marginBottom: 48 }}>
         <input type="password" value={oldPass} onChange={(e) => setOldPass(e.target.value)} placeholder="Mevcut şifre" style={inputStyle} />
         <input type="password" value={pass} onChange={(e) => setPass(e.target.value)} placeholder="Yeni şifre" style={inputStyle} />
@@ -5245,7 +5249,7 @@ function AccountSection({ account, token, referrals, onRefer, otherItems, onNavi
         <Dugme type="submit" tur="asil" disabled={pwBusy}>{pwBusy ? "Kaydediliyor..." : "Kaydet"}</Dugme>
       </form>
 
-      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#F0D68A", fontWeight: 600 }}>Sikça sorulan sorular</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
+      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Sikça sorulan sorular</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
       {FAQ_ITEMS.map((f, i) => (
         <div key={i} style={{ background: THEME.yuzey, border: `1px solid ${THEME.border}`, borderRadius: 0, marginBottom: 8, padding: "12px 14px" }}>
           <button onClick={() => setOpenFaq(openFaq === i ? null : i)} style={{ width: "100%", background: "none", border: "none", padding: 0, textAlign: "left", cursor: "pointer", fontSize: 15, color: THEME.textLight }}>{f.q}</button>
@@ -5644,24 +5648,24 @@ function AISubscribeScreen({ account, accountName, wallet, onSubscribe, token })
 
       {/* ── YETENEKLER ── */}
       <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 18 }}>
-        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#F0D68A", fontWeight: 600 }}>Beş uzman, tek sohbet</span>
+        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Beş uzman, tek sohbet</span>
         <span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} />
       </div>
 
       <div style={{ display: "grid", gap: 2, background: "rgba(201,162,75,.16)", border: "1px solid rgba(201,162,75,.24)", marginBottom: 12 }}>
         {roller.map((x, i) => (
           <div key={x.ad} onClick={() => setAcikRol(i)} style={{
-            background: i === acikRol ? "rgba(201,162,75,.09)" : "rgba(12,23,48,.55)",
+            background: i === acikRol ? "rgba(201,162,75,.09)" : "#FFFFFF",
             padding: "16px 18px", cursor: "pointer", display: "flex", alignItems: "center", gap: 14,
           }}>
             <span style={{
               width: 34, height: 34, flexShrink: 0, border: `1px solid ${i === acikRol ? "#C9A24B" : "rgba(201,162,75,.3)"}`,
               display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15,
-              color: i === acikRol ? "#F0D68A" : "rgba(201,162,75,.7)",
+              color: i === acikRol ? "#8C6A22" : "rgba(201,162,75,.7)",
             }}>{x.kod}</span>
             <div style={{ minWidth: 0 }}>
-              <div style={{ fontSize: 15, color: i === acikRol ? "#F0D68A" : THEME.textLight, fontWeight: 500 }}>{x.ad}</div>
-              <div style={{ fontSize: 13, color: "rgba(245,240,228,.66)", fontWeight: 300, marginTop: 2 }}>{x.vaat}</div>
+              <div style={{ fontSize: 15, color: i === acikRol ? "#8C6A22" : THEME.textLight, fontWeight: 500 }}>{x.ad}</div>
+              <div style={{ fontSize: 13, color: "rgba(20,38,74,.66)", fontWeight: 300, marginTop: 2 }}>{x.vaat}</div>
             </div>
           </div>
         ))}
@@ -5669,10 +5673,10 @@ function AISubscribeScreen({ account, accountName, wallet, onSubscribe, token })
 
       {/* Seçilen rolün detayı + örnek soru */}
       <div style={{ background: THEME.yuzey, border: "1px solid rgba(201,162,75,.28)", padding: "20px 22px", marginBottom: 30 }}>
-        <div style={{ fontSize: 14.5, color: "rgba(245,240,228,.84)", lineHeight: 1.8, fontWeight: 300 }}>{r.detay}</div>
+        <div style={{ fontSize: 14.5, color: "rgba(20,38,74,.84)", lineHeight: 1.8, fontWeight: 300 }}>{r.detay}</div>
         <div style={{ marginTop: 16, paddingTop: 14, borderTop: "1px solid rgba(201,162,75,.18)" }}>
-          <div style={{ fontSize: 10, letterSpacing: "0.28em", color: "rgba(201,162,75,.8)", marginBottom: 8 }}>ÖRNEK SORU</div>
-          <div style={{ fontSize: 14.5, color: "#F0D68A", fontStyle: "italic", lineHeight: 1.7, fontWeight: 300 }}>“{r.ornek}”</div>
+          <div style={{ fontSize: 10, letterSpacing: "0.28em", color: "#8C6A22", marginBottom: 8 }}>ÖRNEK SORU</div>
+          <div style={{ fontSize: 14.5, color: "#8C6A22", fontStyle: "italic", lineHeight: 1.7, fontWeight: 300 }}>“{r.ornek}”</div>
         </div>
       </div>
 
@@ -5683,9 +5687,9 @@ function AISubscribeScreen({ account, accountName, wallet, onSubscribe, token })
           ["Her an açık", "Gece üçte aklınıza gelen soruyu sormak için randevu gerekmez."],
           ["Kayıt tutmaz", "Yazdıklarınız saklanmaz. Yayınevi sohbetlerinizi göremez."],
         ].map(([b, a]) => (
-          <div key={b} style={{ background: "rgba(12,23,48,.55)", padding: "16px 18px" }}>
+          <div key={b} style={{ background: "#FFFFFF", padding: "16px 18px" }}>
             <div style={{ fontSize: 14.5, color: THEME.textLight, fontWeight: 500 }}>{b}</div>
-            <div style={{ fontSize: 13.5, color: "rgba(245,240,228,.70)", marginTop: 4, lineHeight: 1.7, fontWeight: 300 }}>{a}</div>
+            <div style={{ fontSize: 13.5, color: "rgba(20,38,74,.70)", marginTop: 4, lineHeight: 1.7, fontWeight: 300 }}>{a}</div>
           </div>
         ))}
       </div>
@@ -5693,39 +5697,39 @@ function AISubscribeScreen({ account, accountName, wallet, onSubscribe, token })
       {/* ── FİYAT ── */}
       <div style={{
         position: "relative",
-        background: "linear-gradient(160deg, rgba(201,162,75,.08), rgba(10,20,40,.55))",
+        background: "linear-gradient(160deg,#FFFFFF,#FBF3DE)",
         border: "1px solid rgba(201,162,75,.42)", padding: "34px 26px", textAlign: "center", marginBottom: 20,
       }}>
         {[{ top: -5, left: -5 }, { top: -5, right: -5 }, { bottom: -5, left: -5 }, { bottom: -5, right: -5 }].map((k, i) => (
           <span key={i} style={{ position: "absolute", ...k, width: 9, height: 9, background: "#C9A24B", transform: "rotate(45deg)" }} />
         ))}
 
-        <div style={{ fontSize: 10.5, letterSpacing: "0.3em", color: "rgba(201,162,75,.85)" }}>AYLIK ABONELİK</div>
+        <div style={{ fontSize: 10.5, letterSpacing: "0.3em", color: "#8C6A22" }}>AYLIK ABONELİK</div>
         <div style={{
           fontFamily: "'Cormorant Garamond', serif", fontSize: 52, fontWeight: 600, lineHeight: 1, marginTop: 10,
           background: THEME.altinMetin, WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent",
         }}>{AI_PRICE} ₺</div>
-        <div style={{ fontSize: 13.5, color: "rgba(245,240,228,.66)", marginTop: 8, fontWeight: 300 }}>
+        <div style={{ fontSize: 13.5, color: "rgba(20,38,74,.66)", marginTop: 8, fontWeight: 300 }}>
           İstediğiniz zaman durdurabilirsiniz
         </div>
 
         <Dugme tur="asil" onClick={handle} disabled={odemeAciliyor}>{odemeAciliyor ? "ÖDEME SAYFASI AÇILIYOR..." : "DANIŞMANIMI BAŞLAT"}</Dugme>
         {AI_PRICE > wallet.balance && !odemeAciliyor && (
-          <div style={{ fontSize: 12.5, color: "rgba(245,240,228,.55)", marginTop: 10, lineHeight: 1.6 }}>
+          <div style={{ fontSize: 12.5, color: "rgba(20,38,74,.55)", marginTop: 10, lineHeight: 1.6 }}>
             Bakiyeniz {Math.max(1, Math.ceil(AI_PRICE - Number(wallet.balance || 0)))} ₺ eksik — butona dokunduğunuzda güvenli ödeme sayfası açılır, ödeme sonrası aboneliğinizi başlatabilirsiniz.
           </div>
         )}
 
-        {error && <div style={{ fontSize: 13.5, color: "#E09080", marginTop: 14 }}>{error}</div>}
+        {error && <div style={{ fontSize: 13.5, color: "#B3392B", marginTop: 14 }}>{error}</div>}
 
-        <div style={{ fontSize: 12.5, color: "rgba(245,240,228,.5)", marginTop: 14, lineHeight: 1.6, fontWeight: 300 }}>
+        <div style={{ fontSize: 12.5, color: "rgba(20,38,74,.5)", marginTop: 14, lineHeight: 1.6, fontWeight: 300 }}>
           Bakiyeniz: {wallet.balance} ₺ · Uygulama içi kullanım hakkınızdan düşer
         </div>
       </div>
 
-      <div style={{ fontSize: 12.5, color: "rgba(245,240,228,.5)", textAlign: "center", lineHeight: 1.7, fontWeight: 300, marginBottom: 10 }}>
+      <div style={{ fontSize: 12.5, color: "rgba(20,38,74,.5)", textAlign: "center", lineHeight: 1.7, fontWeight: 300, marginBottom: 10 }}>
         Yayınevine soru sormak için aboneliğe gerek yok —
-        <b style={{ fontWeight: 400, color: "rgba(245,240,228,.7)" }}> Destek bölümü ücretsizdir.</b>
+        <b style={{ fontWeight: 400, color: "rgba(20,38,74,.7)" }}> Destek bölümü ücretsizdir.</b>
       </div>
     </div>
   );
@@ -5829,7 +5833,7 @@ function AIAssistant({ account, token, onSubscribe }) {
           <div style={{ width: 34, height: 34, borderRadius: "50%", background: "radial-gradient(circle at 40% 35%,#C9A24B,#0C1730)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, flexShrink: 0 }}>🤝</div>
           <div>
             <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 15 }}>Menajerim</div>
-            <div style={{ fontSize: 12.5, color: "rgba(245,240,228,.62)", marginTop: 2, fontWeight: 300 }}>Yazarlık danışmanınız · abonelik</div>
+            <div style={{ fontSize: 12.5, color: "rgba(20,38,74,.62)", marginTop: 2, fontWeight: 300 }}>Yazarlık danışmanınız · abonelik</div>
           </div>
         </div>
         <div style={{ fontSize: 15, color: THEME.textMuted, marginTop: 10, lineHeight: 1.5 }}>Eğitimci · Reklam Uzmanı · Analiz Uzmanı · Satış Uzmanı · Program Yöneticisi — tek çatı altında. Geçmiş yazışmalarınız size daha iyi yardımcı olabilmek için saklanır.</div>
@@ -10226,9 +10230,7 @@ function YazarUygulamasi({ onAdayGirisTamam } = {}) {
     <div style={{
       position: "fixed", inset: 0, overflowY: "auto", overflowX: "hidden",
       // Sitedeki .hero katmanlaması: üstten altın spot, alttan lacivert derinlik
-      background: `radial-gradient(760px 460px at 50% 0%, rgba(201,162,75,.13), transparent 66%),
-                   radial-gradient(1200px 700px at 50% 100%, rgba(26,47,88,.55), transparent 70%),
-                   linear-gradient(180deg,#060B17 0%, #0B1528 52%, #070D1B 100%)`,
+      background: `radial-gradient(760px 420px at 50% 0%, rgba(201,162,75,.10), transparent 66%), #FBF8F1`,
       backgroundAttachment: "fixed",
       fontFamily: "'Jost', sans-serif", fontWeight: 400, lineHeight: 1.7, color: THEME.textLight,
     }}>
@@ -10241,7 +10243,7 @@ function YazarUygulamasi({ onAdayGirisTamam } = {}) {
       <GridBackdrop />
       <ScanLine />
       <div style={{ position: "relative", zIndex: 2 }}>
-      <div style={{ background: THEME.headerBg, padding: "22px 0 16px", color: THEME.textLight, borderBottom: `1px solid rgba(201,162,75,0.28)` }}>
+      <div style={{ background: "linear-gradient(180deg,#14264A,#0F1E3C)", padding: "22px 0 16px", color: "#F5F0E4", borderBottom: `1px solid rgba(201,162,75,0.5)` }}>
         <div style={{ maxWidth: 1080, margin: "0 auto", padding: "0 clamp(12px, 4vw, 40px)", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
             <img src={LOGO_HEADER} alt="MST" style={{ width: "clamp(42px, 11vw, 54px)", height: "auto", flexShrink: 0 }} />
@@ -10250,13 +10252,13 @@ function YazarUygulamasi({ onAdayGirisTamam } = {}) {
                 fontFamily: "'Cormorant Garamond', serif", fontWeight: 600, fontSize: "clamp(15px, 4.4vw, 23px)", letterSpacing: "0.18em", lineHeight: 1.15, whiteSpace: "nowrap",
                 background: THEME.altinMetin, WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent",
               }}>MST YAYINCILIK</div>
-              <div style={{ fontSize: "clamp(8px, 2.2vw, 9.5px)", letterSpacing: "0.3em", color: "rgba(201,162,75,.72)", marginTop: 4, whiteSpace: "nowrap" }}>YAZAR ASİSTANINIZ</div>
+              <div style={{ fontSize: "clamp(8px, 2.2vw, 9.5px)", letterSpacing: "0.3em", color: "#8C6A22", marginTop: 4, whiteSpace: "nowrap" }}>YAZAR ASİSTANINIZ</div>
+              <div style={{ marginTop: 6 }}><PlanBadge plan={account.plan} /></div>
             </div>
-            <div style={{ marginLeft: 4, flexShrink: 0 }}><PlanBadge plan={account.plan} /></div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
             <NotificationBell account={account} />
-            <button onClick={() => setSession(null)} style={{ background: "none", border: `1px solid ${THEME.border}`, color: THEME.cyan, fontSize: "clamp(12px, 3.2vw, 14px)", borderRadius: 0, padding: "5px 10px", cursor: "pointer", whiteSpace: "nowrap", flexShrink: 0 }}>ÇIKIŞ</button>
+            <button onClick={() => setSession(null)} style={{ background: "none", border: "1px solid rgba(201,162,75,0.45)", color: "#F0D68A", fontSize: "clamp(12px, 3.2vw, 14px)", borderRadius: 0, padding: "5px 10px", cursor: "pointer", whiteSpace: "nowrap", flexShrink: 0 }}>ÇIKIŞ</button>
           </div>
         </div>
       </div>
@@ -10293,7 +10295,7 @@ function YazarUygulamasi({ onAdayGirisTamam } = {}) {
               <>
                 {/* PERFORMANS ÖZETİ */}
                 <div style={{ background: THEME.yuzey, border: `1px solid ${THEME.border}`, borderRadius: 0, padding: "14px 16px", marginBottom: 14 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#F0D68A", fontWeight: 600 }}>Kütüphaneniz</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Kütüphaneniz</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 10 }}>
                     <div>
                       <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 22, color: THEME.gold, fontWeight: 700 }}>{kitapSayisi}</div>
@@ -10381,7 +10383,7 @@ function YazarUygulamasi({ onAdayGirisTamam } = {}) {
             ? <MSTAkademi yazarAdi={account.name} yazarUnvan={account.title} yazarId={account.id}
                 token={session.token} ilerlemeUcu="/api/author/akademi-ilerleme"
                 onKapat={() => setAkademiAcik(false)} />
-            : <div style={{padding:40,textAlign:'center',color:'rgba(245,240,228,.5)'}}>Yükleniyor...</div>;
+            : <div style={{padding:40,textAlign:'center',color:'rgba(20,38,74,.5)'}}>Yükleniyor...</div>;
         })()}
         {tab === "destek" && (<><Announcements items={myAnnouncements} /><DestekAyrimi /><SupportSection requests={myRequests} onSubmit={submitRequest} /></>)}
         {tab === "hesabim" && <AccountSection account={account} token={session.token} referrals={myReferrals} onRefer={submitReferral} otherItems={OTHER_ITEMS} onNavigate={setTab} />}

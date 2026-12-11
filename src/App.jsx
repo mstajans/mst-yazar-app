@@ -2587,7 +2587,7 @@ function LoginScreen({ onLogin, onAdayGirisTamam }) {
       const res = await fetch(`${BACKEND_URL}/api/author/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username: user, password: pass }),
+        body: JSON.stringify({ username: user.trim(), password: pass }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -2861,8 +2861,8 @@ function LoginScreen({ onLogin, onAdayGirisTamam }) {
             {/* YAZARIM sekmesi — mevcut kullanıcı adı/şifre formu */}
             {sekme === "yazar" && (
               <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 12, animation: "mstFadeUp .35s both" }}>
-                <input className="mst-input" value={user} onChange={(e) => setUser(e.target.value)} placeholder="Kullanıcı Adı" autoComplete="username" />
-                <input className="mst-input" type="password" value={pass} onChange={(e) => setPass(e.target.value)} placeholder="Şifre" autoComplete="current-password" />
+                <input className="mst-input" value={user} onChange={(e) => setUser(e.target.value)} placeholder="Kullanıcı Adı" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} />
+                <input className="mst-input" type="password" value={pass} onChange={(e) => setPass(e.target.value)} placeholder="Şifre" autoComplete="current-password" autoCapitalize="none" autoCorrect="off" spellCheck={false} />
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 14, color: "rgba(20,38,74,0.85)" }}>
                   <label style={{ display: "flex", alignItems: "center", gap: 6, cursor: "pointer" }}>
                     <input type="checkbox" checked={remember} onChange={() => setRemember(!remember)} style={{ accentColor: LT.gold }} />

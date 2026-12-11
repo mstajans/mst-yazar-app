@@ -259,7 +259,7 @@ function OkunmamisDuyurular({ duyurular, yazarId, token }) {
         border: "1px solid rgba(201,162,75,.38)", padding: "30px 28px 26px",
         backdropFilter: "blur(2px)",
       }}>
-        <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "#8C6A22", fontWeight: 600, marginBottom: 14 }}>
+        <div style={{ fontSize: 12, letterSpacing: "0.28em", color: "#8C6A22", fontWeight: 600, marginBottom: 14 }}>
           MST YAYINCILIK{bekleyen.length > 1 ? ` · ${sira + 1}/${bekleyen.length}` : ""}
         </div>
 
@@ -272,7 +272,7 @@ function OkunmamisDuyurular({ duyurular, yazarId, token }) {
         </div>
 
         {d.date && (
-          <div style={{ fontSize: 11.5, color: "rgba(20,38,74,0.85)", marginTop: 16 }}>{d.date}</div>
+          <div style={{ fontSize: 12, color: "rgba(20,38,74,0.85)", marginTop: 16 }}>{d.date}</div>
         )}
 
         <div style={{ marginTop: 22, display: "flex", alignItems: "center", justifyContent: "center", gap: 14 }}>
@@ -341,14 +341,14 @@ function AICocKarti({ token, onAc }) {
       {/* Sıradaki adım — karşılamadan farklıysa ve kısa bir satır olarak */}
       {karsilama && hedef && (
         <div style={{ marginTop: 10, paddingTop: 12, borderTop: "1px solid rgba(201,162,75,.16)" }}>
-          <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "#8C6A22", marginBottom: 7 }}>SIRADAKİ ADIM</div>
+          <div style={{ fontSize: 12, letterSpacing: "0.28em", color: "#8C6A22", marginBottom: 7 }}>SIRADAKİ ADIM</div>
           <div style={{ fontSize: 14, color: "rgba(20,38,74,.80)", lineHeight: 1.7, fontWeight: 300 }}>{hedef}</div>
         </div>
       )}
 
       {/* Sohbete davet */}
       <div style={{ marginTop: 12, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontSize: 15, fontWeight: 600, color: THEME.cyan }}>
-        <span style={{ fontSize: 10.5, letterSpacing: "0.28em", textTransform: "uppercase" }}>Menajerimle konuşmak için dokun</span>
+        <span style={{ fontSize: 12, letterSpacing: "0.28em", textTransform: "uppercase" }}>Menajerimle konuşmak için dokun</span>
       </div>
     </div>
   );
@@ -485,7 +485,7 @@ function GorevListesi({ oyun, token, onRefresh }) {
             <span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} />
           </div>
           {/* Levha: kapsayıcı altın, hücreler arası 2px → saç teli çizgiler */}
-          <div style={{ display: "grid", gap: 2, background: "rgba(201,162,75,.16)", border: "1px solid rgba(201,162,75,.24)" }}>
+          <div className="mst-tilegrid" style={{  }}>
             {gruplar[p].map((g) => <GorevKart key={g.id} g={g} token={token} onRefresh={onRefresh} />)}
           </div>
         </div>
@@ -497,7 +497,7 @@ function GorevListesi({ oyun, token, onRefresh }) {
             <span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} />
           </div>
           <div style={{ fontSize: 14, color: THEME.textMuted, marginBottom: 10, lineHeight: 1.5 }}>MST''nin sunduğu gelişim fırsatları. Bu hizmetlerden yararlandığında ödülün otomatik tanımlanır.</div>
-          <div style={{ display: "grid", gap: 2, background: "rgba(201,162,75,.16)", border: "1px solid rgba(201,162,75,.24)" }}>
+          <div className="mst-tilegrid" style={{  }}>
             {hizmetGorevler.map((g) => <GorevKart key={g.id} g={g} token={token} onRefresh={onRefresh} />)}
           </div>
         </div>
@@ -1036,7 +1036,7 @@ function GirisAnimasyonu({ gorunur, metin = "GİRİŞ YAPILIYOR" }) {
         <div style={{ height: "100%", background: "linear-gradient(90deg,#8C6A22,#F0D68A)", animation: "gaCubuk 1.8s ease-in-out infinite" }} />
       </div>
 
-      <div style={{ fontSize: 10, letterSpacing: "0.3em", color: "rgba(201,162,75,.7)", fontFamily: "'Jost', sans-serif" }}>
+      <div style={{ fontSize: 12, letterSpacing: "0.3em", color: "rgba(201,162,75,.7)", fontFamily: "'Jost', sans-serif" }}>
         {metin}
       </div>
     </div>
@@ -1191,7 +1191,7 @@ function DemoDeneyimi({ kod }) {
     { ad: "İdefix", oran: 0.09 }, { ad: "Pazarama", oran: 0.06 },
   ].map((p) => ({ ...p, satis: Math.round(satisTahmin * p.oran) }));
 
-  const etiket = { fontSize: 10, letterSpacing: "0.3em", color: "rgba(201,162,75,.85)", fontWeight: 600 };
+  const etiket = { fontSize: 12, letterSpacing: "0.3em", color: "rgba(201,162,75,.85)", fontWeight: 600 };
   const baslik = { fontFamily: "'Cormorant Garamond', serif", fontSize: 29, fontWeight: 600, lineHeight: 1.2, color: "#fff", marginTop: 12 };
   const govde = { fontSize: 15, color: "rgba(245,240,228,.82)", lineHeight: 1.85, fontWeight: 300, marginTop: 14 };
   const inputStyle = {
@@ -1201,7 +1201,7 @@ function DemoDeneyimi({ kod }) {
   };
   const altinYazi = { background: THEME.altinMetin, WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent" };
   const ornekRozet = (
-    <span style={{ fontSize: 9, letterSpacing: "0.16em", color: "rgba(245,240,228,.5)", border: "1px solid rgba(245,240,228,.24)", padding: "3px 7px", whiteSpace: "nowrap" }}>ÖRNEK</span>
+    <span style={{ fontSize: 11, letterSpacing: "0.16em", color: "rgba(245,240,228,.5)", border: "1px solid rgba(245,240,228,.24)", padding: "3px 7px", whiteSpace: "nowrap" }}>ÖRNEK</span>
   );
 
   const gonder = async () => {
@@ -1246,7 +1246,7 @@ function DemoDeneyimi({ kod }) {
           </div>
 
           <div style={{ maxWidth: 340, margin: "0 auto", textAlign: "left" }}>
-            <div style={{ fontSize: 10, letterSpacing: "0.28em", color: "rgba(201,162,75,.85)", marginBottom: 8 }}>ESERİNİZİN ADI</div>
+            <div style={{ fontSize: 12, letterSpacing: "0.28em", color: "rgba(201,162,75,.85)", marginBottom: 8 }}>ESERİNİZİN ADI</div>
             <input style={inputStyle} value={kitapAdi} onChange={(e) => setKitapAdi(e.target.value)}
               placeholder="Kitabınızın adını yazın" />
             <div style={{ fontSize: 12.5, color: "rgba(245,240,228,.5)", marginTop: 8, lineHeight: 1.6 }}>
@@ -1277,10 +1277,10 @@ function DemoDeneyimi({ kod }) {
               <KapakMaketi baslik={eserAdi} yazar={d.adayAd} boyut={0.62} />
               <div style={{ flex: 1, minWidth: 150 }}>
                 <Sayac hedef={satisTahmin} sonEk="" stil={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 46, fontWeight: 600, lineHeight: 1, ...altinYazi }} />
-                <div style={{ fontSize: 10, letterSpacing: "0.22em", color: "rgba(201,162,75,.8)", marginTop: 6 }}>TOPLAM SATIŞ</div>
+                <div style={{ fontSize: 12, letterSpacing: "0.22em", color: "rgba(201,162,75,.8)", marginTop: 6 }}>TOPLAM SATIŞ</div>
                 <div style={{ marginTop: 14 }}>
                   <Sayac hedef={seciliTelif} sonEk=" ₺" stil={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 27, fontWeight: 600, ...altinYazi }} />
-                  <div style={{ fontSize: 10, letterSpacing: "0.22em", color: "rgba(201,162,75,.8)", marginTop: 4 }}>TELİFİNİZ</div>
+                  <div style={{ fontSize: 12, letterSpacing: "0.22em", color: "rgba(201,162,75,.8)", marginTop: 4 }}>TELİFİNİZ</div>
                 </div>
               </div>
             </div>
@@ -1337,14 +1337,14 @@ function DemoDeneyimi({ kod }) {
                     border: `1px solid ${tamam || suanki ? "#C9A24B" : "rgba(201,162,75,.25)"}`,
                     background: tamam ? "#C9A24B" : "transparent",
                     display: "flex", alignItems: "center", justifyContent: "center",
-                    fontSize: 11, color: tamam ? "#0A1428" : "rgba(201,162,75,.7)",
+                    fontSize: 12, color: tamam ? "#0A1428" : "rgba(201,162,75,.7)",
                     fontFamily: "'Cormorant Garamond',serif", transition: "all 400ms ease",
                   }}>{tamam ? "✓" : i + 1}</span>
                   <div style={{ flex: 1, opacity: tamam || suanki ? 1 : 0.42, transition: "opacity 400ms" }}>
                     <div style={{ fontSize: 14, color: "#F5F0E4", fontWeight: 500 }}>{b}</div>
                     <div style={{ fontSize: 12.5, color: "rgba(245,240,228,.6)", fontWeight: 300, marginTop: 1 }}>{a}</div>
                   </div>
-                  {suanki && <span style={{ fontSize: 10, letterSpacing: "0.14em", color: "#F0D68A" }}>ŞİMDİ</span>}
+                  {suanki && <span style={{ fontSize: 12, letterSpacing: "0.14em", color: "#F0D68A" }}>ŞİMDİ</span>}
                 </div>
               );
             })}
@@ -1376,7 +1376,7 @@ function DemoDeneyimi({ kod }) {
               <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 50, fontWeight: 600, lineHeight: 1, ...altinYazi }}>
                 {t(seciliTelif)} ₺
               </div>
-              <div style={{ fontSize: 10, letterSpacing: "0.24em", color: "rgba(201,162,75,.85)", marginTop: 8 }}>
+              <div style={{ fontSize: 12, letterSpacing: "0.24em", color: "rgba(201,162,75,.85)", marginTop: 8 }}>
                 {secili.ad.toLocaleUpperCase("tr-TR")} PAKETİ · {t(satisTahmin)} SATIŞTA
               </div>
             </div>
@@ -1408,7 +1408,7 @@ function DemoDeneyimi({ kod }) {
                     }}>
                     <div>
                       <div style={{ fontSize: 14.5, color: s ? "#F0D68A" : "#F5F0E4", fontWeight: 500 }}>{p.ad}</div>
-                      <div style={{ fontSize: 11.5, color: "rgba(245,240,228,.55)", marginTop: 2 }}>MST %{p.mstYuzde} · diğer %{p.digerYuzde}</div>
+                      <div style={{ fontSize: 12, color: "rgba(245,240,228,.55)", marginTop: 2 }}>MST %{p.mstYuzde} · diğer %{p.digerYuzde}</div>
                     </div>
                     <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 21, color: s ? "#F0D68A" : "rgba(245,240,228,.72)", fontWeight: 600 }}>
                       {t(tl)} ₺
@@ -1448,9 +1448,9 @@ function DemoDeneyimi({ kod }) {
             <div style={{ padding: "18px 18px 20px", minHeight: 250 }}>
               {uygulamaSekme === "pano" && (
                 <div>
-                  <div style={{ fontSize: 10, letterSpacing: "0.26em", color: "rgba(201,162,75,.8)" }}>PANO</div>
+                  <div style={{ fontSize: 12, letterSpacing: "0.26em", color: "rgba(201,162,75,.8)" }}>PANO</div>
                   <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 40, fontWeight: 600, marginTop: 10, ...altinYazi }}>{t(satisTahmin)}</div>
-                  <div style={{ fontSize: 10, letterSpacing: "0.2em", color: "rgba(201,162,75,.75)" }}>TOPLAM SATIŞ · 6 KANAL</div>
+                  <div style={{ fontSize: 12, letterSpacing: "0.2em", color: "rgba(201,162,75,.75)" }}>TOPLAM SATIŞ · 6 KANAL</div>
                   <div style={{ marginTop: 16, display: "grid", gap: 7 }}>
                     {platformDagilim.slice(0, 4).map((p) => (
                       <div key={p.ad} style={{ display: "flex", justifyContent: "space-between", fontSize: 13.5 }}>
@@ -1463,13 +1463,13 @@ function DemoDeneyimi({ kod }) {
               )}
               {uygulamaSekme === "kazanc" && (
                 <div>
-                  <div style={{ fontSize: 10, letterSpacing: "0.26em", color: "rgba(201,162,75,.8)" }}>KAZANÇ</div>
+                  <div style={{ fontSize: 12, letterSpacing: "0.26em", color: "rgba(201,162,75,.8)" }}>KAZANÇ</div>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1, background: "rgba(201,162,75,.16)", marginTop: 14 }}>
                     {[["TOPLAM TELİF", t(seciliTelif) + " ₺"], ["ÇEKİLEBİLİR", t(Math.round(seciliTelif * 0.4)) + " ₺"],
                       ["KİLİTLİ", t(Math.round(seciliTelif * 0.6)) + " ₺"], ["BU AY", t(Math.round(seciliTelif / 6)) + " ₺"]].map(([e, v]) => (
                       <div key={e} style={{ background: "rgba(12,23,48,.6)", padding: "14px 12px" }}>
                         <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 20, fontWeight: 600, ...altinYazi }}>{v}</div>
-                        <div style={{ fontSize: 9, letterSpacing: "0.18em", color: "rgba(201,162,75,.75)", marginTop: 3 }}>{e}</div>
+                        <div style={{ fontSize: 11, letterSpacing: "0.18em", color: "rgba(201,162,75,.75)", marginTop: 3 }}>{e}</div>
                       </div>
                     ))}
                   </div>
@@ -1480,14 +1480,14 @@ function DemoDeneyimi({ kod }) {
               )}
               {uygulamaSekme === "reklam" && (
                 <div>
-                  <div style={{ fontSize: 10, letterSpacing: "0.26em", color: "rgba(201,162,75,.8)" }}>REKLAM</div>
+                  <div style={{ fontSize: 12, letterSpacing: "0.26em", color: "rgba(201,162,75,.8)" }}>REKLAM</div>
                   <div style={{ fontSize: 14.5, color: "#F5F0E4", marginTop: 12, fontWeight: 500 }}>{eserAdi}</div>
                   <div style={{ fontSize: 12.5, color: "rgba(245,240,228,.6)", marginTop: 3, fontWeight: 300 }}>1.500 ₺ · 14 gün · yayında</div>
                   <div style={{ marginTop: 16, display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(72px,1fr))", gap: 12 }}>
                     {[["ULAŞILAN", "11.800"], ["TIKLAMA", "340"], ["SATIŞ", "+14"]].map(([e, v]) => (
                       <div key={e}>
                         <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 20, fontWeight: 600, ...altinYazi }}>{v}</div>
-                        <div style={{ fontSize: 9, letterSpacing: "0.16em", color: "rgba(201,162,75,.75)", marginTop: 3 }}>{e}</div>
+                        <div style={{ fontSize: 11, letterSpacing: "0.16em", color: "rgba(201,162,75,.75)", marginTop: 3 }}>{e}</div>
                       </div>
                     ))}
                   </div>
@@ -1498,7 +1498,7 @@ function DemoDeneyimi({ kod }) {
               )}
               {uygulamaSekme === "ai" && (
                 <div>
-                  <div style={{ fontSize: 10, letterSpacing: "0.26em", color: "rgba(201,162,75,.8)" }}>A . I .  DANIŞMANINIZ</div>
+                  <div style={{ fontSize: 12, letterSpacing: "0.26em", color: "rgba(201,162,75,.8)" }}>A . I .  DANIŞMANINIZ</div>
                   <div style={{ marginTop: 14, background: "rgba(255,255,255,.02)", border: "1px solid rgba(201,162,75,.22)", padding: "14px 16px", fontSize: 14, color: "rgba(245,240,228,.86)", lineHeight: 1.8, fontWeight: 300 }}>
                     {ilkAd}, "{eserAdi}" en çok MST mağazasında satıyor ama Trendyol'da
                     ivme yakalamış. Bu ay Trendyol'a küçük bir tanıtım bütçesi ayırmanı öneririm —
@@ -1520,7 +1520,7 @@ function DemoDeneyimi({ kod }) {
                   transition: "all 200ms",
                 }}>
                   <div style={{ fontSize: 15, color: uygulamaSekme === k ? "#F0D68A" : "rgba(201,162,75,.5)" }}>{ik}</div>
-                  <div style={{ fontSize: 8.5, letterSpacing: "0.12em", color: uygulamaSekme === k ? "#F0D68A" : "rgba(245,240,228,.45)", marginTop: 3 }}>{ad}</div>
+                  <div style={{ fontSize: 11, letterSpacing: "0.12em", color: uygulamaSekme === k ? "#F0D68A" : "rgba(245,240,228,.45)", marginTop: 3 }}>{ad}</div>
                 </div>
               ))}
             </div>
@@ -1636,11 +1636,11 @@ function DemoDeneyimi({ kod }) {
     }}>
       <div style={{ position: "sticky", top: 0, zIndex: 10, background: "rgba(7,13,27,.94)", backdropFilter: "blur(8px)", borderBottom: "1px solid rgba(201,162,75,.2)", padding: "13px 20px" }}>
         <div style={{ maxWidth: 560, margin: "0 auto", display: "flex", alignItems: "center", gap: 12 }}>
-          <span style={{ fontSize: 10, letterSpacing: "0.26em", color: "rgba(201,162,75,.85)", whiteSpace: "nowrap" }}>MST YAYINCILIK</span>
+          <span style={{ fontSize: 12, letterSpacing: "0.26em", color: "rgba(201,162,75,.85)", whiteSpace: "nowrap" }}>MST YAYINCILIK</span>
           <div style={{ flex: 1, height: 1, background: "rgba(201,162,75,.18)" }}>
             <div style={{ height: "100%", width: `${((adim + 1) / adimlar.length) * 100}%`, background: "linear-gradient(90deg,#8C6A22,#F0D68A)", transition: "width .45s ease" }} />
           </div>
-          <span style={{ fontSize: 11, color: "rgba(245,240,228,.5)", whiteSpace: "nowrap" }}>{adim + 1}/{adimlar.length}</span>
+          <span style={{ fontSize: 12, color: "rgba(245,240,228,.5)", whiteSpace: "nowrap" }}>{adim + 1}/{adimlar.length}</span>
         </div>
       </div>
 
@@ -2372,7 +2372,7 @@ function EtkiVideoEkrani({ LT, onDevam, sessionId }) {
 
       {/* İçerik */}
       <div style={{ position: 'relative', zIndex: 4, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '48px 24px 32px', maxWidth: 400, width: '100%', textAlign: 'center' }}>
-        <div style={{ fontSize: 9, letterSpacing: '.5em', color: 'rgba(201,162,75,.55)', marginBottom: 6, animation: 'mstFadeUp .6s both .1s' }}>MST YAYINCILIK</div>
+        <div style={{ fontSize: 11, letterSpacing: '.5em', color: 'rgba(201,162,75,.55)', marginBottom: 6, animation: 'mstFadeUp .6s both .1s' }}>MST YAYINCILIK</div>
         <div style={{ width: 44, height: 1, background: 'linear-gradient(90deg,transparent,#C9A24B,transparent)', margin: '10px auto' }} />
 
         {/* A/B test başlığı */}
@@ -2394,7 +2394,7 @@ function EtkiVideoEkrani({ LT, onDevam, sessionId }) {
               <span style={{ fontSize: 15, flexShrink: 0 }}>{ikon}</span>
               <div>
                 <div style={{ fontSize: 12.5, color: '#C9A24B', fontWeight: 500, marginBottom: 1 }}>{bas}</div>
-                <div style={{ fontSize: 11.5, color: 'rgba(245,240,228,.38)', lineHeight: 1.6 }}>{met}</div>
+                <div style={{ fontSize: 12, color: 'rgba(245,240,228,.38)', lineHeight: 1.6 }}>{met}</div>
               </div>
             </div>
           ))}
@@ -2405,7 +2405,7 @@ function EtkiVideoEkrani({ LT, onDevam, sessionId }) {
         <button onClick={tiklandi} style={{
           width: '100%', padding: '14px', background: 'linear-gradient(135deg,#8C6A22,#C9A24B)',
           border: 'none', color: '#050D1A', fontFamily: "'Jost',sans-serif",
-          fontSize: 9, fontWeight: 700, letterSpacing: '.18em', cursor: 'pointer',
+          fontSize: 11, fontWeight: 700, letterSpacing: '.18em', cursor: 'pointer',
           position: 'relative', overflow: 'hidden', animation: 'mstFadeUp .6s both .7s',
         }}>
           <div style={{ position: 'absolute', top: 0, left: 0, width: '40%', height: '100%', background: 'linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent)', animation: 'adaySur 2s ease-in-out infinite' }} />
@@ -2413,7 +2413,7 @@ function EtkiVideoEkrani({ LT, onDevam, sessionId }) {
         </button>
 
         {versiyon && (
-          <div style={{ fontSize: 9, color: 'rgba(201,162,75,.2)', marginTop: 8, letterSpacing: '.2em' }}>{versiyon.id}</div>
+          <div style={{ fontSize: 11, color: 'rgba(201,162,75,.2)', marginTop: 8, letterSpacing: '.2em' }}>{versiyon.id}</div>
         )}
       </div>
     </div>,
@@ -2775,7 +2775,7 @@ function LoginScreen({ onLogin, onAdayGirisTamam }) {
             padding: "34px 26px 26px", display: "flex", flexDirection: "column", alignItems: "center",
           }}>
             <img src={LOGO_HEADER} alt="MST Yayıncılık" style={{ width: 86, height: "auto", filter: "drop-shadow(0 4px 14px rgba(201,162,75,0.3))" }} />
-            <div style={{ fontSize: 10, letterSpacing: "0.32em", color: "rgba(201,162,75,.85)", marginTop: 14, fontFamily: "'Jost', sans-serif" }}>
+            <div style={{ fontSize: 12, letterSpacing: "0.32em", color: "rgba(201,162,75,.85)", marginTop: 14, fontFamily: "'Jost', sans-serif" }}>
               MST YAYINCILIK
             </div>
             <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 22, color: LT.textLight, marginTop: 8 }}>
@@ -2801,7 +2801,7 @@ function LoginScreen({ onLogin, onAdayGirisTamam }) {
                     border: "none",
                     borderBottom: sekme === k ? `2px solid ${LT.gold}` : "2px solid transparent",
                     color: sekme === k ? "#8C6A22" : "rgba(20,38,74,.55)",
-                    fontFamily: "'Jost',sans-serif", fontSize: 10, fontWeight: 600,
+                    fontFamily: "'Jost',sans-serif", fontSize: 12, fontWeight: 600,
                     letterSpacing: ".2em", cursor: "pointer", transition: "all .2s",
                   }}>{ad}</button>
               ))}
@@ -2852,7 +2852,7 @@ function LoginScreen({ onLogin, onAdayGirisTamam }) {
                     disabled={adayYukleniyor || adayKod.length !== 6}>
                     {adayYukleniyor ? "DOĞRULANIYOR..." : "GİRİŞ YAP →"}
                   </Dugme>
-                  <div style={{ marginTop: 10, fontSize: 11, color: "rgba(20,38,74,0.85)", textAlign: "center", cursor: "pointer" }}
+                  <div style={{ marginTop: 10, fontSize: 12, color: "rgba(20,38,74,0.85)", textAlign: "center", cursor: "pointer" }}
                     onClick={() => setAdayKodAsama(false)}>← Bilgileri düzelt</div>
                 </>)}
               </div>
@@ -2909,7 +2909,7 @@ function MiniRingNode({ count, maxCount, badgeBg, badgeFg, tag, locked }) {
       </div>
       {!locked && (
         <div style={{ position: "absolute", top: -7, left: "50%", transform: "translateX(-50%)", width: 18, height: 18, borderRadius: "50%", background: badgeBg, border: `1.5px solid ${THEME.bg}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <span style={{ fontSize: 5.5, fontWeight: 800, color: badgeFg }}>{tag}</span>
+          <span style={{ fontSize: 11, fontWeight: 800, color: badgeFg }}>{tag}</span>
         </div>
       )}
     </div>
@@ -3117,7 +3117,7 @@ function Announcements({ items }) {
 function DestekAyrimi() {
   return (
     <div style={{ background: "rgba(201,162,75,.04)", border: "1px solid rgba(201,162,75,.28)", padding: "18px 20px", marginBottom: 22 }}>
-      <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "#8C6A22", marginBottom: 12 }}>
+      <div style={{ fontSize: 12, letterSpacing: "0.28em", color: "#8C6A22", marginBottom: 12 }}>
         İKİSİ FARKLI ŞEY
       </div>
       <div style={{ display: "grid", gap: 14 }}>
@@ -3213,7 +3213,7 @@ function PaymentNotice({ wallet, notices, onSubmit, label, token }) {
       </div>
 
       {/* Ödeme yöntemi sekmeleri */}
-      <div style={{ fontSize: 11, letterSpacing: "0.22em", color: THEME.textMuted, marginBottom: 6 }}>ÖDEME YÖNTEMİ SEÇİN</div>
+      <div style={{ fontSize: 12, letterSpacing: "0.22em", color: THEME.textMuted, marginBottom: 6 }}>ÖDEME YÖNTEMİ SEÇİN</div>
       <div style={{ display: "flex", gap: 8, marginBottom: 14 }}>
         <div onClick={() => setYontem("kart")} style={sekmeStil(yontem === "kart")}>▤ Kartla Öde</div>
         <div onClick={() => setYontem("havale")} style={sekmeStil(yontem === "havale")}>◫ Havale / EFT</div>
@@ -3237,7 +3237,7 @@ function PaymentNotice({ wallet, notices, onSubmit, label, token }) {
         <>
           <div style={{ background: THEME.headerBg, borderRadius: 0, padding: "10px 12px", fontSize: 14, color: THEME.textLight, lineHeight: 1.7, marginBottom: 12, border: `1px solid ${THEME.border}` }}>
             Havale/EFT yapıp dekontunuzu yükleyin. Yayınevi onayladığında bakiyeniz güncellenir.<br />
-            <span style={{ color: THEME.textMuted, fontSize: 11.5 }}>Banka bilgileri için yayınevi ile iletişime geçin.</span>
+            <span style={{ color: THEME.textMuted, fontSize: 12 }}>Banka bilgileri için yayınevi ile iletişime geçin.</span>
           </div>
           <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             <label style={{ fontSize: 15, color: THEME.textMuted }}>Gönderdiğiniz tutar (₺)
@@ -3308,7 +3308,7 @@ function BolumBasligi({ etiket, baslik, aciklama, ortala = false }) {
   return (
     <div style={{ textAlign: ortala ? "center" : "left", marginBottom: 30 }}>
       {etiket && (
-        <div style={{ fontSize: 11, letterSpacing: "0.4em", textTransform: "uppercase", color: "#C9A24B", fontWeight: 600, marginBottom: 14 }}>
+        <div style={{ fontSize: 12, letterSpacing: "0.4em", textTransform: "uppercase", color: "#C9A24B", fontWeight: 600, marginBottom: 14 }}>
           {etiket}
         </div>
       )}
@@ -3381,7 +3381,7 @@ function UygulamaIndirSeridi() {
       <img src={LOGO_GOLD} alt="" style={{ width: 30, height: "auto", flexShrink: 0 }} />
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 13.5, color: "#F5F0E4", fontWeight: 500 }}>MST Yazar uygulaması</div>
-        <div style={{ fontSize: 11.5, color: "rgba(245,240,228,.62)" }}>Ana ekranından tek dokunuşla aç</div>
+        <div style={{ fontSize: 12, color: "rgba(245,240,228,.62)" }}>Ana ekranından tek dokunuşla aç</div>
       </div>
       <Dugme koyu tur="asil" onClick={kur}>KUR</Dugme>
       <button onClick={kapat} aria-label="Kapat" style={{
@@ -3454,7 +3454,7 @@ function ReklamSimulasyonu({ books }) {
         fontFamily: "'Cormorant Garamond', serif", fontSize: 23, fontWeight: 600, lineHeight: 1.1,
         background: THEME.altinMetin, WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent",
       }}>{deger}</div>
-      <div style={{ fontSize: 9.5, letterSpacing: "0.2em", color: "rgba(201,162,75,.75)", marginTop: 4 }}>{etiket}</div>
+      <div style={{ fontSize: 11, letterSpacing: "0.2em", color: "rgba(201,162,75,.75)", marginTop: 4 }}>{etiket}</div>
     </div>
   );
 
@@ -3472,12 +3472,12 @@ function ReklamSimulasyonu({ books }) {
 
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, marginBottom: 18 }}>
         <div>
-          <div style={{ fontSize: 10, letterSpacing: "0.3em", color: "rgba(201,162,75,.85)", fontWeight: 600 }}>SİMÜLASYON</div>
+          <div style={{ fontSize: 12, letterSpacing: "0.3em", color: "rgba(201,162,75,.85)", fontWeight: 600 }}>SİMÜLASYON</div>
           <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 25, color: "#fff", fontWeight: 600, marginTop: 8, lineHeight: 1.25 }}>
             Reklam verdiğinizde<br />bunları göreceksiniz
           </div>
         </div>
-        <span style={{ fontSize: 9.5, letterSpacing: "0.14em", color: "rgba(245,240,228,.5)", border: "1px solid rgba(245,240,228,.22)", padding: "4px 8px", whiteSpace: "nowrap" }}>
+        <span style={{ fontSize: 11, letterSpacing: "0.14em", color: "rgba(245,240,228,.5)", border: "1px solid rgba(245,240,228,.22)", padding: "4px 8px", whiteSpace: "nowrap" }}>
           ÖRNEK VERİ
         </span>
       </div>
@@ -3501,7 +3501,7 @@ function ReklamSimulasyonu({ books }) {
                   Kitap okurları — geniş · {hedef.gun} gün · {t(hedef.butce)} ₺
                 </div>
               </div>
-              <span style={{ fontSize: 10, letterSpacing: "0.16em", color: p < 1 ? "#9FC7A8" : "rgba(245,240,228,.62)", border: `1px solid ${p < 1 ? "#9FC7A8" : "rgba(245,240,228,.3)"}`, padding: "4px 9px", height: "fit-content" }}>
+              <span style={{ fontSize: 12, letterSpacing: "0.16em", color: p < 1 ? "#9FC7A8" : "rgba(245,240,228,.62)", border: `1px solid ${p < 1 ? "#9FC7A8" : "rgba(245,240,228,.3)"}`, padding: "4px 9px", height: "fit-content" }}>
                 {p < 1 ? "YAYINDA" : "TAMAMLANDI"}
               </span>
             </div>
@@ -3529,7 +3529,7 @@ function ReklamSimulasyonu({ books }) {
           {/* Danışman analizi */}
           {p >= 1 && (
             <div style={{ marginTop: 18, background: "rgba(201,162,75,.05)", border: "1px solid rgba(201,162,75,.28)", padding: "18px 20px" }}>
-              <div style={{ fontSize: 10, letterSpacing: "0.28em", color: "rgba(201,162,75,.82)", marginBottom: 10 }}>
+              <div style={{ fontSize: 12, letterSpacing: "0.28em", color: "rgba(201,162,75,.82)", marginBottom: 10 }}>
                 A . I .&nbsp;&nbsp;DANIŞMANINIZIN ANALİZİ
               </div>
               <div style={{ fontSize: 14.5, color: "rgba(245,240,228,.86)", lineHeight: 1.85, fontWeight: 300 }}>
@@ -3613,7 +3613,7 @@ function KampanyaOnerileri({ kampanyaId, token, onUygulandi }) {
 
   return (
     <div style={{ marginTop: 16, borderTop: "1px solid rgba(201,162,75,.20)", paddingTop: 14 }}>
-      <div style={{ fontSize: 10.5, letterSpacing: "0.24em", color: "#8C6A22", marginBottom: 10 }}>
+      <div style={{ fontSize: 12, letterSpacing: "0.24em", color: "#8C6A22", marginBottom: 10 }}>
         SİSTEM SİZİN İÇİN NE ÖĞRENDİ
       </div>
       <div style={{ display: "grid", gap: 8 }}>
@@ -3662,7 +3662,7 @@ function KampanyaKokpit({ kampanyaId, token, yenilemeTetigi }) {
   const stat = (l, v) => (
     <div>
       <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 18, fontWeight: 600, color: gold }}>{v}</div>
-      <div style={{ fontSize: 9, letterSpacing: "0.14em", color: "#8C6A22", marginTop: 2 }}>{l}</div>
+      <div style={{ fontSize: 11, letterSpacing: "0.14em", color: "#8C6A22", marginTop: 2 }}>{l}</div>
     </div>
   );
   const sayi = (n) => (n == null ? "—" : Number(n).toLocaleString("tr-TR"));
@@ -3699,7 +3699,7 @@ function KampanyaKokpit({ kampanyaId, token, yenilemeTetigi }) {
           <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 18, color: THEME.textLight, fontWeight: 500 }}>{rapor.kitap}</div>
           <div style={{ fontSize: 12, color: dim, marginTop: 3 }}>{para(t.harcama)} / {para(rapor.butce)} harcandı</div>
           {rapor.dogrulama?.sonGuncelleme && (
-            <div style={{ fontSize: 10.5, color: "rgba(20,38,74,0.85)", marginTop: 3 }}>
+            <div style={{ fontSize: 12, color: "rgba(20,38,74,0.85)", marginTop: 3 }}>
               Son güncelleme: {new Date(rapor.dogrulama.sonGuncelleme).toLocaleString("tr-TR")}
             </div>
           )}
@@ -3729,7 +3729,7 @@ function KampanyaKokpit({ kampanyaId, token, yenilemeTetigi }) {
 
       {(t.begeni || t.yorum || t.paylasim) ? (
         <div style={{ marginBottom: 14 }}>
-          <div style={{ fontSize: 9.5, letterSpacing: "0.18em", color: "#8C6A22", marginBottom: 8 }}>GÖNDERİ ETKİLEŞİMİ</div>
+          <div style={{ fontSize: 11, letterSpacing: "0.18em", color: "#8C6A22", marginBottom: 8 }}>GÖNDERİ ETKİLEŞİMİ</div>
           <div style={{ display: "flex", gap: 20, fontSize: 12.5, color: dim, fontWeight: 300 }}>
             <span>{sayi(t.begeni)} beğeni</span><span>{sayi(t.yorum)} yorum</span><span>{sayi(t.paylasim)} paylaşım</span>
           </div>
@@ -3738,12 +3738,12 @@ function KampanyaKokpit({ kampanyaId, token, yenilemeTetigi }) {
 
       {t.video100 != null && (t.videoIzlenme > 0) ? (
         <div style={{ marginBottom: 14 }}>
-          <div style={{ fontSize: 9.5, letterSpacing: "0.18em", color: "#8C6A22", marginBottom: 8 }}>VİDEO İZLENME (TAMAMLAMA)</div>
+          <div style={{ fontSize: 11, letterSpacing: "0.18em", color: "#8C6A22", marginBottom: 8 }}>VİDEO İZLENME (TAMAMLAMA)</div>
           <div style={{ display: "flex", gap: 2, height: 26 }}>
             {[["25%", t.video25], ["50%", t.video50], ["75%", t.video75], ["100%", t.video100]].map(([l, v]) => (
               <div key={l} style={{ flex: 1, textAlign: "center" }}>
                 <div style={{ height: Math.max(4, Math.min(26, (v || 0) / (t.video25 || 1) * 26)), background: gold, opacity: 0.6, marginBottom: 3 }} />
-                <div style={{ fontSize: 9, color: dim }}>{l}</div>
+                <div style={{ fontSize: 11, color: dim }}>{l}</div>
               </div>
             ))}
           </div>
@@ -3756,12 +3756,12 @@ function KampanyaKokpit({ kampanyaId, token, yenilemeTetigi }) {
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <div style={{ textAlign: "center" }}>
                 <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 20, color: THEME.textLight }}>{rapor.satisOncesi}</div>
-                <div style={{ fontSize: 9, color: dim }}>öncesi</div>
+                <div style={{ fontSize: 11, color: dim }}>öncesi</div>
               </div>
               <span style={{ color: gold }}>→</span>
               <div style={{ textAlign: "center" }}>
                 <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 20, color: gold }}>{rapor.satisSonrasi}</div>
-                <div style={{ fontSize: 9, color: dim }}>şu an</div>
+                <div style={{ fontSize: 11, color: dim }}>şu an</div>
               </div>
             </div>
             {t.ciro != null && stat("CİRO", para(t.ciro))}
@@ -3772,7 +3772,7 @@ function KampanyaKokpit({ kampanyaId, token, yenilemeTetigi }) {
 
       {(t.kaliteSirasi || t.etkilesimSirasi || t.donusumSirasi) && (
         <div style={{ marginBottom: 4 }}>
-          <div style={{ fontSize: 9.5, letterSpacing: "0.18em", color: "#8C6A22", marginBottom: 8 }}>META KALİTE SIRALAMASI</div>
+          <div style={{ fontSize: 11, letterSpacing: "0.18em", color: "#8C6A22", marginBottom: 8 }}>META KALİTE SIRALAMASI</div>
           <div style={{ display: "flex", gap: 18, fontSize: 12, fontWeight: 500, flexWrap: "wrap" }}>
             {t.kaliteSirasi && <span style={{ color: rankRenk(t.kaliteSirasi) }}>Kreatif: {t.kaliteSirasi}</span>}
             {t.etkilesimSirasi && <span style={{ color: rankRenk(t.etkilesimSirasi) }}>Etkileşim: {t.etkilesimSirasi}</span>}
@@ -3783,7 +3783,7 @@ function KampanyaKokpit({ kampanyaId, token, yenilemeTetigi }) {
 
       {gunluk.length > 1 && (
         <div style={{ marginTop: 14 }}>
-          <div style={{ fontSize: 9.5, letterSpacing: "0.18em", color: "#8C6A22", marginBottom: 8 }}>GÜNLÜK HARCAMA TRENDİ</div>
+          <div style={{ fontSize: 11, letterSpacing: "0.18em", color: "#8C6A22", marginBottom: 8 }}>GÜNLÜK HARCAMA TRENDİ</div>
           <div style={{ display: "flex", alignItems: "flex-end", gap: 3, height: 32 }}>
             {gunluk.slice(-14).map((g, i, arr) => {
               const maxH = Math.max(...arr.map((x) => Number(x.harcama) || 0), 1);
@@ -3794,7 +3794,7 @@ function KampanyaKokpit({ kampanyaId, token, yenilemeTetigi }) {
         </div>
       )}
 
-      <div style={{ fontSize: 9.5, color: "rgba(20,38,74,0.85)", marginTop: 12, lineHeight: 1.6 }}>
+      <div style={{ fontSize: 11, color: "rgba(20,38,74,0.85)", marginTop: 12, lineHeight: 1.6 }}>
         Bu rakamlar doğrudan Meta'dan alınır, olduğu gibi gösterilir.
       </div>
     </div>
@@ -3861,17 +3861,17 @@ function ReklamEgitimi() {
       <div style={{ fontSize: 12.5, color: "rgba(20,38,74,0.85)", marginBottom: 16, lineHeight: 1.6, fontWeight: 300 }}>
         Kendi reklamınızı en iyi şekilde yönetmek için 8 kısa bölüm.
       </div>
-      <div style={{ display: "grid", gap: 2, background: "rgba(201,162,75,.16)", border: "1px solid rgba(201,162,75,.24)" }}>
+      <div className="mst-tilegrid" style={{  }}>
         {REKLAM_EGITIM_MODULLERI.map((m) => {
           const acik = acikModul === m.no;
           return (
-            <div key={m.no} style={{ background: "#FFFFFF" }}>
+            <div key={m.no} style={{ background: "#FFFFFF", gridColumn: acik ? "1 / -1" : "auto" }}>
               <button onClick={() => setAcikModul(acik ? null : m.no)} style={{
                 width: "100%", textAlign: "left", background: "none", border: "none", cursor: "pointer",
                 padding: "16px 20px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12,
               }}>
                 <div>
-                  <div style={{ fontSize: 10, letterSpacing: "0.2em", color: "#8C6A22", marginBottom: 4 }}>{String(m.no).padStart(2, "0")}</div>
+                  <div style={{ fontSize: 12, letterSpacing: "0.2em", color: "#8C6A22", marginBottom: 4 }}>{String(m.no).padStart(2, "0")}</div>
                   <div style={{ fontSize: 14.5, color: THEME.textLight, fontWeight: 500 }}>{m.bas}</div>
                   <div style={{ fontSize: 12, color: "rgba(20,38,74,0.85)", marginTop: 4, fontWeight: 300, lineHeight: 1.5 }}>{m.ozet}</div>
                 </div>
@@ -4101,7 +4101,7 @@ function KendiKampanyam({ books, token }) {
     boxSizing: "border-box", background: "rgba(255,255,255,.015)", color: THEME.textLight,
     fontFamily: "'Jost', sans-serif", width: "100%",
   };
-  const etiket = { fontSize: 10.5, letterSpacing: "0.28em", color: "#8C6A22", marginBottom: 7 };
+  const etiket = { fontSize: 12, letterSpacing: "0.28em", color: "#8C6A22", marginBottom: 7 };
 
   const gunluk = Number(butce) && Number(gun) ? Math.round(Number(butce) / Number(gun)) : 0;
 
@@ -4149,17 +4149,17 @@ function KendiKampanyam({ books, token }) {
                 { format: "story", baslikMetin: "Story / Reels (dikey)", gorsel: gorselStory, yuklendi: gorselStoryYuklendi, uyari: gorselStoryUyari, yukleniyor: gorselStoryYukleniyor, secFn: gorselSecStory, yukleFn: gorseliYukleStory },
               ].map((g) => (
                 <div key={g.format} style={{ border: "1px solid rgba(201,162,75,.28)", padding: "10px 12px", background: g.yuklendi ? "rgba(159,199,168,.06)" : "rgba(255,255,255,.015)" }}>
-                  <div style={{ fontSize: 11, color: "rgba(20,38,74,0.85)", marginBottom: 6 }}>{g.baslikMetin} {g.yuklendi && <span style={{ color: "#9FC7A8" }}>✓</span>}</div>
+                  <div style={{ fontSize: 12, color: "rgba(20,38,74,0.85)", marginBottom: 6 }}>{g.baslikMetin} {g.yuklendi && <span style={{ color: "#9FC7A8" }}>✓</span>}</div>
                   <input type="file" accept="image/png,image/jpeg,image/gif,image/webp" onChange={g.secFn}
-                    style={{ display: "block", width: "100%", fontSize: 11, color: "rgba(20,38,74,0.85)", marginBottom: g.gorsel ? 8 : 0 }} />
+                    style={{ display: "block", width: "100%", fontSize: 12, color: "rgba(20,38,74,0.85)", marginBottom: g.gorsel ? 8 : 0 }} />
                   {g.gorsel && (
                     <div>
                       <img src={g.gorsel.dataUrl} alt="" style={{ width: g.format === "story" ? 40 : 56, height: 56, objectFit: "cover", border: "1px solid rgba(201,162,75,.28)" }} />
-                      {g.uyari && <div style={{ fontSize: 10, color: "#E0B060", marginTop: 5, lineHeight: 1.5 }}>{g.uyari}</div>}
+                      {g.uyari && <div style={{ fontSize: 12, color: "#E0B060", marginTop: 5, lineHeight: 1.5 }}>{g.uyari}</div>}
                       {!g.yuklendi && (
                         <button onClick={g.yukleFn} disabled={g.yukleniyor} style={{
                           display: "block", marginTop: 6, background: "none", color: "#8C6A22",
-                          border: "1px solid rgba(201,162,75,.4)", padding: "6px 10px", fontSize: 10.5,
+                          border: "1px solid rgba(201,162,75,.4)", padding: "6px 10px", fontSize: 12,
                           cursor: "pointer", fontFamily: "'Jost', sans-serif",
                         }}>{g.yukleniyor ? "Yükleniyor…" : "Kaydet"}</button>
                       )}
@@ -4172,7 +4172,7 @@ function KendiKampanyam({ books, token }) {
                 erken uyarı): önceden yazar, kitabının hiç görseli olmadığını
                 admin reddedene kadar öğrenmiyordu. */}
             {gorselDurumu && !gorselDurumu.feedVar && !gorselFeedYuklendi && (
-              <div style={{ marginTop: 8, fontSize: 11.5, color: "#E0B060", lineHeight: 1.6, background: "rgba(224,176,96,.08)", padding: "8px 10px", border: "1px solid rgba(224,176,96,.3)" }}>
+              <div style={{ marginTop: 8, fontSize: 12, color: "#E0B060", lineHeight: 1.6, background: "rgba(224,176,96,.08)", padding: "8px 10px", border: "1px solid rgba(224,176,96,.3)" }}>
                 Bu kitabın hiç görseli yok — yukarıdan Feed görseli yüklemezseniz kampanyanız onaya takılabilir.
               </div>
             )}
@@ -4183,7 +4183,7 @@ function KendiKampanyam({ books, token }) {
               gelişmiş ayarlar — doldurmazsanız makul varsayılanlar kullanılır. */}
           <div>
             <button onClick={() => setGelismisAcik(!gelismisAcik)} style={{
-              background: "none", border: "none", color: "#8C6A22", fontSize: 11,
+              background: "none", border: "none", color: "#8C6A22", fontSize: 12,
               letterSpacing: "0.2em", cursor: "pointer", padding: 0, fontFamily: "'Jost', sans-serif",
             }}>{gelismisAcik ? "− GELİŞMİŞ AYARLARI GİZLE" : "+ GELİŞMİŞ AYARLAR (metin, hedefleme, yönlendirme)"}</button>
           </div>
@@ -4281,7 +4281,7 @@ function KendiKampanyam({ books, token }) {
           {/* Bütçe tahmini — MST'nin gerçek geçmiş performansından hesaplanır */}
           <div style={{ background: "linear-gradient(160deg,#FFFFFF,#FFFBF0)",
             border: "1px solid rgba(201,162,75,.30)", padding: "18px 20px" }}>
-            <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "#8C6A22", marginBottom: 14 }}>
+            <div style={{ fontSize: 12, letterSpacing: "0.28em", color: "#8C6A22", marginBottom: 14 }}>
               BU BÜTÇEYLE BEKLENEN
             </div>
 
@@ -4298,7 +4298,7 @@ function KendiKampanyam({ books, token }) {
                         background: THEME.altinMetin, WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent" }}>
                         {x.a.toLocaleString("tr-TR")}–{x.u.toLocaleString("tr-TR")}
                       </div>
-                      <div style={{ fontSize: 9.5, letterSpacing: "0.2em", color: "#8C6A22", marginTop: 4 }}>{x.e}</div>
+                      <div style={{ fontSize: 11, letterSpacing: "0.2em", color: "#8C6A22", marginTop: 4 }}>{x.e}</div>
                     </div>
                   ))}
                 </div>
@@ -4332,14 +4332,14 @@ function KendiKampanyam({ books, token }) {
                 <div style={{ display: "grid", gridTemplateColumns: onizlemeler.story ? "1fr 1fr" : "1fr", gap: 10, marginTop: 10 }}>
                   {onizlemeler.feed && (
                     <div>
-                      <div style={{ fontSize: 10, color: "rgba(20,38,74,0.85)", marginBottom: 4 }}>AKIŞTA BÖYLE GÖRÜNECEK</div>
+                      <div style={{ fontSize: 12, color: "rgba(20,38,74,0.85)", marginBottom: 4 }}>AKIŞTA BÖYLE GÖRÜNECEK</div>
                       <div style={{ border: "1px solid rgba(201,162,75,.28)", maxHeight: 380, overflowY: "auto" }}
                         dangerouslySetInnerHTML={{ __html: onizlemeler.feed }} />
                     </div>
                   )}
                   {onizlemeler.story && (
                     <div>
-                      <div style={{ fontSize: 10, color: "rgba(20,38,74,0.85)", marginBottom: 4 }}>HİKAYEDE BÖYLE GÖRÜNECEK</div>
+                      <div style={{ fontSize: 12, color: "rgba(20,38,74,0.85)", marginBottom: 4 }}>HİKAYEDE BÖYLE GÖRÜNECEK</div>
                       <div style={{ border: "1px solid rgba(201,162,75,.28)", maxHeight: 380, overflowY: "auto" }}
                         dangerouslySetInnerHTML={{ __html: onizlemeler.story }} />
                     </div>
@@ -4366,7 +4366,7 @@ function KendiKampanyam({ books, token }) {
       {mesaj && <div style={{ fontSize: 14, color: "#8C6A22", marginBottom: 18, lineHeight: 1.7 }}>{mesaj}</div>}
 
       {liste && liste.length > 0 && (
-        <div style={{ display: "grid", gap: 2, background: "rgba(201,162,75,.16)", border: "1px solid rgba(201,162,75,.24)" }}>
+        <div className="mst-tilegrid liste" style={{  }}>
           {liste.map((k) => {
             const d = KAMPANYA_DURUM[k.durum] || KAMPANYA_DURUM.onay_bekliyor;
             return (
@@ -4378,7 +4378,7 @@ function KendiKampanyam({ books, token }) {
                       {k.hedefKitle} · {k.gun} gün · {k.butce} ₺
                     </div>
                   </div>
-                  <div style={{ fontSize: 10.5, letterSpacing: "0.16em", color: d.renk, border: `1px solid ${d.renk}`, padding: "4px 10px", height: "fit-content" }}>
+                  <div style={{ fontSize: 12, letterSpacing: "0.16em", color: d.renk, border: `1px solid ${d.renk}`, padding: "4px 10px", height: "fit-content" }}>
                     {d.ad.toLocaleUpperCase("tr-TR")}
                   </div>
                 </div>
@@ -4413,7 +4413,7 @@ function KendiKampanyam({ books, token }) {
                         <div key={x.e}>
                           <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 22, fontWeight: 600,
                             background: THEME.altinMetin, WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent" }}>{x.v}</div>
-                          <div style={{ fontSize: 9.5, letterSpacing: "0.2em", color: "#8C6A22", marginTop: 3 }}>{x.e}</div>
+                          <div style={{ fontSize: 11, letterSpacing: "0.2em", color: "#8C6A22", marginTop: 3 }}>{x.e}</div>
                         </div>
                       ))}
                     </div>
@@ -4503,7 +4503,7 @@ function AdSection({ books, token, onRefresh }) {
             <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Başvurularınız</span>
             <span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} />
           </div>
-          <div style={{ display: "grid", gap: 2, background: "rgba(201,162,75,.16)", border: "1px solid rgba(201,162,75,.24)" }}>
+          <div className="mst-tilegrid liste" style={{  }}>
             {teklifler.map((t) => {
               const g = TEKLIF_GORUNUM[t.durum] || TEKLIF_GORUNUM.basvuru;
               const kalemler = Array.isArray(t.kalemler) ? t.kalemler : [];
@@ -4514,7 +4514,7 @@ function AdSection({ books, token, onRefresh }) {
                       {t.kitap && <div style={{ fontSize: 15, color: THEME.textLight, fontWeight: 500 }}>{t.kitap}</div>}
                       <div style={{ fontSize: 14, color: "rgba(20,38,74,0.85)", marginTop: 5, lineHeight: 1.7, fontWeight: 300 }}>{t.hedef}</div>
                     </div>
-                    <div style={{ fontSize: 10.5, letterSpacing: "0.16em", color: g.renk, border: `1px solid ${g.renk}`, padding: "4px 10px", height: "fit-content", whiteSpace: "nowrap" }}>
+                    <div style={{ fontSize: 12, letterSpacing: "0.16em", color: g.renk, border: `1px solid ${g.renk}`, padding: "4px 10px", height: "fit-content", whiteSpace: "nowrap" }}>
                       {g.ad.toLocaleUpperCase("tr-TR")}
                     </div>
                   </div>
@@ -4522,7 +4522,7 @@ function AdSection({ books, token, onRefresh }) {
 
                   {kalemler.length > 0 && (
                     <div style={{ marginTop: 16, borderTop: "1px solid rgba(201,162,75,.20)", paddingTop: 14 }}>
-                      <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "#8C6A22", marginBottom: 10 }}>TEKLİF</div>
+                      <div style={{ fontSize: 12, letterSpacing: "0.28em", color: "#8C6A22", marginBottom: 10 }}>TEKLİF</div>
                       {kalemler.map((k, i) => (
                         <div key={i} style={{ display: "flex", justifyContent: "space-between", gap: 12, fontSize: 14, marginBottom: 8 }}>
                           <div style={{ minWidth: 0 }}>
@@ -4558,7 +4558,7 @@ function AdSection({ books, token, onRefresh }) {
 
                   {t.rapor_metni && (
                     <div style={{ marginTop: 16, background: "rgba(201,162,75,.04)", border: "1px solid rgba(201,162,75,.24)", padding: "14px 16px" }}>
-                      <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "#8C6A22", marginBottom: 8 }}>SONUÇ RAPORU</div>
+                      <div style={{ fontSize: 12, letterSpacing: "0.28em", color: "#8C6A22", marginBottom: 8 }}>SONUÇ RAPORU</div>
                       <div style={{ fontSize: 14, color: THEME.textLight, lineHeight: 1.75, fontWeight: 300, whiteSpace: "pre-wrap" }}>{t.rapor_metni}</div>
                     </div>
                   )}
@@ -4733,7 +4733,7 @@ function EarningsSection({ account }) {
               fontFamily: "'Cormorant Garamond', serif", fontSize: k.kucuk ? "clamp(19px, 4vw, 26px)" : "clamp(30px, 6vw, 44px)", fontWeight: 600, lineHeight: 1,
               background: THEME.altinMetin, WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent",
             }}>{k.deger}</div>
-            <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "#8C6A22", fontWeight: 600, margin: "11px 0 9px" }}>{k.etiket}</div>
+            <div style={{ fontSize: 12, letterSpacing: "0.28em", color: "#8C6A22", fontWeight: 600, margin: "11px 0 9px" }}>{k.etiket}</div>
             <div style={{ fontSize: 13.5, color: "rgba(20,38,74,0.85)", fontWeight: 300, lineHeight: 1.6 }}>{k.alt}</div>
           </div>
         ))}
@@ -4982,7 +4982,7 @@ function StockOrbitTab({ books, account, token, onQuickAction, onAkademiAc }) {
           </div>
           <div style={{ textAlign: "right" }}>
             <div style={{ fontSize: 14.5, color: VTHEME.textMuted }}>{todayStr}</div>
-            <div style={{ fontSize: 10.5, letterSpacing: "0.28em", textTransform: "uppercase", color: "#8C6A22", fontWeight: 600 }}>{weekdayStr}</div>
+            <div style={{ fontSize: 12, letterSpacing: "0.28em", textTransform: "uppercase", color: "#8C6A22", fontWeight: 600 }}>{weekdayStr}</div>
           </div>
         </div>
 
@@ -5007,7 +5007,7 @@ function StockOrbitTab({ books, account, token, onQuickAction, onAkademiAc }) {
                 WebkitTextFillColor: "transparent",
               }}>{c.deger}</div>
               {/* .rcell .rlbl — minik, versal, 0.28em harf aralığı */}
-              <div style={{ fontSize: 10.5, letterSpacing: "0.28em", color: "#8C6A22", fontWeight: 600, margin: "11px 0 9px" }}>
+              <div style={{ fontSize: 12, letterSpacing: "0.28em", color: "#8C6A22", fontWeight: 600, margin: "11px 0 9px" }}>
                 {c.etiket}
               </div>
               <div style={{ fontSize: 14, color: "rgba(20,38,74,0.85)", fontWeight: 300, lineHeight: 1.65 }}>{c.alt}</div>
@@ -5040,16 +5040,16 @@ function StockOrbitTab({ books, account, token, onQuickAction, onAkademiAc }) {
             </div>
             <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12}}>
               <div style={{flex:1}}>
-                <div style={{fontSize:9,letterSpacing:'.3em',color:'rgba(240,214,138,.85)',marginBottom:6}}>MST YAZARLIK AKADEMİSİ · ÜCRETSİZ</div>
+                <div style={{fontSize:11,letterSpacing:'.3em',color:'rgba(240,214,138,.85)',marginBottom:6}}>MST YAZARLIK AKADEMİSİ · ÜCRETSİZ</div>
                 <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:20,color:'#F0D68A',marginBottom:4}}>122 modül · 11 günde profesyonel yazar</div>
                 <div style={{fontSize:12,color:'rgba(245,240,228,.72)'}}>Sosyal medya · Lansman · Topluluk · PR · Veri analizi</div>
               </div>
               {/* Animasyonlu ok */}
-              <div style={{width:42,height:42,border:'1px solid rgba(201,162,75,.5)',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,fontSize:18,color:'#C9A24B',animation:'akWidgetParla 2s ease infinite'}}>→</div>
+              <div style={{width:44,height:44,borderRadius:14,background:'linear-gradient(180deg,#DDB45A,#9A7424)',border:'none',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,fontSize:20,color:'#14264A',fontWeight:700,animation:'akWidgetParla 2s ease infinite'}}>→</div>
             </div>
             <div style={{display:'flex',gap:6,marginTop:12,flexWrap:'wrap'}}>
               {['Modül 1 Açık','Her Gün 1 Modül','AI Geri Bildirim'].map(t => (
-                <div key={t} style={{border:'1px solid rgba(201,162,75,.2)',padding:'3px 10px',fontSize:9,letterSpacing:'.14em',color:'rgba(240,214,138,.85)'}}>{t}</div>
+                <div key={t} style={{background:'rgba(240,214,138,.14)',border:'1px solid rgba(240,214,138,.45)',borderRadius:999,padding:'7px 13px',fontSize:12,letterSpacing:'.06em',color:'#F0D68A',fontWeight:500}}>{t}</div>
               ))}
             </div>
           </div>
@@ -5068,10 +5068,10 @@ function StockOrbitTab({ books, account, token, onQuickAction, onAkademiAc }) {
             <div>
               <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 600, fontSize: "clamp(38px, 9vw, 58px)", lineHeight: 1,
                 background: THEME.altinMetin, WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent" }}>{totalStock}</div>
-              <div style={{ fontSize: 10.5, letterSpacing: "0.28em", textTransform: "uppercase", color: "#8C6A22", fontWeight: 600, marginTop: 11 }}>TOPLAM SATIŞ</div>
+              <div style={{ fontSize: 12, letterSpacing: "0.28em", textTransform: "uppercase", color: "#8C6A22", fontWeight: 600, marginTop: 11 }}>TOPLAM SATIŞ</div>
               <div style={{ fontSize: 14, color: "rgba(20,38,74,0.85)", fontWeight: 300, marginTop: 5 }}>{book.title}</div>
             </div>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 9.5, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 500, color: "#8C6A22", border: "1px solid rgba(201,162,75,.45)", background: "none", padding: "5px 10px" }}>{PLATFORMS.length} KANAL</div>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 500, color: "#8C6A22", border: "1px solid rgba(201,162,75,.45)", background: "none", padding: "5px 10px" }}>{PLATFORMS.length} KANAL</div>
           </div>
 
           {/* kanal satırları — en çok satandan aza sıralı */}
@@ -5084,7 +5084,7 @@ function StockOrbitTab({ books, account, token, onQuickAction, onAkademiAc }) {
             return (
               <div key={n.key} style={{ display: "flex", alignItems: "center", gap: 11, padding: "10px 0", borderBottom: `1px solid ${VTHEME.divider}`, opacity: soon ? 0.55 : 1 }}>
                 <div style={{ width: 30, height: 30, borderRadius: 0, flexShrink: 0, background: n.badgeBg, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "inset 0 1px 0 rgba(255,255,255,.2)" }}>
-                  <span style={{ fontSize: 8, fontWeight: 800, color: n.badgeFg }}>{n.tag}</span>
+                  <span style={{ fontSize: 11, fontWeight: 800, color: n.badgeFg }}>{n.tag}</span>
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <span style={{ fontSize: 14, fontWeight: 600, color: soon ? VTHEME.textMuted : VTHEME.textDark }}>{n.label}</span>
@@ -5122,7 +5122,7 @@ function StockOrbitTab({ books, account, token, onQuickAction, onAkademiAc }) {
           {[["◇", "İndirimli\nTalep", "indirim"], ["◫", "Mağaza", "magaza"], ["◈", "Reklam", "reklam"], ["◔", "Destek\nÜcretsiz", "destek"]].map(([icon, label, target]) => (
             <button key={label} onClick={() => target === "indirim" ? setDiscountOpen(true) : (onQuickAction && onQuickAction(target))} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 6, padding: "0 2px", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit" }}>
               <div style={{ width: 38, height: 38, border: "1px solid rgba(201,162,75,.32)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, color: "#C9A24B" }}>{icon}</div>
-              <span style={{ fontSize: 10.5, letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(20,38,74,.80)", fontWeight: 500, textAlign: "center", lineHeight: 1.5, whiteSpace: "pre-line" }}>{label}</span>
+              <span style={{ fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(20,38,74,.80)", fontWeight: 500, textAlign: "center", lineHeight: 1.5, whiteSpace: "pre-line" }}>{label}</span>
             </button>
           ))}
         </div>
@@ -5486,7 +5486,7 @@ function AIFragman({ account, onBitti }) {
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
           <span className="fg-nokta" style={{ width: 7, height: 7, background: "#C9A24B", borderRadius: "50%" }} />
-          <span style={{ fontSize: 10, letterSpacing: "0.34em", color: "rgba(201,162,75,.85)", fontWeight: 600 }}>
+          <span style={{ fontSize: 12, letterSpacing: "0.34em", color: "rgba(201,162,75,.85)", fontWeight: 600 }}>
             A . I .&nbsp;&nbsp;CANLI
           </span>
         </div>
@@ -5622,7 +5622,7 @@ function AISubscribeScreen({ account, accountName, wallet, onSubscribe, token })
                      linear-gradient(172deg, #132445, #070D1B)`,
         border: "1px solid rgba(201,162,75,.32)", padding: "40px 26px 34px", textAlign: "center", marginBottom: 26,
       }}>
-        <div style={{ fontSize: 11, letterSpacing: "0.42em", color: "rgba(201,162,75,.85)", fontWeight: 600 }}>
+        <div style={{ fontSize: 12, letterSpacing: "0.42em", color: "rgba(201,162,75,.85)", fontWeight: 600 }}>
           M S T&nbsp;&nbsp;A . I .
         </div>
 
@@ -5654,7 +5654,7 @@ function AISubscribeScreen({ account, accountName, wallet, onSubscribe, token })
         <span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} />
       </div>
 
-      <div style={{ display: "grid", gap: 2, background: "rgba(201,162,75,.16)", border: "1px solid rgba(201,162,75,.24)", marginBottom: 12 }}>
+      <div className="mst-tilegrid" style={{ marginBottom: 12 }}>
         {roller.map((x, i) => (
           <div key={x.ad} onClick={() => setAcikRol(i)} style={{
             background: i === acikRol ? "rgba(201,162,75,.09)" : "#FFFFFF",
@@ -5677,13 +5677,13 @@ function AISubscribeScreen({ account, accountName, wallet, onSubscribe, token })
       <div style={{ background: THEME.yuzey, border: "1px solid rgba(201,162,75,.28)", padding: "20px 22px", marginBottom: 30 }}>
         <div style={{ fontSize: 14.5, color: "rgba(20,38,74,.84)", lineHeight: 1.8, fontWeight: 300 }}>{r.detay}</div>
         <div style={{ marginTop: 16, paddingTop: 14, borderTop: "1px solid rgba(201,162,75,.18)" }}>
-          <div style={{ fontSize: 10, letterSpacing: "0.28em", color: "#8C6A22", marginBottom: 8 }}>ÖRNEK SORU</div>
+          <div style={{ fontSize: 12, letterSpacing: "0.28em", color: "#8C6A22", marginBottom: 8 }}>ÖRNEK SORU</div>
           <div style={{ fontSize: 14.5, color: "#8C6A22", fontStyle: "italic", lineHeight: 1.7, fontWeight: 300 }}>“{r.ornek}”</div>
         </div>
       </div>
 
       {/* ── FARK ── */}
-      <div style={{ display: "grid", gap: 2, background: "rgba(201,162,75,.16)", border: "1px solid rgba(201,162,75,.24)", marginBottom: 30 }}>
+      <div className="mst-tilegrid liste" style={{ marginBottom: 30 }}>
         {[
           ["Sizin verinizi okur", "Satışınız, telifiniz, stoğunuz, reklamınız. Genel bilgi değil, sizin rakamlarınız."],
           ["Her an açık", "Gece üçte aklınıza gelen soruyu sormak için randevu gerekmez."],
@@ -5706,7 +5706,7 @@ function AISubscribeScreen({ account, accountName, wallet, onSubscribe, token })
           <span key={i} style={{ position: "absolute", ...k, width: 9, height: 9, background: "#C9A24B", transform: "rotate(45deg)" }} />
         ))}
 
-        <div style={{ fontSize: 10.5, letterSpacing: "0.3em", color: "#8C6A22" }}>AYLIK ABONELİK</div>
+        <div style={{ fontSize: 12, letterSpacing: "0.3em", color: "#8C6A22" }}>AYLIK ABONELİK</div>
         <div style={{
           fontFamily: "'Cormorant Garamond', serif", fontSize: 52, fontWeight: 600, lineHeight: 1, marginTop: 10,
           background: THEME.altinMetin, WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent",
@@ -6667,7 +6667,7 @@ function EditoryalRaporBlogu({ eser }) {
   if (!editoryalVar) return null;
   return (
     <div style={{ marginTop: 28 }}>
-      <div style={{ fontSize: 11, letterSpacing: ".3em", color: "rgba(201,162,75,.65)", marginBottom: 14 }}>EDİTÖRYAL ÖN DEĞERLENDİRME RAPORU</div>
+      <div style={{ fontSize: 12, letterSpacing: ".3em", color: "rgba(201,162,75,.65)", marginBottom: 14 }}>EDİTÖRYAL ÖN DEĞERLENDİRME RAPORU</div>
       <div style={{ marginBottom: 14, padding: "10px 14px", background: "rgba(201,162,75,.08)", border: "1px solid rgba(201,162,75,.25)" }}>
         <div style={{ fontSize: 13, color: "#F0D68A" }}>{EDITORYAL_KARAR_ETIKET[eser.editoryal_karar] || eser.editoryal_karar}</div>
       </div>
@@ -7311,8 +7311,8 @@ function BeklemeIcerigi({ eser, eserAdi, yazarAdi, ilerleme, simAdim, oturum }) 
             </p>
             <div style={{ display: "flex", gap: 24, flexWrap: "wrap", justifyContent: "center", animation: "bkGel .7s both .65s" }}>
               {["15 Pazaryeri", "MST Ajans Medya", "AI Menajer", "Şeffaf Telif"].map(m => (
-                <div key={m} style={{ fontSize: 11, letterSpacing: ".18em", color: "rgba(201,162,75,.65)", display: "flex", alignItems: "center", gap: 7 }}>
-                  <span style={{ color: "#C9A24B", fontSize: 7 }}>◆</span>{m}
+                <div key={m} style={{ fontSize: 12, letterSpacing: ".18em", color: "rgba(201,162,75,.65)", display: "flex", alignItems: "center", gap: 7 }}>
+                  <span style={{ color: "#C9A24B", fontSize: 11 }}>◆</span>{m}
                 </div>
               ))}
             </div>
@@ -7565,7 +7565,7 @@ function BeklemeIcerigi({ eser, eserAdi, yazarAdi, ilerleme, simAdim, oturum }) 
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12,marginBottom:28}}>
               {GUNLER_DATA[0].moduller.slice(0,4).map((m,i) => (
                 <div key={i} style={{border:"1px solid rgba(201,162,75,.15)",padding:"16px 18px",background:"rgba(10,22,40,.4)"}}>
-                  <div style={{fontSize:9,letterSpacing:".22em",color:"rgba(201,162,75,.5)",marginBottom:7}}>1. GÜN · MODÜL {i+1}</div>
+                  <div style={{fontSize:11,letterSpacing:".22em",color:"rgba(201,162,75,.5)",marginBottom:7}}>1. GÜN · MODÜL {i+1}</div>
                   <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:17,color:"#F0D68A",lineHeight:1.3}}>{m.bas}</div>
                 </div>
               ))}
@@ -7692,12 +7692,12 @@ function Laboratuvarlar({ oturum, onKapat }) {
                   overflowY: "auto", padding: "40px 20px" }}>
       <div style={{ maxWidth: 640, margin: "0 auto", animation: "adayGiris .5s cubic-bezier(.22,1,.36,1) both" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 11, letterSpacing: ".3em", color: "rgba(201,162,75,.65)" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, letterSpacing: ".3em", color: "rgba(201,162,75,.65)" }}>
             <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#C9A24B" strokeWidth="1.8"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
             UYGULAMALI LABORATUVARLAR
           </div>
           <button onClick={onKapat} style={{ background: "none", border: "1px solid rgba(245,240,228,.2)",
-            color: "rgba(245,240,228,.5)", padding: "6px 12px", fontSize: 11, cursor: "pointer" }}>KAPAT ✕</button>
+            color: "rgba(245,240,228,.5)", padding: "6px 12px", fontSize: 12, cursor: "pointer" }}>KAPAT ✕</button>
         </div>
 
         {hata && <div className="aday-hata" style={{ marginBottom: 16 }}>{hata}</div>}
@@ -7718,14 +7718,14 @@ function Laboratuvarlar({ oturum, onKapat }) {
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <div style={{ fontSize: 15, color: "#F0D68A" }}>{lab.ad}</div>
                   {lab.tamamlandi && (
-                    <span style={{ fontSize: 10.5, letterSpacing: ".1em",
+                    <span style={{ fontSize: 12, letterSpacing: ".1em",
                       color: lab.uzmanOnayi ? "#2E7D32" : (lab.uzman_kapisi ? "#C9A24B" : "#2E7D32") }}>
                       {lab.uzmanOnayi ? "✓ ONAYLANDI" : (lab.uzman_kapisi ? "İNCELENİYOR" : "✓ KAYDEDİLDİ")}
                     </span>
                   )}
                 </div>
                 <div style={{ fontSize: 12.5, color: "rgba(245,240,228,.55)", marginTop: 4 }}>{lab.aday_ne_yapar}</div>
-                <div style={{ fontSize: 11, color: "rgba(201,162,75,.5)", marginTop: 6 }}>
+                <div style={{ fontSize: 12, color: "rgba(201,162,75,.5)", marginTop: 6 }}>
                   Üretilen çıktı: {lab.uretilen_kanit}{lab.uzman_kapisi ? " · uzman onayı gerektirir" : ""}
                 </div>
               </div>
@@ -7746,7 +7746,7 @@ function Laboratuvarlar({ oturum, onKapat }) {
             <textarea value={cikti} onChange={e => setCikti(e.target.value)} rows={8}
               placeholder="Kendi eseriniz üzerine düşüncelerinizi buraya yazın (en az 20 karakter)"
               className="aday-input" style={{ width: "100%", resize: "vertical", marginBottom: 6 }} />
-            <div style={{ fontSize: 11, color: "rgba(245,240,228,.35)", marginBottom: 16 }}>{cikti.length}/20 en az</div>
+            <div style={{ fontSize: 12, color: "rgba(245,240,228,.35)", marginBottom: 16 }}>{cikti.length}/20 en az</div>
             <button className="aday-btn-asil" onClick={gonder} disabled={cikti.trim().length < 20 || gonderiliyor}>
               {gonderiliyor ? "KAYDEDİLİYOR…" : "ÇIKTIYI KAYDET →"}
             </button>
@@ -7804,13 +7804,13 @@ function SM_CozumYolu({ oturum }) {
       <div style={{ fontSize: 14, color: "#F0D68A" }}>{h.vaat || h.hizmet}</div>
       {h.kapsam && <div style={{ fontSize: 12.5, color: "rgba(245,240,228,.6)", marginTop: 4 }}>{h.kapsam}</div>}
       {h.kapsamDisi && (
-        <div style={{ fontSize: 11.5, color: "rgba(226,120,120,.75)", marginTop: 6 }}>
+        <div style={{ fontSize: 12, color: "rgba(226,120,120,.75)", marginTop: 6 }}>
           Kapsam dışı: {h.kapsamDisi}
         </div>
       )}
-      {h.sla_gun && <div style={{ fontSize: 11, color: "rgba(201,162,75,.55)", marginTop: 4 }}>SLA: {h.sla_gun} gün</div>}
+      {h.sla_gun && <div style={{ fontSize: 12, color: "rgba(201,162,75,.55)", marginTop: 4 }}>SLA: {h.sla_gun} gün</div>}
       {ertelendi && h.engeller?.length > 0 && (
-        <div style={{ fontSize: 11.5, color: "rgba(226,120,120,.7)", marginTop: 8 }}>
+        <div style={{ fontSize: 12, color: "rgba(226,120,120,.7)", marginTop: 8 }}>
           {h.engeller.join(" · ")}
         </div>
       )}
@@ -7822,13 +7822,13 @@ function SM_CozumYolu({ oturum }) {
       <p className="aday-metin" style={{ fontSize: 12.5, marginBottom: 18 }}>{veri.not}</p>
       {veri.uygun.length > 0 && (
         <>
-          <div style={{ fontSize: 11, letterSpacing: ".2em", color: "rgba(201,162,75,.7)", marginBottom: 10 }}>ŞİMDİ UYGUN</div>
+          <div style={{ fontSize: 12, letterSpacing: ".2em", color: "rgba(201,162,75,.7)", marginBottom: 10 }}>ŞİMDİ UYGUN</div>
           {veri.uygun.map((h, i) => <Kart key={h.hizmet} h={h} i={i} />)}
         </>
       )}
       {veri.ertelenen.length > 0 && (
         <>
-          <div style={{ fontSize: 11, letterSpacing: ".2em", color: "rgba(245,240,228,.4)", margin: "18px 0 10px" }}>ŞİMDİLİK ERTELENEN</div>
+          <div style={{ fontSize: 12, letterSpacing: ".2em", color: "rgba(245,240,228,.4)", margin: "18px 0 10px" }}>ŞİMDİLİK ERTELENEN</div>
           {veri.ertelenen.map((h, i) => <Kart key={h.hizmet} h={h} i={i} ertelendi />)}
         </>
       )}
@@ -7911,13 +7911,13 @@ function SM_Teklif({ oturum }) {
       {veri.hedefOzeti && <p className="aday-metin" style={{ marginBottom: 6 }}>{veri.hedefOzeti}</p>}
       {veri.cozumGerekcesi && <p className="aday-metin" style={{ fontSize: 12.5, opacity: .75, marginBottom: 18 }}>{veri.cozumGerekcesi}</p>}
 
-      <div style={{ fontSize: 11, letterSpacing: ".2em", color: "rgba(201,162,75,.7)", marginBottom: 10 }}>TESLİMATLAR</div>
+      <div style={{ fontSize: 12, letterSpacing: ".2em", color: "rgba(201,162,75,.7)", marginBottom: 10 }}>TESLİMATLAR</div>
       {(veri.teslimatlar || []).map(t => (
         <div key={t.hizmet} style={{ border: "1px solid rgba(201,162,75,.2)", padding: "12px 14px", marginBottom: 8 }}>
           <div style={{ fontSize: 13.5, color: "#F0D68A" }}>{t.vaat}</div>
           <div style={{ fontSize: 12, color: "rgba(245,240,228,.6)", marginTop: 3 }}>{t.kapsam}</div>
-          {t.kapsamDisi && <div style={{ fontSize: 11, color: "rgba(226,120,120,.7)", marginTop: 4 }}>Kapsam dışı: {t.kapsamDisi}</div>}
-          <div style={{ fontSize: 11, color: "rgba(201,162,75,.5)", marginTop: 4 }}>SLA {t.sla} gün · {t.revizyonHakki} revizyon hakkı</div>
+          {t.kapsamDisi && <div style={{ fontSize: 12, color: "rgba(226,120,120,.7)", marginTop: 4 }}>Kapsam dışı: {t.kapsamDisi}</div>}
+          <div style={{ fontSize: 12, color: "rgba(201,162,75,.5)", marginTop: 4 }}>SLA {t.sla} gün · {t.revizyonHakki} revizyon hakkı</div>
         </div>
       ))}
 
@@ -7925,11 +7925,11 @@ function SM_Teklif({ oturum }) {
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#F0D68A" }}>
           <span>Toplam (KDV dahil)</span><b>{veri.fiyat?.toplamYuk} ₺</b>
         </div>
-        <div style={{ fontSize: 11.5, color: "rgba(245,240,228,.5)", marginTop: 4 }}>Ödeme planı: {veri.fiyat?.odemePlani}</div>
+        <div style={{ fontSize: 12, color: "rgba(245,240,228,.5)", marginTop: 4 }}>Ödeme planı: {veri.fiyat?.odemePlani}</div>
       </div>
 
       {veri.suresiDoldu && <p className="aday-metin" style={{ fontSize: 12, color: "rgba(226,120,120,.75)", marginTop: 10 }}>Bu teklifin süresi doldu — danışmanınızla güncel bir teklif isteyin.</p>}
-      <p className="aday-metin" style={{ fontSize: 11.5, opacity: .55, marginTop: 14 }}>{veri.not}</p>
+      <p className="aday-metin" style={{ fontSize: 12, opacity: .55, marginTop: 14 }}>{veri.not}</p>
     </div>
   );
 }
@@ -7978,7 +7978,7 @@ function SM_Sozlesme({ oturum }) {
 
   return (
     <div>
-      <div style={{ fontSize: 11, letterSpacing: ".2em", color: "rgba(201,162,75,.7)", marginBottom: 10 }}>MADDELER</div>
+      <div style={{ fontSize: 12, letterSpacing: ".2em", color: "rgba(201,162,75,.7)", marginBottom: 10 }}>MADDELER</div>
       {veri.maddeler.map((m, i) => (
         <div key={m.maddeNo} style={{ marginBottom: 14, paddingLeft: 10, borderLeft: `2px solid ${m.kritik ? "#C9A24B" : "rgba(245,240,228,.15)"}`,
           animation: `adayYukari .5s cubic-bezier(.22,1,.36,1) both ${.04 + i * .05}s` }}>
@@ -8008,7 +8008,7 @@ function SM_Sozlesme({ oturum }) {
         </button>
       )}
       {!veri.imzaAcik && veri.imzaEngelleri?.length > 0 && (
-        <p className="aday-metin" style={{ fontSize: 11.5, color: "rgba(226,120,120,.7)", marginTop: 8 }}>{veri.imzaEngelleri.join(" · ")}</p>
+        <p className="aday-metin" style={{ fontSize: 12, color: "rgba(226,120,120,.7)", marginTop: 8 }}>{veri.imzaEngelleri.join(" · ")}</p>
       )}
       {mesaj && <p className="aday-metin" style={{ fontSize: 12.5, marginTop: 10 }}>{mesaj}</p>}
     </div>
@@ -8033,15 +8033,15 @@ function SM_Gorevler({ oturum }) {
   const DURUM_RENK = { bekliyor: "rgba(245,240,228,.4)", basladi: "#C9A24B", tamamlandi: "#2E7D32", bloke: "#C0392B" };
   const Liste = ({ baslik, gorevler }) => gorevler.length > 0 && (
     <>
-      <div style={{ fontSize: 11, letterSpacing: ".2em", color: "rgba(201,162,75,.7)", margin: "16px 0 10px" }}>{baslik}</div>
+      <div style={{ fontSize: 12, letterSpacing: ".2em", color: "rgba(201,162,75,.7)", margin: "16px 0 10px" }}>{baslik}</div>
       {gorevler.map((g, i) => (
         <div key={g.id} style={{ display: "flex", justifyContent: "space-between", padding: "9px 0", borderBottom: "1px solid rgba(245,240,228,.08)",
           animation: `adayYukari .45s cubic-bezier(.22,1,.36,1) both ${.03 + i * .04}s` }}>
           <div>
             <div style={{ fontSize: 13, color: "rgba(245,240,228,.85)" }}>{g.gorev}</div>
-            <div style={{ fontSize: 11, color: "rgba(245,240,228,.4)" }}>{g.vaat_adi} · {g.planlanan_bitis}</div>
+            <div style={{ fontSize: 12, color: "rgba(245,240,228,.4)" }}>{g.vaat_adi} · {g.planlanan_bitis}</div>
           </div>
-          <span style={{ fontSize: 11, color: DURUM_RENK[g.durum] || "rgba(245,240,228,.4)" }}>{g.durum}</span>
+          <span style={{ fontSize: 12, color: DURUM_RENK[g.durum] || "rgba(245,240,228,.4)" }}>{g.durum}</span>
         </div>
       ))}
     </>
@@ -8072,26 +8072,26 @@ function SM_Devir({ oturum }) {
     <div>
       {veri.kariyerHedefi && (
         <div style={{ marginBottom: 18 }}>
-          <div style={{ fontSize: 11, letterSpacing: ".2em", color: "rgba(201,162,75,.7)", marginBottom: 6 }}>KARİYER HEDEFİNİZ</div>
+          <div style={{ fontSize: 12, letterSpacing: ".2em", color: "rgba(201,162,75,.7)", marginBottom: 6 }}>KARİYER HEDEFİNİZ</div>
           <p className="aday-metin">{veri.kariyerHedefi}</p>
         </div>
       )}
       {veri.ilkTeslimat && (
         <div style={{ marginBottom: 14, padding: "12px 14px", background: "rgba(201,162,75,.06)", border: "1px solid rgba(201,162,75,.2)" }}>
-          <div style={{ fontSize: 11, color: "rgba(201,162,75,.7)", marginBottom: 4 }}>İLK TESLİMAT</div>
+          <div style={{ fontSize: 12, color: "rgba(201,162,75,.7)", marginBottom: 4 }}>İLK TESLİMAT</div>
           <div style={{ fontSize: 13, color: "#F0D68A" }}>{veri.ilkTeslimat.gorev}</div>
-          <div style={{ fontSize: 11.5, color: "rgba(245,240,228,.5)", marginTop: 3 }}>{veri.ilkTeslimat.tarih}</div>
+          <div style={{ fontSize: 12, color: "rgba(245,240,228,.5)", marginTop: 3 }}>{veri.ilkTeslimat.tarih}</div>
         </div>
       )}
       {veri.benimIlkGorevim && (
         <div style={{ marginBottom: 18, padding: "12px 14px", border: "1px solid rgba(245,240,228,.15)" }}>
-          <div style={{ fontSize: 11, color: "rgba(245,240,228,.5)", marginBottom: 4 }}>SİZİN İLK GÖREVİNİZ</div>
+          <div style={{ fontSize: 12, color: "rgba(245,240,228,.5)", marginBottom: 4 }}>SİZİN İLK GÖREVİNİZ</div>
           <div style={{ fontSize: 13, color: "rgba(245,240,228,.85)" }}>{veri.benimIlkGorevim.gorev}</div>
         </div>
       )}
       {(veri.portfolyom || []).length > 0 && (
         <>
-          <div style={{ fontSize: 11, letterSpacing: ".2em", color: "rgba(201,162,75,.7)", margin: "18px 0 10px" }}>AKADEMİ PORTFOLYONUZ</div>
+          <div style={{ fontSize: 12, letterSpacing: ".2em", color: "rgba(201,162,75,.7)", margin: "18px 0 10px" }}>AKADEMİ PORTFOLYONUZ</div>
           {veri.portfolyom.map((p, i) => (
             <div key={i} style={{ fontSize: 12.5, color: "rgba(245,240,228,.65)", marginBottom: 6 }}>· {p.lab_kodu}</div>
           ))}
@@ -8099,7 +8099,7 @@ function SM_Devir({ oturum }) {
       )}
       {(veri.ilk90GunPlani || []).length > 0 && (
         <>
-          <div style={{ fontSize: 11, letterSpacing: ".2em", color: "rgba(201,162,75,.7)", margin: "18px 0 10px" }}>İLK 90 GÜN</div>
+          <div style={{ fontSize: 12, letterSpacing: ".2em", color: "rgba(201,162,75,.7)", margin: "18px 0 10px" }}>İLK 90 GÜN</div>
           {veri.ilk90GunPlani.map((p, i) => (
             <div key={i} style={{ fontSize: 12, color: "rgba(245,240,228,.6)", marginBottom: 4 }}>· {p.gorev} — {p.tarih}</div>
           ))}
@@ -8150,7 +8150,7 @@ function SM_KariyerDosyasi({ oturum }) {
   return (
     <div>
       <div style={{ marginBottom: 16, padding: "12px 14px", background: "rgba(201,162,75,.06)", border: "1px solid rgba(201,162,75,.2)" }}>
-        <div style={{ fontSize: 11.5, color: "rgba(245,240,228,.5)" }}>Sürüm {veri.surum} · {veri.gecerlilik_tarihi} tarihine kadar geçerli</div>
+        <div style={{ fontSize: 12, color: "rgba(245,240,228,.5)" }}>Sürüm {veri.surum} · {veri.gecerlilik_tarihi} tarihine kadar geçerli</div>
         {paylasimLinki && (
           <div style={{ fontSize: 12, color: "#F0D68A", marginTop: 6, wordBreak: "break-all" }}>{paylasimLinki}</div>
         )}
@@ -8158,17 +8158,17 @@ function SM_KariyerDosyasi({ oturum }) {
 
       {ic.gucluYonler?.length > 0 && (
         <>
-          <div style={{ fontSize: 11, letterSpacing: ".2em", color: "rgba(201,162,75,.7)", marginBottom: 8 }}>GÜÇLÜ YÖNLER</div>
+          <div style={{ fontSize: 12, letterSpacing: ".2em", color: "rgba(201,162,75,.7)", marginBottom: 8 }}>GÜÇLÜ YÖNLER</div>
           {ic.gucluYonler.map((g, i) => <div key={i} style={{ fontSize: 12.5, color: "rgba(245,240,228,.7)", marginBottom: 4 }}>· {g.gosterge || JSON.stringify(g)}</div>)}
         </>
       )}
       {ic.bugunGerekliCalismalar && (
         <div style={{ marginTop: 16 }}>
-          <div style={{ fontSize: 11, letterSpacing: ".2em", color: "rgba(201,162,75,.7)", marginBottom: 6 }}>BUGÜN GEREKLİ ÇALIŞMALAR</div>
+          <div style={{ fontSize: 12, letterSpacing: ".2em", color: "rgba(201,162,75,.7)", marginBottom: 6 }}>BUGÜN GEREKLİ ÇALIŞMALAR</div>
           <p className="aday-metin" style={{ fontSize: 12.5 }}>{ic.bugunGerekliCalismalar?.aciklama || JSON.stringify(ic.bugunGerekliCalismalar)}</p>
         </div>
       )}
-      <p className="aday-metin" style={{ fontSize: 11, opacity: .5, marginTop: 16 }}>{ic.not}</p>
+      <p className="aday-metin" style={{ fontSize: 12, opacity: .5, marginTop: 16 }}>{ic.not}</p>
 
       <button className="aday-btn-asil" onClick={olustur} disabled={olusturuluyor} style={{ marginTop: 14 }}>
         {olusturuluyor ? "GÜNCELLENİYOR…" : "GÜNCEL BİLGİLERLE YENİDEN OLUŞTUR →"}
@@ -8200,9 +8200,9 @@ function SM_Gorusmelerim({ oturum }) {
         <div key={g.id} style={{ padding: "12px 0", borderBottom: "1px solid rgba(245,240,228,.08)" }}>
           <div style={{ display: "flex", justifyContent: "space-between" }}>
             <span style={{ fontSize: 13, color: "rgba(245,240,228,.85)" }}>{g.yontem === "telefon" ? "Telefon görüşmesi" : "Çevrim içi görüşme"}</span>
-            <span style={{ fontSize: 11.5, color: "rgba(201,162,75,.7)" }}>{DURUM_ADI[g.durum] || g.durum}</span>
+            <span style={{ fontSize: 12, color: "rgba(201,162,75,.7)" }}>{DURUM_ADI[g.durum] || g.durum}</span>
           </div>
-          <div style={{ fontSize: 11.5, color: "rgba(245,240,228,.4)", marginTop: 3 }}>
+          <div style={{ fontSize: 12, color: "rgba(245,240,228,.4)", marginTop: 3 }}>
             {g.uygun_gun ? `Talep edilen: ${g.uygun_gun} ${g.uygun_saat || ""}` : "Tarih belirtilmedi"}
             {g.atanan_danisman && ` · Danışman: ${g.atanan_danisman}`}
           </div>
@@ -8274,14 +8274,14 @@ function SM_Izinlerim({ oturum }) {
           padding: "12px 0", borderBottom: "1px solid rgba(245,240,228,.08)" }}>
           <div>
             <div style={{ fontSize: 13, color: "rgba(245,240,228,.85)" }}>{IZIN_ADI[i.izin_turu] || i.izin_turu}</div>
-            <div style={{ fontSize: 11, color: i.geri_cekme_zamani ? "rgba(226,120,120,.7)" : "rgba(245,240,228,.4)" }}>
+            <div style={{ fontSize: 12, color: i.geri_cekme_zamani ? "rgba(226,120,120,.7)" : "rgba(245,240,228,.4)" }}>
               {i.geri_cekme_zamani ? "Geri çekildi" : (i.kabul ? "Onaylandı" : "Onaylanmadı")}
             </div>
           </div>
           {i.kabul && !i.geri_cekme_zamani && (
             <button onClick={() => geriCek(i.izin_turu)} disabled={gonderiliyor === i.izin_turu}
               style={{ background: "none", border: "1px solid rgba(226,120,120,.4)", color: "rgba(226,120,120,.85)",
-                       padding: "6px 12px", fontSize: 11, cursor: "pointer" }}>
+                       padding: "6px 12px", fontSize: 12, cursor: "pointer" }}>
               {gonderiliyor === i.izin_turu ? "…" : "Geri çek"}
             </button>
           )}
@@ -8290,29 +8290,29 @@ function SM_Izinlerim({ oturum }) {
 
       {eserler?.length > 0 && (
         <div style={{ marginTop: 24, paddingTop: 20, borderTop: "1px dashed rgba(201,162,75,.3)" }}>
-          <div style={{ fontSize: 11, letterSpacing: ".2em", color: "rgba(201,162,75,.7)", marginBottom: 4 }}>ESER METNİNİZ ÜZERİNDE KONTROL</div>
-          <p className="aday-metin" style={{ fontSize: 11.5, opacity: .55, marginBottom: 12 }}>
+          <div style={{ fontSize: 12, letterSpacing: ".2em", color: "rgba(201,162,75,.7)", marginBottom: 4 }}>ESER METNİNİZ ÜZERİNDE KONTROL</div>
+          <p className="aday-metin" style={{ fontSize: 12, opacity: .55, marginBottom: 12 }}>
             Eser metninizi dilediğiniz zaman silebilirsiniz. Raporunuz ve değerlendirmeniz erişilebilir kalır.
           </p>
           {eserler.map(e => (
             <div key={e.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 0" }}>
               <span style={{ fontSize: 12.5, color: "rgba(245,240,228,.75)" }}>{e.eser_adi}</span>
               {e.metin_silindi_mi ? (
-                <span style={{ fontSize: 11, color: "rgba(245,240,228,.4)" }}>Metin silindi</span>
+                <span style={{ fontSize: 12, color: "rgba(245,240,228,.4)" }}>Metin silindi</span>
               ) : silOnay === e.id ? (
                 <span style={{ display: "flex", gap: 6 }}>
                   <button onClick={() => metniSil(e.id)} disabled={gonderiliyor === `sil-${e.id}`}
                     style={{ background: "none", border: "1px solid rgba(226,120,120,.6)", color: "rgba(226,120,120,.9)",
-                             padding: "5px 10px", fontSize: 10.5, cursor: "pointer" }}>
+                             padding: "5px 10px", fontSize: 12, cursor: "pointer" }}>
                     {gonderiliyor === `sil-${e.id}` ? "…" : "Onayla, sil"}
                   </button>
                   <button onClick={() => setSilOnay(null)} style={{ background: "none", border: "1px solid rgba(245,240,228,.2)",
-                    color: "rgba(245,240,228,.5)", padding: "5px 10px", fontSize: 10.5, cursor: "pointer" }}>Vazgeç</button>
+                    color: "rgba(245,240,228,.5)", padding: "5px 10px", fontSize: 12, cursor: "pointer" }}>Vazgeç</button>
                 </span>
               ) : (
                 <button onClick={() => setSilOnay(e.id)}
                   style={{ background: "none", border: "1px solid rgba(245,240,228,.2)", color: "rgba(245,240,228,.5)",
-                           padding: "5px 10px", fontSize: 10.5, cursor: "pointer" }}>Metni sil</button>
+                           padding: "5px 10px", fontSize: 12, cursor: "pointer" }}>Metni sil</button>
               )}
             </div>
           ))}
@@ -8343,10 +8343,10 @@ function SM_AkademiPortfolyo({ oturum }) {
         <div key={i} style={{ padding: "12px 0", borderBottom: "1px solid rgba(245,240,228,.08)" }}>
           <div style={{ display: "flex", justifyContent: "space-between" }}>
             <span style={{ fontSize: 13, color: "rgba(245,240,228,.85)" }}>Modül {k.modul_no} — {veri.sinyalSozlugu?.[k.sinyal]?.anlam || k.sinyal}</span>
-            {k.portfolyoda && <span style={{ fontSize: 10.5, color: "#2E7D32" }}>✓ PORTFÖYDE</span>}
+            {k.portfolyoda && <span style={{ fontSize: 12, color: "#2E7D32" }}>✓ PORTFÖYDE</span>}
           </div>
           {k.uzman_onayi != null && (
-            <div style={{ fontSize: 11, color: k.uzman_onayi ? "#2E7D32" : "rgba(226,120,120,.7)", marginTop: 3 }}>
+            <div style={{ fontSize: 12, color: k.uzman_onayi ? "#2E7D32" : "rgba(226,120,120,.7)", marginTop: 3 }}>
               {k.uzman_onayi ? "Uzman onayladı" : "Uzman onayı bekliyor"}
             </div>
           )}
@@ -8388,12 +8388,12 @@ function SurecMerkezi({ oturum, onKapat }) {
       <div className="aday-kasa-izgara" style={{ position: "fixed" }} />
       <div style={{ maxWidth: 680, margin: "0 auto", position: "relative", animation: "adayGiris .5s cubic-bezier(.22,1,.36,1) both" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 11, letterSpacing: ".3em", color: "rgba(201,162,75,.65)" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, letterSpacing: ".3em", color: "rgba(201,162,75,.65)" }}>
             <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#C9A24B" strokeWidth="1.8"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
             SÜREÇ MERKEZİ
           </div>
           <button onClick={onKapat} style={{ background: "none", border: "1px solid rgba(245,240,228,.2)",
-            color: "rgba(245,240,228,.5)", padding: "6px 12px", fontSize: 11, cursor: "pointer" }}>KAPAT ✕</button>
+            color: "rgba(245,240,228,.5)", padding: "6px 12px", fontSize: 12, cursor: "pointer" }}>KAPAT ✕</button>
         </div>
 
         {hata && <div className="aday-hata" style={{ marginBottom: 16 }}>{hata}</div>}
@@ -8405,7 +8405,7 @@ function SurecMerkezi({ oturum, onKapat }) {
                 <div style={{ flex: 1, height: 3, background: "rgba(201,162,75,.15)" }}>
                   <div style={{ width: `${ozet.ilerleme_yuzdesi}%`, height: "100%", background: "#C9A24B" }} />
                 </div>
-                <span style={{ fontSize: 11, color: "rgba(245,240,228,.4)" }}>{ozet.asama_no}/{ozet.toplam_asama}</span>
+                <span style={{ fontSize: 12, color: "rgba(245,240,228,.4)" }}>{ozet.asama_no}/{ozet.toplam_asama}</span>
               </div>
               <h2 style={{ fontSize: 19, color: "#F0D68A", fontFamily: "'Cormorant Garamond', serif", marginBottom: 4 }}>{ozet.baslik}</h2>
               <p className="aday-metin" style={{ fontSize: 12.5 }}>{ozet.aciklama}</p>
@@ -8423,7 +8423,7 @@ function SurecMerkezi({ oturum, onKapat }) {
                           paddingBottom: 14, overflowX: "auto", WebkitOverflowScrolling: "touch", scrollbarWidth: "none" }}>
               {SEKMELER.map(([k, ad]) => (
                 <button key={k} onClick={() => setSekme(k)}
-                  style={{ padding: "7px 13px", fontSize: 11.5, cursor: "pointer", flexShrink: 0, whiteSpace: "nowrap",
+                  style={{ padding: "7px 13px", fontSize: 12, cursor: "pointer", flexShrink: 0, whiteSpace: "nowrap",
                            transition: "background .2s, border-color .2s, color .2s",
                            background: sekme === k ? "rgba(201,162,75,.15)" : "transparent",
                            border: `1px solid ${sekme === k ? "#C9A24B" : "rgba(245,240,228,.15)"}`,
@@ -8436,7 +8436,7 @@ function SurecMerkezi({ oturum, onKapat }) {
               <div>
                 {ozet.bilinmeyenler?.length > 0 && (
                   <>
-                    <div style={{ fontSize: 11, letterSpacing: ".2em", color: "rgba(201,162,75,.7)", marginBottom: 10 }}>DOĞRULANMASI GEREKENLER</div>
+                    <div style={{ fontSize: 12, letterSpacing: ".2em", color: "rgba(201,162,75,.7)", marginBottom: 10 }}>DOĞRULANMASI GEREKENLER</div>
                     {ozet.bilinmeyenler.map((b, i) => (
                       <div key={i} style={{ fontSize: 12.5, color: "rgba(245,240,228,.65)", marginBottom: 6 }}>· {b.neden}</div>
                     ))}
@@ -8687,7 +8687,7 @@ function DegerlendirmeAkisi({ oturum, onBitti }) {
   if (sonuc) {
     return (
       <div style={{ animation: "adayGiris .8s both", paddingBottom: 30 }}>
-        <div style={{ fontSize: 11, letterSpacing: ".3em", color: "rgba(201,162,75,.65)", marginBottom: 14 }}>
+        <div style={{ fontSize: 12, letterSpacing: ".3em", color: "rgba(201,162,75,.65)", marginBottom: 14 }}>
           ÖN DEĞERLENDİRME SONUCUNUZ
         </div>
 
@@ -8695,7 +8695,7 @@ function DegerlendirmeAkisi({ oturum, onBitti }) {
 
         {sonuc.guvenli_baslangic?.aciklama && (
           <div style={{ marginBottom: 22 }}>
-            <div style={{ fontSize: 11, letterSpacing: ".22em", color: "rgba(201,162,75,.7)", marginBottom: 6 }}>SONRAKİ ADIM</div>
+            <div style={{ fontSize: 12, letterSpacing: ".22em", color: "rgba(201,162,75,.7)", marginBottom: 6 }}>SONRAKİ ADIM</div>
             <p className="aday-metin">{sonuc.guvenli_baslangic.aciklama}</p>
           </div>
         )}
@@ -8828,7 +8828,7 @@ function DegerlendirmeAkisi({ oturum, onBitti }) {
             })}
 
             {coklu && soru.azami && (
-              <div style={{ fontSize: 11.5, color: "rgba(245,240,228,.4)" }}>
+              <div style={{ fontSize: 12, color: "rgba(245,240,228,.4)" }}>
                 En fazla {soru.azami} seçim · seçilen: {secim.length}
               </div>
             )}
@@ -9339,7 +9339,7 @@ function AdayDeneyimi({ kaynak }) {
         <span className="aday-logo-ad" style={{ fontSize: 16, letterSpacing: ".22em" }}>MST YAYINCILIK</span>
         <span className="aday-logo-alt" style={{ textAlign: "left", marginTop: 2 }}>YAZAR ADAYI PROGRAMI</span>
       </div>
-      {oturum && <button className="aday-btn-sessiz" onClick={cikis} style={{ padding: "7px 14px", fontSize: 10 }}>ÇIKIŞ</button>}
+      {oturum && <button className="aday-btn-sessiz" onClick={cikis} style={{ padding: "7px 14px", fontSize: 12 }}>ÇIKIŞ</button>}
     </div>
   );
 
@@ -9468,7 +9468,7 @@ function AdayDeneyimi({ kaynak }) {
       <div className="aday-tam-ekran" style={{ paddingTop: 80 }}>
         <div className="aday-icerik">
           <div style={{ marginBottom: 40, animationDelay: ".1s", animation: "adayGiris .8s both" }}>
-            <div style={{ fontSize: 11, letterSpacing: ".3em", color: "rgba(201,162,75,.65)", marginBottom: 12 }}>HOŞ GELDİNİZ</div>
+            <div style={{ fontSize: 12, letterSpacing: ".3em", color: "rgba(201,162,75,.65)", marginBottom: 12 }}>HOŞ GELDİNİZ</div>
             <h1 className="aday-baslik">{oturum.adSoyad.split(" ")[0]}, sizi doğru yola alalım</h1>
           </div>
           <div className="aday-yol-kart" onClick={() => !mesgul && tipSec("yazar")} style={{ animationDelay: ".2s", animation: "adayGiris .8s both .2s" }}>
@@ -9488,7 +9488,7 @@ function AdayDeneyimi({ kaynak }) {
       // FAZ 2 — dosya yüklemeden önce ayrı güven ve gizlilik ekranı
       if (!gizlilikOnaylandi) return (
         <div style={{ animation: "adayGiris .8s both" }}>
-          <div style={{ fontSize: 11, letterSpacing: ".3em", color: "rgba(201,162,75,.65)", marginBottom: 16 }}>GÜVEN VE GİZLİLİK</div>
+          <div style={{ fontSize: 12, letterSpacing: ".3em", color: "rgba(201,162,75,.65)", marginBottom: 16 }}>GÜVEN VE GİZLİLİK</div>
           <h1 className="aday-baslik">Eserinizi göndermeden önce</h1>
 
           {/* YENİDEN YAZILDI (5 Ağu 2026): Yapay zekâ incelemesi önceden
@@ -9501,7 +9501,7 @@ function AdayDeneyimi({ kaynak }) {
               vermeyi açıkça yasaklar; nihai karar editöre bırakılır. */}
           <div className="aday-kasa-cerceve" style={{ marginBottom: 20 }}>
             <div className="aday-kasa-izgara" />
-            <div style={{ fontSize: 10.5, letterSpacing: ".22em", color: "#F0D68A", marginBottom: 10 }}>
+            <div style={{ fontSize: 12, letterSpacing: ".22em", color: "#F0D68A", marginBottom: 10 }}>
               MST EDİTÖRYAL ZEKÂ
             </div>
             <p className="aday-metin" style={{ marginBottom: 12 }}>
@@ -9531,7 +9531,7 @@ function AdayDeneyimi({ kaynak }) {
                 <div key={b} style={{ border: "1px solid rgba(201,162,75,.28)", padding: "12px 13px", background: "rgba(7,17,32,.36)" }}>
                   <div style={{ fontSize: 15, color: "#C9A24B", marginBottom: 6 }}>{ikon}</div>
                   <div style={{ fontSize: 12, color: "#F0D68A", marginBottom: 4 }}>{b}</div>
-                  <div style={{ fontSize: 11, color: "#D5DDE5", lineHeight: 1.5 }}>{a}</div>
+                  <div style={{ fontSize: 12, color: "#D5DDE5", lineHeight: 1.5 }}>{a}</div>
                 </div>
               ))}
             </div>
@@ -9551,7 +9551,7 @@ function AdayDeneyimi({ kaynak }) {
           </label>
 
           {(!kvkkOnay || !acikRizaOnay) && (
-            <div style={{ fontSize: 11.5, color: "rgba(245,240,228,.4)", marginBottom: 10 }}>Devam edebilmek için ilk iki onay zorunludur.</div>
+            <div style={{ fontSize: 12, color: "rgba(245,240,228,.4)", marginBottom: 10 }}>Devam edebilmek için ilk iki onay zorunludur.</div>
           )}
           <button className="aday-btn-asil" disabled={!kvkkOnay || !acikRizaOnay}
             onClick={async () => {
@@ -9588,7 +9588,7 @@ function AdayDeneyimi({ kaynak }) {
         const tl = (ekUcretDurum.ekUcretKurus / 100).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         return (
         <div style={{ animation: "adayGiris .8s both" }}>
-          <div style={{ fontSize: 11, letterSpacing: ".3em", color: "rgba(201,162,75,.65)", marginBottom: 16 }}>GENİŞLETİLMİŞ İNCELEME</div>
+          <div style={{ fontSize: 12, letterSpacing: ".3em", color: "rgba(201,162,75,.65)", marginBottom: 16 }}>GENİŞLETİLMİŞ İNCELEME</div>
           <h1 className="aday-baslik">Eseriniz standart incelemeden daha kapsamlı</h1>
           <p className="aday-metin" style={{ marginBottom: 18 }}>
             Eseriniz <b style={{ color: "#F0D68A", fontWeight: 400 }}>{ekUcretDurum.karakterSayisi.toLocaleString("tr-TR")} karakter</b> —
@@ -9606,13 +9606,13 @@ function AdayDeneyimi({ kaynak }) {
               <div key={b} style={{ border: "1px solid rgba(201,162,75,.28)", padding: "12px 13px", background: "rgba(7,17,32,.36)" }}>
                 <div style={{ fontSize: 15, color: "#C9A24B", marginBottom: 6 }}>{ikon}</div>
                 <div style={{ fontSize: 12, color: "#F0D68A", marginBottom: 4 }}>{b}</div>
-                <div style={{ fontSize: 11, color: "#D5DDE5", lineHeight: 1.5 }}>{a}</div>
+                <div style={{ fontSize: 12, color: "#D5DDE5", lineHeight: 1.5 }}>{a}</div>
               </div>
             ))}
           </div>
 
           <div style={{ border: "1px solid rgba(201,162,75,.4)", padding: "18px 20px", marginBottom: 18, background: "rgba(201,162,75,.06)", textAlign: "center" }}>
-            <div style={{ fontSize: 10, letterSpacing: ".2em", color: "rgba(240,214,138,.6)", marginBottom: 6 }}>GENİŞLETİLMİŞ İNCELEME BEDELİ</div>
+            <div style={{ fontSize: 12, letterSpacing: ".2em", color: "rgba(240,214,138,.6)", marginBottom: 6 }}>GENİŞLETİLMİŞ İNCELEME BEDELİ</div>
             <div style={{ fontFamily: "Georgia, serif", fontSize: 32, color: "#F0D68A", fontWeight: 600 }}>{tl} ₺</div>
           </div>
 
@@ -9632,7 +9632,7 @@ function AdayDeneyimi({ kaynak }) {
 
       return (
       <div style={{ animation: "adayGiris .8s both" }}>
-        <div style={{ fontSize: 11, letterSpacing: ".3em", color: "rgba(201,162,75,.65)", marginBottom: 16 }}>ESER YÜKLEME</div>
+        <div style={{ fontSize: 12, letterSpacing: ".3em", color: "rgba(201,162,75,.65)", marginBottom: 16 }}>ESER YÜKLEME</div>
         <h1 className="aday-baslik">Eserinizi güvenle teslim edin</h1>
 
         <div className="aday-kasa-cerceve">
@@ -9711,7 +9711,7 @@ function AdayDeneyimi({ kaynak }) {
 
         {/* Model 2 madde 9 — danışman görüşmesi çağrısı */}
         <div style={{ marginTop: 24, paddingTop: 20, borderTop: "1px dashed rgba(201,162,75,.3)" }}>
-          <div style={{ fontSize: 11, letterSpacing: ".3em", color: "rgba(201,162,75,.65)", marginBottom: 10 }}>SONRAKİ ADIM</div>
+          <div style={{ fontSize: 12, letterSpacing: ".3em", color: "rgba(201,162,75,.65)", marginBottom: 10 }}>SONRAKİ ADIM</div>
           {gorusmeGonderildi ? (
             <p className="aday-metin">Görüşme talebiniz alındı — danışmanımız sizinle iletişime geçecek.</p>
           ) : (
@@ -9748,7 +9748,7 @@ function AdayDeneyimi({ kaynak }) {
 
     return (
       <div style={{ animation: "adayGiris .8s both" }}>
-        <div style={{ fontSize: 11, letterSpacing: ".3em", color: "#E8A0A0", marginBottom: 16 }}>İNCELEME SONUCU</div>
+        <div style={{ fontSize: 12, letterSpacing: ".3em", color: "#E8A0A0", marginBottom: 16 }}>İNCELEME SONUCU</div>
         <h1 className="aday-baslik">Eseriniz güçlenebilir</h1>
         <p className="aday-metin" style={{ marginBottom: 20 }}>Ön incelememiz <b style={{ color: "#F0D68A", fontWeight: 400 }}>{eser.eser_adi}</b> için bazı noktalar tespit etti. Bu, yolun sonu değil — birçok başarılı eser bu süreçten geçti.</p>
         {(eser.red_gerekceleri || []).map((g, i) => (
@@ -9885,7 +9885,7 @@ function AdayPerde({ perde: ilkPerde, perdeGetir, perdeGecmis }) {
           ))}
         </div>
         <button className="aday-btn-sessiz" onClick={sonraki} disabled={yukleniyor}
-          style={{ padding: "8px 16px", fontSize: 10, opacity: yukleniyor ? .5 : 1 }}>
+          style={{ padding: "8px 16px", fontSize: 12, opacity: yukleniyor ? .5 : 1 }}>
           {yukleniyor ? "..." : "DEVAMINI GÖR →"}
         </button>
       </div>
@@ -9942,7 +9942,7 @@ function AkademiKutlama({ adSoyad, unvan, onKapat }) {
       ))}
       <div style={{ textAlign: 'center', maxWidth: 480, padding: '0 24px', animation: 'kutGel .8s both .2s' }}>
         {/* Rozet */}
-        <div style={{ display: 'inline-block', border: '1px solid rgba(201,162,75,.5)', padding: '6px 18px', fontSize: 9, letterSpacing: '.38em', color: '#C9A24B', marginBottom: 32, animation: 'kutDon .7s both .4s' }}>
+        <div style={{ display: 'inline-block', border: '1px solid rgba(201,162,75,.5)', padding: '6px 18px', fontSize: 11, letterSpacing: '.38em', color: '#C9A24B', marginBottom: 32, animation: 'kutDon .7s both .4s' }}>
           MST YAZARLIK AKADEMİSİ
         </div>
         {/* Altın çizgi */}
@@ -9957,20 +9957,20 @@ function AkademiKutlama({ adSoyad, unvan, onKapat }) {
         {/* Modül önizleme */}
         <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 36, animation: 'kutGel .7s both .9s' }}>
           {['Sosyal Medya', 'Lansman', 'Topluluk', 'PR', 'Veri Analizi'].map((m, i) => (
-            <div key={i} style={{ border: '1px solid rgba(201,162,75,.22)', padding: '5px 12px', fontSize: 10, letterSpacing: '.14em', color: 'rgba(245,240,228,.45)' }}>{m}</div>
+            <div key={i} style={{ border: '1px solid rgba(201,162,75,.22)', padding: '5px 12px', fontSize: 12, letterSpacing: '.14em', color: 'rgba(245,240,228,.45)' }}>{m}</div>
           ))}
-          <div style={{ border: '1px solid rgba(201,162,75,.22)', padding: '5px 12px', fontSize: 10, letterSpacing: '.14em', color: 'rgba(245,240,228,.45)' }}>+5 modül</div>
+          <div style={{ border: '1px solid rgba(201,162,75,.22)', padding: '5px 12px', fontSize: 12, letterSpacing: '.14em', color: 'rgba(245,240,228,.45)' }}>+5 modül</div>
         </div>
         <button onClick={onKapat} style={{
           padding: '14px 36px',
           background: 'linear-gradient(135deg,rgba(140,106,34,.92),rgba(201,162,75,.88))',
           border: 'none', color: '#050D1A',
-          fontFamily: 'Jost,sans-serif', fontSize: 11, fontWeight: 600, letterSpacing: '.22em',
+          fontFamily: 'Jost,sans-serif', fontSize: 12, fontWeight: 600, letterSpacing: '.22em',
           cursor: 'pointer', animation: 'kutGel .7s both 1s',
         }}>
           AKADEMİYE GİR →
         </button>
-        <div style={{ fontSize: 11, color: 'rgba(245,240,228,.25)', marginTop: 16, letterSpacing: '.1em', animation: 'kutGel .6s both 1.1s' }}>
+        <div style={{ fontSize: 12, color: 'rgba(245,240,228,.25)', marginTop: 16, letterSpacing: '.1em', animation: 'kutGel .6s both 1.1s' }}>
           8 saniye içinde otomatik kapanır
         </div>
       </div>
@@ -10069,6 +10069,24 @@ function YazarUygulamasi({ onAdayGirisTamam } = {}) {
         [style*="grid-template-columns"] > [style*="255, 255, 255"]:nth-child(4n+3) { background: #E4F4EA !important; }
         [style*="grid-template-columns"] > [style*="255, 255, 255"]:nth-child(4n+4) { background: #FBF1D6 !important; }
         [style*="grid-template-columns"] > [style*="255, 255, 255"] { border: 1.5px solid #BFA25A !important; }
+        /* TASARIM SİSTEMİ v3 (11 Ara 2026): tek yazı tipi, tek kart dili, yuvarlak köşe, kutucuk ızgarası */
+        body, button, input, select, textarea { font-family: 'Jost', system-ui, sans-serif; }
+        #root { background: #F6F1E4; }
+        div[style*="border: 1px solid"][style*="background"]:not([class*="mst-input"]) { border-radius: 16px !important; }
+        div[style*="border-left: 3px solid"], div[style*="border-left: 4px solid"] { border-radius: 14px !important; }
+        span[style*="clamp(18px, 5.2vw, 25px)"] { color: #14264A !important; display: inline-flex; align-items: center; }
+        span[style*="clamp(18px, 5.2vw, 25px)"]::before { content: ""; display: inline-block; width: 4px; height: 0.95em; background: linear-gradient(#DDB45A,#9A7424); border-radius: 2px; margin-right: 10px; }
+        .mst-tilegrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .mst-tilegrid.liste { grid-template-columns: minmax(0, 1fr); }
+        .mst-tilegrid > * { border: 1px solid #D9CCA0 !important; border-radius: 16px !important; overflow: hidden; box-shadow: 0 1px 2px rgba(20,38,74,.06), 0 8px 22px rgba(20,38,74,.07); }
+        @media (min-width: 720px) { .mst-tilegrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mst-tilegrid.liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        button { border-radius: 12px; }
+        span[style*="width: 40px"][style*="height: 40px"], div[style*="width: 40px"][style*="height: 40px"][style*="border: 1px solid"] { background: linear-gradient(180deg,#F6EFDB,#EBDDB4) !important; border: 1px solid #C9A24B !important; border-radius: 12px !important; color: #6B4D0E !important; font-size: 19px !important; }
+        [style*="grid-template-columns"] > [style*="255, 255, 255"] { border-radius: 14px !important; }
+        [style*="grid-template-columns: repeat(2"][style*="gap: 0"], [style*="grid-template-columns: 1fr 1fr"][style*="gap: 0"] { gap: 10px !important; }
+        [style*="letter-spacing: 0.3em"], [style*="letter-spacing: 0.28em"], [style*="letter-spacing: 0.25em"] { letter-spacing: 0.14em !important; }
+        select { border-radius: 12px !important; min-height: 44px; }
+        input:not([type="checkbox"]):not([type="radio"]), textarea { border-radius: 12px !important; }
         input, textarea, select, button { touch-action: manipulation; }
         ::selection { background: rgba(45,106,79,0.3); }
         @keyframes mstScan { 0% { transform: translateY(-100%); opacity:0; } 8% { opacity:.5; } 92% { opacity:.5; } 100% { transform: translateY(720px); opacity:0; } }
@@ -10291,14 +10309,14 @@ function YazarUygulamasi({ onAdayGirisTamam } = {}) {
             görünüyor — gerçek "ana ekran" davranışı bu. */}
         <div onClick={() => setTab("hesabim")} style={{ cursor: "pointer", background: `linear-gradient(135deg, ${THEME.gold}22, ${THEME.headerBg})`, border: `1.5px solid ${THEME.gold}`, borderRadius: 0, padding: "16px 18px", marginBottom: 18, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
           <div>
-            <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 19, color: THEME.gold, fontWeight: 700, marginBottom: 4 }}>
+            <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 19, color: "#14264A", fontWeight: 700, marginBottom: 4, lineHeight: 1.2 }}>
               Bir yazar tanıyor musunuz? 2.000₺ kazanın
             </div>
             <div style={{ fontSize: 13.5, color: THEME.textLight, lineHeight: 1.55 }}>
               Önerdiğiniz kişi paket aldığında, 2.000₺ hesabınıza otomatik yansır.
             </div>
           </div>
-          <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 14, color: THEME.gold, fontWeight: 700, whiteSpace: "nowrap", flexShrink: 0 }}>
+          <div style={{ fontSize: 12, letterSpacing: "0.12em", background: "linear-gradient(180deg,#DDB45A,#9A7424)", color: "#14264A", fontWeight: 700, whiteSpace: "nowrap", flexShrink: 0, padding: "9px 14px", borderRadius: 999, boxShadow: "0 4px 12px rgba(154,116,36,.35)" }}>
             HEMEN AL →
           </div>
         </div>
@@ -10453,7 +10471,7 @@ function YazarUygulamasi({ onAdayGirisTamam } = {}) {
                 color: tab === item.key ? THEME.gold : "rgba(247,244,236,0.55)",
               }}>
                 <span style={{ fontSize: 16, lineHeight: 1 }}>{item.icon}</span>
-                <span style={{ fontSize: 8.5, fontWeight: 500, letterSpacing: "0.18em" }}>{item.label}</span>
+                <span style={{ fontSize: 11, fontWeight: 500, letterSpacing: "0.18em" }}>{item.label}</span>
               </button>
             )
           )}

@@ -3861,7 +3861,7 @@ function ReklamEgitimi() {
       <div style={{ fontSize: 12.5, color: "rgba(20,38,74,0.85)", marginBottom: 16, lineHeight: 1.6, fontWeight: 300 }}>
         Kendi reklamınızı en iyi şekilde yönetmek için 8 kısa bölüm.
       </div>
-      <div className="mst-tilegrid" style={{  }}>
+      <div className="mst-tilegrid liste" style={{  }}>
         {REKLAM_EGITIM_MODULLERI.map((m) => {
           const acik = acikModul === m.no;
           return (
@@ -4719,8 +4719,8 @@ function EarningsSection({ account }) {
     <div>
       {/* Telif levhası — sitedeki .rtop deseni: dört hücre, aralarında altın saç teli */}
       <div style={{
-        display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 1,
-        background: "rgba(201,162,75,.22)", border: "1px solid rgba(201,162,75,.30)", marginBottom: 56,
+        display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 12,
+        background: "transparent", border: "none", marginBottom: 32,
       }}>
         {[
           { deger: `%${mstOran}`, etiket: "TELİF ORANI", alt: `MST sitesi · diğer sitelerde %${digerOran}` },
@@ -4964,7 +4964,7 @@ function StockOrbitTab({ books, account, token, onQuickAction, onAkademiAc }) {
       `}</style>
 
       {/* ince yaprak/takımyıldız süslemeleri */}
-      <svg width="100%" height="100%" style={{ position: "absolute", inset: 0, opacity: 0.5, pointerEvents: "none" }}>
+      <svg width="100%" height="100%" style={{ position: "absolute", inset: 0, opacity: 0.5, pointerEvents: "none", display: "none" }}>
         {[[10, 40], [30, 120], [340, 60]].map(([x, y], i) => (
           <g key={i} stroke={VTHEME.gold} strokeWidth="0.6" fill={VTHEME.gold} opacity="0.4">
             <circle cx={x} cy={y} r="1.6" /><circle cx={x + 22} cy={y + 14} r="1.2" /><circle cx={x + 10} cy={y + 30} r="1" />
@@ -4978,20 +4978,20 @@ function StockOrbitTab({ books, account, token, onQuickAction, onAkademiAc }) {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 18 }}>
           <div>
             <div style={{ fontSize: 14, color: VTHEME.textMuted }}>{(() => { const h = new Date().getHours(); if (h < 6) return "İyi geceler,"; if (h < 12) return "Günaydın,"; if (h < 18) return "İyi günler,"; return "İyi akşamlar,"; })()}</div>
-            <div style={{ fontFamily: "'Cormorant Garamond',serif", fontWeight: 700, fontSize: 24, color: VTHEME.textDark }}>{formalName} ✦</div>
+            <div style={{ fontFamily: "'Cormorant Garamond',serif", fontWeight: 700, fontSize: 24, color: VTHEME.textDark }}>{formalName}</div>
           </div>
-          <div style={{ textAlign: "right" }}>
-            <div style={{ fontSize: 14.5, color: VTHEME.textMuted }}>{todayStr}</div>
-            <div style={{ fontSize: 12, letterSpacing: "0.28em", textTransform: "uppercase", color: "#8C6A22", fontWeight: 600 }}>{weekdayStr}</div>
+          <div className="mst-tarih" style={{ textAlign: "right", flexShrink: 0 }}>
+            <div style={{ fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: "#8C6A22", fontWeight: 600 }}>{weekdayStr}</div>
+            <div style={{ fontSize: 14, color: VTHEME.textMuted, whiteSpace: "nowrap" }}>{todayStr}</div>
           </div>
         </div>
 
         {/* İstatistik levhası — sitedeki .rtop / .pgrid mantığı:
             kapsayıcı zemini altın, hücreler arası 1px boşluk → altın saç teli çizgiler */}
         <div style={{
-          display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 1,
-          background: "rgba(201,162,75,.22)", border: "1px solid rgba(201,162,75,.28)",
-          marginBottom: 56,
+          display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 12,
+          background: "transparent", border: "none",
+          marginBottom: 28,
         }}>
           {[
             { deger: totalStock, etiket: "BU KİTAP SATIŞ", alt: `${PLATFORMS.length} pazar yerinde` },
@@ -4999,7 +4999,7 @@ function StockOrbitTab({ books, account, token, onQuickAction, onAkademiAc }) {
             { deger: totalBooksSold, etiket: "TOPLAM SATIŞ", alt: "Tüm zamanlar" },
             { deger: `%${avgFill}`, etiket: "ORT. DOLULUK", alt: "Stok kapasitesi" },
           ].map((c) => (
-            <div key={c.etiket} style={{ background: "#FFFFFF", padding: "clamp(22px, 5vw, 38px) clamp(14px, 3vw, 34px)", textAlign: "center" }}>
+            <div key={c.etiket} style={{ background: "#FFFFFF", padding: "clamp(20px, 5vw, 34px) clamp(12px, 3vw, 30px)", textAlign: "center" }} className="mst-stat">
               {/* .rcell .rnum — dev serif rakam, altın gradyan metin */}
               <div style={{
                 fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(34px, 7vw, 52px)", fontWeight: 600, lineHeight: 1,
@@ -5087,9 +5087,9 @@ function StockOrbitTab({ books, account, token, onQuickAction, onAkademiAc }) {
                   <span style={{ fontSize: 11, fontWeight: 800, color: n.badgeFg }}>{n.tag}</span>
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <span style={{ fontSize: 14, fontWeight: 600, color: soon ? VTHEME.textMuted : VTHEME.textDark }}>{n.label}</span>
+                  <span style={{ fontSize: 14, fontWeight: 600, whiteSpace: "nowrap", color: soon ? VTHEME.textMuted : VTHEME.textDark }}>{n.label}</span>
                 </div>
-                {!soon && <div style={{ width: 78, height: 30, flexShrink: 0 }}><Sparkline seri={seri} renk={VTHEME.emeraldMid} /></div>}
+                {!soon && <div style={{ width: 60, height: 30, flexShrink: 0 }}><Sparkline seri={seri} renk={VTHEME.emeraldMid} /></div>}
                 <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 14, fontWeight: 700, color: soon ? VTHEME.textMuted : VTHEME.textDark, width: 40, textAlign: "right" }}>{soon ? "—" : n.sold}</div>
               </div>
             );
@@ -5104,7 +5104,7 @@ function StockOrbitTab({ books, account, token, onQuickAction, onAkademiAc }) {
           display: "flex", alignItems: "center", gap: 16,
         }}>
           <span style={{ width: 40, height: 40, flexShrink: 0, border: "1px solid rgba(201,162,75,.32)",
-            display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, color: "#C9A24B" }}>◔</span>
+            display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, color: "#6B4D0E" }}><HizIkon k="destek" /></span>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 15, color: THEME.textLight, fontWeight: 500 }}>Yayınevinden destek talep et</div>
             <div style={{ fontSize: 13, color: "rgba(20,38,74,0.85)", marginTop: 3, fontWeight: 300 }}>
@@ -5119,9 +5119,9 @@ function StockOrbitTab({ books, account, token, onQuickAction, onAkademiAc }) {
 
         {/* Hızlı işlemler */}
         <div style={{ display: "flex", background: THEME.yuzey, border: `1px solid ${VTHEME.divider}`, borderRadius: 0, padding: "14px 4px", marginBottom: 14 }}>
-          {[["◇", "İndirimli\nTalep", "indirim"], ["◫", "Mağaza", "magaza"], ["◈", "Reklam", "reklam"], ["◔", "Destek\nÜcretsiz", "destek"]].map(([icon, label, target]) => (
+          {[["indirim", "İndirimli\nTalep", "indirim"], ["magaza", "Mağaza", "magaza"], ["reklam", "Reklam", "reklam"], ["destek", "Destek\nÜcretsiz", "destek"]].map(([icon, label, target]) => (
             <button key={label} onClick={() => target === "indirim" ? setDiscountOpen(true) : (onQuickAction && onQuickAction(target))} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 6, padding: "0 2px", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit" }}>
-              <div style={{ width: 38, height: 38, border: "1px solid rgba(201,162,75,.32)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, color: "#C9A24B" }}>{icon}</div>
+              <div style={{ width: 46, height: 46, borderRadius: 15, background: "linear-gradient(180deg,#1B3263,#0F1E3C)", boxShadow: "0 6px 14px rgba(20,38,74,.28), inset 0 1px 0 rgba(240,214,138,.3)", display: "flex", alignItems: "center", justifyContent: "center", color: "#F0D68A" }}><HizIkon k={icon} /></div>
               <span style={{ fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(20,38,74,.80)", fontWeight: 500, textAlign: "center", lineHeight: 1.5, whiteSpace: "pre-line" }}>{label}</span>
             </button>
           ))}
@@ -5654,7 +5654,7 @@ function AISubscribeScreen({ account, accountName, wallet, onSubscribe, token })
         <span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} />
       </div>
 
-      <div className="mst-tilegrid" style={{ marginBottom: 12 }}>
+      <div className="mst-tilegrid liste" style={{ marginBottom: 12 }}>
         {roller.map((x, i) => (
           <div key={x.ad} onClick={() => setAcikRol(i)} style={{
             background: i === acikRol ? "rgba(201,162,75,.09)" : "#FFFFFF",
@@ -9979,6 +9979,28 @@ function AkademiKutlama({ adSoyad, unvan, onKapat }) {
 }
 
 
+
+const HizIkon = ({ k, size = 20 }) => {
+  const P = {
+    indirim: <><path d="M20.5 13.2l-7.3 7.3a1.8 1.8 0 01-2.5 0L3.5 13.3V3.5h9.8l7.2 7.2a1.8 1.8 0 010 2.5z"/><circle cx="8" cy="8" r="1.3"/></>,
+    magaza: <><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 016 0V8"/></>,
+    reklam: <><path d="M4 10v4h3l7 4V6l-7 4H4z"/><path d="M17.5 9.5a4 4 0 010 5"/></>,
+    destek: <><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8.5 10h7M8.5 13h4"/></>,
+  };
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{P[k]}</svg>;
+};
+
+const NavIkon = ({ k }) => {
+  const P = {
+    stok: <><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></>,
+    egitim: <><path d="M3 9.5l9-5 9 5-9 5-9-5z"/><path d="M7 12v4.2c0 1.2 2.2 2.5 5 2.5s5-1.3 5-2.5V12"/></>,
+    kariyer: <path d="M12 3.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>,
+    kazanc: <><circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.4c-.6-.7-1.5-1-2.6-1-1.4 0-2.5.7-2.5 1.8 0 2.4 5 1.1 5 3.7 0 1.1-1.1 1.9-2.5 1.9-1.1 0-2-.4-2.6-1.1M12 6.6v1.8M12 15.7v1.8"/></>,
+    hesabim: <><circle cx="12" cy="8.2" r="3.7"/><path d="M4.8 20c.8-3.6 3.6-5.6 7.2-5.6s6.4 2 7.2 5.6"/></>,
+  };
+  return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{P[k] || P.stok}</svg>;
+};
+
 export default function App() {
   const demoKodu = (() => {
     try {
@@ -10087,6 +10109,29 @@ function YazarUygulamasi({ onAdayGirisTamam } = {}) {
         [style*="letter-spacing: 0.3em"], [style*="letter-spacing: 0.28em"], [style*="letter-spacing: 0.25em"] { letter-spacing: 0.14em !important; }
         select { border-radius: 12px !important; min-height: 44px; }
         input:not([type="checkbox"]):not([type="radio"]), textarea { border-radius: 12px !important; }
+        /* ART DIRECTION v4 — "Gece Kütüphanesi": lacivert + eski altın + krem kâğıt */
+        ::selection { background: #E8D49A; color: #14264A; }
+        * { -webkit-tap-highlight-color: transparent; }
+        :focus-visible { outline: 2px solid #B58A2E; outline-offset: 2px; border-radius: 10px; }
+        body { font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+        @keyframes mstYuksel { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+        div[style*="max-width: 1080px"][style*="padding: 30px"] > * { animation: mstYuksel .5s cubic-bezier(.2,.7,.2,1) both; }
+        div[style*="max-width: 1080px"][style*="padding: 30px"] > *:nth-child(2) { animation-delay: .06s; }
+        div[style*="max-width: 1080px"][style*="padding: 30px"] > *:nth-child(3) { animation-delay: .12s; }
+        div[style*="max-width: 1080px"][style*="padding: 30px"] > *:nth-child(4) { animation-delay: .18s; }
+        .mst-stat { position: relative; background: linear-gradient(180deg,#FFFFFF,#FBF6E8) !important; border: 1px solid #D9CCA0 !important; border-radius: 20px !important; box-shadow: 0 1px 2px rgba(20,38,74,.05), 0 12px 28px rgba(20,38,74,.09) !important; overflow: hidden; }
+        .mst-stat::before { content: ""; position: absolute; left: 22%; right: 22%; top: 0; height: 3px; border-radius: 0 0 4px 4px; background: linear-gradient(90deg,transparent,#B58A2E,transparent); }
+        .mst-stat [style*="font-size: clamp(34px"] { font-size: clamp(36px, 9vw, 52px) !important; }
+        .mst-nav-nokta { width: 4px; height: 4px; border-radius: 50%; background: #F0D68A; box-shadow: 0 0 8px rgba(240,214,138,.9); transition: opacity .25s; margin-top: 1px; }
+        [style*="245, 220, 147"] { box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 8px 20px rgba(154,116,36,.32) !important; border-radius: 14px !important; color: #14264A !important; font-weight: 600 !important; transition: transform .15s, box-shadow .15s; }
+        [style*="245, 220, 147"]:active { transform: translateY(1px) scale(.99); }
+        button:active { transform: scale(.985); }
+        [style*="linear-gradient(180deg, rgb(20, 38, 74)"] { box-shadow: 0 10px 30px rgba(8,15,32,.35); }
+        div[style*="background: linear-gradient(135deg, rgb(26, 47, 88)"] { border-radius: 20px !important; box-shadow: 0 14px 34px rgba(20,38,74,.28), inset 0 1px 0 rgba(240,214,138,.25); }
+        ::-webkit-scrollbar { width: 0; height: 0; }
+        [style*="grid-template-columns: repeat(2"][style*="gap: 0"], [style*="grid-template-columns: repeat(2"][style*="gap: 1px"], [style*="grid-template-columns: repeat(2, 1fr)"][style*="rgba(201, 162, 75"] { gap: 12px !important; background: transparent !important; border: none !important; }
+        [style*="grid-template-columns"] > [style*="255, 255, 255"] { box-shadow: 0 1px 2px rgba(20,38,74,.05), 0 10px 24px rgba(20,38,74,.08); }
+        [style*="min-height: 100vh"] , div[style*="position: fixed"][style*="overflow-y: auto"] { scroll-behavior: smooth; }
         input, textarea, select, button { touch-action: manipulation; }
         ::selection { background: rgba(45,106,79,0.3); }
         @keyframes mstScan { 0% { transform: translateY(-100%); opacity:0; } 8% { opacity:.5; } 92% { opacity:.5; } 100% { transform: translateY(720px); opacity:0; } }
@@ -10332,7 +10377,7 @@ function YazarUygulamasi({ onAdayGirisTamam } = {}) {
               <>
                 {/* PERFORMANS ÖZETİ */}
                 <div style={{ background: THEME.yuzey, border: `1px solid ${THEME.border}`, borderRadius: 0, padding: "14px 16px", marginBottom: 14 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 34 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Kütüphaneniz</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16, marginTop: 4 }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(18px, 5.2vw, 25px)", color: "#8C6A22", fontWeight: 600 }}>Kütüphaneniz</span><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(201,162,75,.45),transparent)" }} /></div>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 10 }}>
                     <div>
                       <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 22, color: THEME.gold, fontWeight: 700 }}>{kitapSayisi}</div>
@@ -10429,7 +10474,7 @@ function YazarUygulamasi({ onAdayGirisTamam } = {}) {
 
       {/* Alt navigasyon — referans tasarıma göre 5 slot + ortada öne çıkan amblem */}
       <div style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 10, display: "flex", justifyContent: "center", padding: "0 14px 18px" }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", maxWidth: 420, background: "linear-gradient(180deg,#0C1730,#050A16)", border: "1px solid rgba(201,162,75,0.3)", padding: "12px 16px", boxShadow: "0 -6px 30px rgba(201,162,75,.10), 0 10px 30px rgba(0,0,0,.55)" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", maxWidth: 420, background: "linear-gradient(180deg,rgba(20,38,74,.96),rgba(8,15,32,.98))", backdropFilter: "blur(14px)", border: "1px solid rgba(201,162,75,0.45)", borderRadius: 26, padding: "11px 18px 8px", boxShadow: "0 -6px 30px rgba(201,162,75,.10), 0 10px 30px rgba(0,0,0,.55)" }}>
           {BOTTOM_NAV.map((item) =>
             item.center ? (
               <button key={item.key} onClick={() => setTab(item.key)} style={{
@@ -10449,9 +10494,9 @@ function YazarUygulamasi({ onAdayGirisTamam } = {}) {
                 <span className="mgr-elmas" style={{ top: -4, left: -4 }} />
                 <span className="mgr-elmas" style={{ bottom: -4, right: -4 }} />
                 <span className="mgr-btn-core" style={{
-                  width: 56, height: 56,
-                  background: "linear-gradient(172deg,#132445,#070D1B)",
-                  border: "1px solid #C9A24B",
+                  width: 56, height: 56, borderRadius: 20,
+                  background: "linear-gradient(172deg,#1B3263,#0A1226)",
+                  border: "1.5px solid #DDB45A",
                   display: "flex", alignItems: "center", justifyContent: "center",
                 }}>
                   {/* Açık kitap + mürekkep damlası — MST amblemi */}
@@ -10468,10 +10513,11 @@ function YazarUygulamasi({ onAdayGirisTamam } = {}) {
             ) : (
               <button key={item.key} onClick={() => setTab(item.key)} style={{
                 background: "none", border: "none", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: 3,
-                color: tab === item.key ? THEME.gold : "rgba(247,244,236,0.55)",
+                color: tab === item.key ? "#F0D68A" : "rgba(247,244,236,0.62)",
               }}>
-                <span style={{ fontSize: 16, lineHeight: 1 }}>{item.icon}</span>
-                <span style={{ fontSize: 11, fontWeight: 500, letterSpacing: "0.18em" }}>{item.label}</span>
+                <NavIkon k={item.key} />
+                <span style={{ fontSize: 10.5, fontWeight: 600, letterSpacing: "0.14em" }}>{item.label}</span>
+                <span className="mst-nav-nokta" style={{ opacity: tab === item.key ? 1 : 0 }} />
               </button>
             )
           )}

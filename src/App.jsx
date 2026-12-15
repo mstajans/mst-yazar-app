@@ -1738,7 +1738,7 @@ const PLATFORMS = [
   { key: "kitapyurdu", label: "Kitapyurdu", tag: "KY", badgeBg: "#1D7A3C", badgeFg: "#0C1730", manuel: true },
   { key: "dr", label: "D&R", tag: "D&R", badgeBg: "#0C1730", badgeFg: "#E4032E", manuel: true },
   { key: "idefix", label: "İdefix", tag: "İD", badgeBg: "#0C1730", badgeFg: "#111111" },
-  { key: "amazon", label: "Amazon", tag: "AMZ", badgeBg: "#0A0A0A", badgeFg: "#FF9900", comingSoon: true },
+  { key: "amazon", label: "Amazon", tag: "AMZ", badgeBg: "#0A0A0A", badgeFg: "#FF9900" }, // 15 Ara 2026: Amazon TR API ile senkronlanıyor
 ];
 const AMAZON = { key: "amazon", label: "Amazon", tag: "AMZ" };
 
@@ -2919,7 +2919,8 @@ function MiniRingNode({ count, maxCount, badgeBg, badgeFg, tag, locked }) {
 function PlatformGrid({ book, plan }) {
   const gate = planMeta(plan).platformGate;
   const gated = gate && book.totalSold < gate;
-  const platforms = planMeta(plan).amazon ? [...PLATFORMS, AMAZON] : PLATFORMS;
+  // Amazon artık PLATFORMS içinde; paketinde Amazon olmayan yazarda yalnız satışı varsa görünür
+  const platforms = PLATFORMS.filter((p) => p.key !== "amazon" || planMeta(plan).amazon || (book.stock?.amazon ?? 0) > 0);
   const pct = gate ? Math.min(100, Math.round((book.totalSold / gate) * 100)) : 100;
   const daysLeft = daysUntilStockout(book);
   const maxCount = Math.max(...platforms.map((p) => book.stock[p.key] ?? 0), 1);

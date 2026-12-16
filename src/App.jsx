@@ -2986,8 +2986,7 @@ function YayinAsamalari({ book, plan }) {
 function PlatformGrid({ book, plan }) {
   const gate = planMeta(plan).platformGate;
   const gated = gate && book.totalSold < gate;
-  // Amazon artık PLATFORMS içinde; paketinde Amazon olmayan yazarda yalnız satışı varsa görünür
-  const platforms = PLATFORMS.filter((p) => p.key !== "amazon" || planMeta(plan).amazon || (book.stock?.amazon ?? 0) > 0);
+  const platforms = PLATFORMS; // 16 Ara: Amazon Türkiye tüm paketlerde (Uluslararası yalnız VIP/Prestij, Ek Hizmetler'de)
   const pct = gate ? Math.min(100, Math.round((book.totalSold / gate) * 100)) : 100;
   const daysLeft = daysUntilStockout(book);
   const maxCount = Math.max(...platforms.map((p) => book.stock[p.key] ?? 0), 1);

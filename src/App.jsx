@@ -2916,6 +2916,73 @@ function MiniRingNode({ count, maxCount, badgeBg, badgeFg, tag, locked }) {
   );
 }
 
+// T44 (16 Ara 2026): kitap kartında yan yana yayın aşamaları — Ön satış → Matbaadan geldi → Dağıtımda
+// Ön satış 10 gün sürer; başlangıç tarihi aşama kaydından okunur (alan adı bilinmiyorsa sayaç gizlenir, çökmez).
+const ON_SATIS_GUN = 10;
+function asamaBaslangic(stage) {
+  if (!stage) return null;
+  const aday = stage.startedAt || stage.baslangic || stage.baslangicTarihi || stage.basladi || stage.started_at || stage.startDate || stage.tarih || stage.date || stage.updatedAt || null;
+  const d = aday ? new Date(aday) : null;
+  return d && !isNaN(d.getTime()) ? d : null;
+}
+function YayinAsamalari({ book, plan }) {
+  const pl = book.pipeline || [];
+  const onSatis = pl.find((s) => s.key === "on_satis");
+  const depo = pl.find((s) => s.key === "depo_giris");
+  const gate = planMeta(plan).platformGate;
+  const acik = PLATFORMS.filter((p) => (book.stock?.[p.key] ?? 0) > 0 || p.key === book.primaryPlatform);
+  const bas = asamaBaslangic(onSatis);
+  const gecen = bas ? Math.floor((Date.now() - bas.getTime()) / 86400000) : null;
+  const kalanGun = gecen === null ? null : Math.max(0, ON_SATIS_GUN - gecen);
+  const durum = (st) => (st?.status === "tamamlandi" ? "tamam" : st?.status === "devam" ? "devam" : "bekle");
+  const renk = (d) => (d === "tamam" ? THEME.success : d === "devam" ? THEME.cyan : THEME.textFaint);
+  const dOn = durum(onSatis), dDepo = durum(depo);
+  const dagitimda = acik.length > 0 && dDepo === "tamam";
+  const kutu = (d) => ({ background: THEME.panelBgAlt, border: `1px solid ${d === "devam" ? THEME.cyan : THEME.border}`, borderTop: `3px solid ${renk(d)}`, borderRadius: 12, padding: "12px 10px", minWidth: 0 });
+  const baslik = { fontSize: 13, letterSpacing: "0.04em", color: THEME.textMuted, marginBottom: 6 };
+  const buyuk = { fontFamily: "'Cormorant Garamond', serif", fontSize: 20, fontWeight: 700, lineHeight: 1.15 };
+  const kucuk = { fontSize: 13.5, color: THEME.textMuted, marginTop: 4, lineHeight: 1.4 };
+  return (
+    <div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }}>
+        <div style={kutu(dOn)}>
+          <div style={baslik}>1 · ÖN SATIŞ</div>
+          <div style={{ ...buyuk, color: renk(dOn) }}>{dOn === "tamam" ? "Tamam" : dOn === "devam" ? (kalanGun !== null ? `${kalanGun} gün` : "Sürüyor") : "Bekliyor"}</div>
+          <div style={kucuk}>{dOn === "devam" ? (kalanGun !== null ? `${ON_SATIS_GUN} günlük ön satışın kalanı` : "Yalnız mstyayincilik.com'da") : dOn === "tamam" ? "Ön satış bitti" : "Henüz başlamadı"}</div>
+        </div>
+        <div style={kutu(dDepo)}>
+          <div style={baslik}>2 · MATBAADAN GELDİ</div>
+          <div style={{ ...buyuk, color: renk(dDepo) }}>{dDepo === "tamam" ? "Depoda" : dDepo === "devam" ? "Yolda" : "Bekliyor"}</div>
+          <div style={kucuk}>{dDepo === "tamam" ? "Kitaplar depoya girdi" : dDepo === "devam" ? "Matbaa teslimi bekleniyor" : "Ön satıştan sonra"}</div>
+        </div>
+        <div style={kutu(dagitimda ? "devam" : "bekle")}>
+          <div style={baslik}>3 · DAĞITIMDA</div>
+          <div style={{ ...buyuk, color: dagitimda ? THEME.cyan : THEME.textFaint }}>{dagitimda ? `${acik.length} yer` : "Bekliyor"}</div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginTop: 6 }}>
+            {dagitimda ? acik.map((p) => (
+              <span key={p.key} style={{ fontSize: 12, fontWeight: 700, padding: "2px 7px", borderRadius: 999, background: p.badgeBg || THEME.cyan, color: p.badgeFg || "#0A0E1A" }}>{p.tag}</span>
+            )) : <span style={{ fontSize: 13.5, color: THEME.textMuted }}>Depoya girince açılır</span>}
+          </div>
+        </div>
+      </div>
+      {gate ? (() => {
+        const sat = Number(book.totalSold || 0);
+        const kalan = Math.max(0, gate - sat);
+        const pct = Math.min(100, Math.round((sat / gate) * 100));
+        return (
+          <div style={{ marginTop: 10, background: THEME.panelBgAlt, border: `1px solid ${THEME.border}`, borderRadius: 12, padding: "10px 12px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 14, color: kalan === 0 ? THEME.success : THEME.textLight, marginBottom: 6 }}>
+              <span>{kalan === 0 ? "100 satışa ulaştınız — diğer pazaryerleri açılıyor" : `Diğer pazaryerleri için ${gate} satışa ${kalan} kaldı`}</span>
+              <span style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 700 }}>{sat}/{gate}</span>
+            </div>
+            <div style={{ height: 8, background: THEME.disabledBg, borderRadius: 999, overflow: "hidden" }}><div style={{ height: "100%", width: `${pct}%`, background: `linear-gradient(90deg, ${THEME.cyan}, ${THEME.gold})`, borderRadius: 999 }} /></div>
+          </div>
+        );
+      })() : null}
+    </div>
+  );
+}
+
 function PlatformGrid({ book, plan }) {
   const gate = planMeta(plan).platformGate;
   const gated = gate && book.totalSold < gate;
@@ -2950,12 +3017,6 @@ function PlatformGrid({ book, plan }) {
           <strong style={{ color: THEME.textLight }}> toplu olarak bildirilir</strong>; bu nedenle rakamlar
           diğer pazaryerlerine göre gecikmeli görünebilir. Bildirim geldiğinde yayınevi tarafından işlenir ve
           telifinize eksiksiz yansır.
-        </div>
-      )}
-      {gated && (
-        <div style={{ marginTop: 10 }}>
-          <div style={{ fontSize: 14.5, color: THEME.warn, marginBottom: 5 }}>Diğer platformlar 100 satışa ulaşınca otomatik açılır — {book.totalSold}/{gate}</div>
-          <div style={{ height: 6, background: THEME.disabledBg, borderRadius: 0, overflow: "hidden" }}><div style={{ height: "100%", width: `${pct}%`, background: THEME.cyan }} /></div>
         </div>
       )}
     </div>
@@ -3038,6 +3099,8 @@ function BookCard({ book, plan, expanded, onToggle, onApproveCover }) {
               </>
             );
           })()}
+          <div style={{ fontSize: 14, letterSpacing: "0.05em", color: THEME.textMuted, margin: "18px 0 8px" }}>YAYIN AŞAMALARI</div>
+          <YayinAsamalari book={book} plan={plan} />
           <div style={{ fontSize: 14, letterSpacing: "0.05em", color: THEME.textMuted, margin: "18px 0 8px" }}>PAZARYERİ STOKLARI</div>
           <PlatformGrid book={book} plan={plan} />
 
